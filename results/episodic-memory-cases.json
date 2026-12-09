@@ -58,22 +58,22 @@
     },
     {
       "label": "Memory warm read p50",
-      "value": 0.08962,
+      "value": 0.09001,
       "unit": "ms"
     },
     {
       "label": "Memory warm read p95",
-      "value": 0.14332,
+      "value": 0.14277,
       "unit": "ms"
     },
     {
       "label": "Stateless warm read p50",
-      "value": 0.08083,
+      "value": 0.07969,
       "unit": "ms"
     },
     {
       "label": "Stateless warm read p95",
-      "value": 0.19281,
+      "value": 0.11127,
       "unit": "ms"
     }
   ],

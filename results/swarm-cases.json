@@ -77,7 +77,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 1.1454
+          "elapsed_ms": 0.9846
         },
         "single_analyst": {
           "tenant": "north",
@@ -113,7 +113,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0809
+          "elapsed_ms": 0.1165
         }
       }
     },
@@ -191,7 +191,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.5011
+          "elapsed_ms": 0.5468
         },
         "single_analyst": {
           "tenant": "north",
@@ -207,7 +207,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.057
+          "elapsed_ms": 0.0564
         }
       }
     },
@@ -288,7 +288,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.5363
+          "elapsed_ms": 0.4186
         },
         "single_analyst": {
           "tenant": "south",
@@ -324,7 +324,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0555
+          "elapsed_ms": 0.0539
         }
       }
     },
@@ -401,7 +401,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.4889
+          "elapsed_ms": 0.4029
         },
         "single_analyst": {
           "tenant": "north",
@@ -436,7 +436,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0392
+          "elapsed_ms": 0.0355
         }
       }
     },
@@ -490,7 +490,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.3501
+          "elapsed_ms": 0.4696
         },
         "single_analyst": {
           "tenant": "north",
@@ -508,7 +508,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0431
+          "elapsed_ms": 0.0538
         }
       }
     },
@@ -559,7 +559,7 @@
           },
           "execution": "swarm",
           "max_parallel": 1,
-          "elapsed_ms": 0.3035
+          "elapsed_ms": 0.2937
         },
         "single_analyst": {
           "tenant": "north",
@@ -575,7 +575,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0424
+          "elapsed_ms": 0.0403
         }
       }
     },
@@ -629,7 +629,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.0352
+          "elapsed_ms": 0.0326
         },
         "single_analyst": {
           "tenant": "north",
@@ -647,7 +647,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0232
+          "elapsed_ms": 0.0233
         }
       }
     },
@@ -701,7 +701,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.0272
+          "elapsed_ms": 0.0279
         },
         "single_analyst": {
           "tenant": "north",
@@ -719,7 +719,7 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0386
+          "elapsed_ms": 0.0228
         }
       }
     },
@@ -845,7 +845,7 @@
           },
           "execution": "swarm",
           "max_parallel": 2,
-          "elapsed_ms": 0.0237
+          "elapsed_ms": 0.026
         },
         "single_analyst": {
           "tenant": "north",
@@ -863,44 +863,44 @@
           },
           "execution": "single analyst",
           "max_parallel": 1,
-          "elapsed_ms": 0.0135
+          "elapsed_ms": 0.014
         }
       }
     }
   ],
   "timings_ms": {
     "swarm": [
-      0.4114,
-      0.3261,
-      0.3093,
-      0.3253,
-      0.3239,
-      0.2842,
-      0.4014,
-      0.2946,
-      0.3466
+      0.3284,
+      0.2979,
+      0.3273,
+      0.3175,
+      0.3465,
+      0.5578,
+      0.436,
+      0.6994,
+      0.3843
     ],
     "single_analyst": [
-      0.0534,
-      0.0351,
-      0.0473,
-      0.034,
-      0.0465,
-      0.0341,
-      0.0469,
-      0.0341,
-      0.0457
+      0.0515,
+      0.0356,
+      0.0484,
+      0.0355,
+      0.0841,
+      0.0367,
+      0.0591,
+      0.0348,
+      0.0508
     ]
   },
   "metrics": [
     {
       "label": "swarm median (9 samples)",
-      "value": 0.3253,
+      "value": 0.3465,
       "unit": "ms"
     },
     {
       "label": "single analyst median (9 samples)",
-      "value": 0.0457,
+      "value": 0.0484,
       "unit": "ms"
     }
   ],

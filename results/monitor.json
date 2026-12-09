@@ -2100,9 +2100,33 @@
     {
       "window_end": 200,
       "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 1500
+        },
         "skills": {
           "labeled": 100,
           "correct": 77,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
           "paired": 100,
           "mismatch": 0,
           "reference_calls": 100,
@@ -2124,41 +2148,9 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "mcp": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 1500
-        },
         "rag": {
           "labeled": 100,
           "correct": 48,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "a2a": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "guardrails": {
-          "labeled": 100,
-          "correct": 98,
           "paired": 100,
           "mismatch": 0,
           "reference_calls": 100,
@@ -2172,7 +2164,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "cache": {
+        "memory": {
+          "labeled": 6,
+          "correct": 3,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "a2a": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2180,9 +2180,9 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "memory": {
-          "labeled": 6,
-          "correct": 3,
+        "cache": {
+          "labeled": 100,
+          "correct": 98,
           "paired": 100,
           "mismatch": 0,
           "reference_calls": 100,
@@ -2202,7 +2202,31 @@
     {
       "window_end": 300,
       "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
         "skills": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2226,39 +2250,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "mcp": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
         "rag": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "a2a": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "guardrails": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2274,7 +2266,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "cache": {
+        "memory": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2282,7 +2274,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "memory": {
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2303,7 +2303,31 @@
     {
       "window_end": 400,
       "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
         "skills": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2327,39 +2351,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "mcp": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
         "rag": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "a2a": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "guardrails": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2375,7 +2367,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "cache": {
+        "memory": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2383,7 +2375,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "memory": {
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2404,6 +2404,22 @@
     {
       "window_end": 500,
       "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
         "skills": {
           "labeled": 1000,
           "correct": 770,
@@ -2412,6 +2428,14 @@
           "reference_calls": 100,
           "serving_calls": 100,
           "sampling": "representative"
+        },
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
         },
         "decision": {
           "labeled": 100,
@@ -2429,39 +2453,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "mcp": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
         "rag": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "a2a": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "guardrails": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2477,7 +2469,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "cache": {
+        "memory": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -2485,7 +2477,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "memory": {
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,

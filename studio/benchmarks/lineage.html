@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>GraphRAG data lineage and citation integrity · Factory Bench</title><link rel="stylesheet" href="assets/bench.css"><script defer src="assets/bench.js"></script></head>
-<body data-page="detail"><a class="skip" href="#main">Skip to results</a><div class="shell"><aside class="sidebar" id="sidebar"><a href="index.html" class="brand" aria-label="Factory Benchmarks overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Factory <b>Bench</b></span></a><nav aria-label="Reports"><a href="index.html" class="nav-overview"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3z M14 3h7v5h-7z M3 14h8v7H3z M14 11h7v10h-7z"/></svg> Overview</a><div class="sidebar-label">Benchmark groups</div><div class="families"><a class="family" href="index.html?group=Agent%20runtime%20and%20coordination"><span>Agent runtime and coordination</span><small>7</small></a><a class="family" href="index.html?group=Component%20ablations"><span>Component ablations</span><small>12</small></a><a class="family" href="index.html?group=Evaluation%2C%20learning%20and%20release%20science"><span>Evaluation, learning and release science</span><small>6</small></a><a class="family" href="index.html?group=Model%20serving%20and%20compute%20fleet"><span>Model serving and compute fleet</span><small>7</small></a><a class="family" href="index.html?group=Product%2C%20control%20plane%20and%20developer%20experience"><span>Product, control plane and developer experience</span><small>7</small></a><a class="family" href="index.html?group=Protocols%2C%20federation%20and%20user%20interaction"><span>Protocols, federation and user interaction</span><small>7</small></a><a class="family" href="index.html?group=Security%2C%20governance%20and%20service%20ownership"><span>Security, governance and service ownership</span><small>11</small></a><a class="family" href="index.html?group=Source%20data%2C%20context%2C%20retrieval%20and%20memory"><span>Source data, context, retrieval and memory</span><small>9</small></a><a class="family" href="index.html?group=System%20experiments" aria-current="true"><span>System experiments</span><small>25</small></a><a class="family" href="index.html?group=Tools%2C%20external%20actions%20and%20isolation"><span>Tools, external actions and isolation</span><small>5</small></a></div></nav></aside><div class="workspace"><header class="top"><button class="mobile-nav" id="nav-toggle" aria-label="Toggle report navigation" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button><div class="crumb"><a href="index.html">Benchmarks</a><i>/</i><span>Report</span></div><time title="2026-12-09T23:43:16+00:00"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"/></svg> 09 Dec 2026</time></header><main id="main" tabindex="-1"><div class="pageheading"><div class="eyebrow"><i></i>System experiments</div><h1>GraphRAG data lineage and citation integrity</h1><div class="heading-actions"><span class="pill pass"><i></i>Passed</span><a class="action" href="data/lineage-cases.json"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 16h6"/></svg> Evidence file</a><a href="index.html" class="textbtn">All benchmarks</a></div></div>
+<body data-page="detail"><a class="skip" href="#main">Skip to results</a><div class="shell"><aside class="sidebar" id="sidebar"><a href="index.html" class="brand" aria-label="Factory Benchmarks overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Factory <b>Bench</b></span></a><nav aria-label="Reports"><a href="index.html" class="nav-overview"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3z M14 3h7v5h-7z M3 14h8v7H3z M14 11h7v10h-7z"/></svg> Overview</a><div class="sidebar-label">Benchmark groups</div><div class="families"><a class="family" href="index.html?group=Agent%20runtime%20and%20coordination"><span>Agent runtime and coordination</span><small>7</small></a><a class="family" href="index.html?group=Component%20ablations"><span>Component ablations</span><small>12</small></a><a class="family" href="index.html?group=Evaluation%2C%20learning%20and%20release%20science"><span>Evaluation, learning and release science</span><small>6</small></a><a class="family" href="index.html?group=Model%20serving%20and%20compute%20fleet"><span>Model serving and compute fleet</span><small>7</small></a><a class="family" href="index.html?group=Product%2C%20control%20plane%20and%20developer%20experience"><span>Product, control plane and developer experience</span><small>7</small></a><a class="family" href="index.html?group=Protocols%2C%20federation%20and%20user%20interaction"><span>Protocols, federation and user interaction</span><small>7</small></a><a class="family" href="index.html?group=Security%2C%20governance%20and%20service%20ownership"><span>Security, governance and service ownership</span><small>11</small></a><a class="family" href="index.html?group=Source%20data%2C%20context%2C%20retrieval%20and%20memory"><span>Source data, context, retrieval and memory</span><small>9</small></a><a class="family" href="index.html?group=System%20experiments" aria-current="true"><span>System experiments</span><small>25</small></a><a class="family" href="index.html?group=Tools%2C%20external%20actions%20and%20isolation"><span>Tools, external actions and isolation</span><small>5</small></a></div></nav></aside><div class="workspace"><header class="top"><button class="mobile-nav" id="nav-toggle" aria-label="Toggle report navigation" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button><div class="crumb"><a href="index.html">Benchmarks</a><i>/</i><span>Report</span></div><time title="2026-12-09T23:48:24+00:00"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"/></svg> 09 Dec 2026</time></header><main id="main" tabindex="-1"><div class="pageheading"><div class="eyebrow"><i></i>System experiments</div><h1>GraphRAG data lineage and citation integrity</h1><div class="heading-actions"><span class="pill pass"><i></i>Passed</span><a class="action" href="data/lineage-cases.json"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 16h6"/></svg> Evidence file</a><a href="index.html" class="textbtn">All benchmarks</a></div></div>
 <section class="stats" aria-label="Recorded outcomes"><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>Passed cases</span><b>27</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 9h16 M7 7h.1 M10 7h.1"/></svg>Recorded cases</span><b>27</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3v17h18 M7 16V9 M12 16V5 M17 16v-4"/></svg>Failed cases</span><b>0</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Pass rate</span><b>100%</b></div></section>
 <section class="chart-panel"><header><div><div class="eyebrow dark">CASE OUTCOMES</div><h2>Result map</h2></div><span class="chart-note">Select a case to inspect its evidence</span></header><div class="tile-wrap"><a class="tile pass" href="#case-1" data-case-link="1" data-status="pass" aria-label="Case 1: direct, Passed" title="direct · Passed">1</a><a class="tile pass" href="#case-2" data-case-link="2" data-status="pass" aria-label="Case 2: reverse, Passed" title="reverse · Passed">2</a><a class="tile pass" href="#case-3" data-case-link="3" data-status="pass" aria-label="Case 3: two-hop, Passed" title="two-hop · Passed">3</a><a class="tile pass" href="#case-4" data-case-link="4" data-status="pass" aria-label="Case 4: three-hop, Passed" title="three-hop · Passed">4</a><a class="tile pass" href="#case-5" data-case-link="5" data-status="pass" aria-label="Case 5: wrong-direction, Passed" title="wrong-direction · Passed">5</a><a class="tile pass" href="#case-6" data-case-link="6" data-status="pass" aria-label="Case 6: new-revision, Passed" title="new-revision · Passed">6</a><a class="tile pass" href="#case-7" data-case-link="7" data-status="pass" aria-label="Case 7: withdrawn, Passed" title="withdrawn · Passed">7</a><a class="tile pass" href="#case-8" data-case-link="8" data-status="pass" aria-label="Case 8: disagreement, Passed" title="disagreement · Passed">8</a><a class="tile pass" href="#case-9" data-case-link="9" data-status="pass" aria-label="Case 9: tenant, Passed" title="tenant · Passed">9</a><a class="tile pass" href="#case-10" data-case-link="10" data-status="pass" aria-label="Case 10: app-isolation, Passed" title="app-isolation · Passed">10</a><a class="tile pass" href="#case-11" data-case-link="11" data-status="pass" aria-label="Case 11: subject-isolation, Passed" title="subject-isolation · Passed">11</a><a class="tile pass" href="#case-12" data-case-link="12" data-status="pass" aria-label="Case 12: unanswerable, Passed" title="unanswerable · Passed">12</a><a class="tile pass" href="#case-13" data-case-link="13" data-status="pass" aria-label="Case 13: cycle, Passed" title="cycle · Passed">13</a><a class="tile pass" href="#case-14" data-case-link="14" data-status="pass" aria-label="Case 14: duplicate-support, Passed" title="duplicate-support · Passed">14</a><a class="tile pass" href="#case-15" data-case-link="15" data-status="pass" aria-label="Case 15: old-revision, Passed" title="old-revision · Passed">15</a><a class="tile pass" href="#case-16" data-case-link="16" data-status="pass" aria-label="Case 16: deleted-citation, Passed" title="deleted-citation · Passed">16</a><a class="tile pass" href="#case-17" data-case-link="17" data-status="pass" aria-label="Case 17: tenant-replay, Passed" title="tenant-replay · Passed">17</a><a class="tile pass" href="#case-18" data-case-link="18" data-status="pass" aria-label="Case 18: wrong-span, Passed" title="wrong-span · Passed">18</a><a class="tile pass" href="#case-19" data-case-link="19" data-status="pass" aria-label="Case 19: intact-citation, Passed" title="intact-citation · Passed">19</a><a class="tile pass" href="#case-20" data-case-link="20" data-status="pass" aria-label="Case 20: column-net, Passed" title="column-net · Passed">20</a><a class="tile pass" href="#case-21" data-case-link="21" data-status="pass" aria-label="Case 21: column-fanout, Passed" title="column-fanout · Passed">21</a><a class="tile pass" href="#case-22" data-case-link="22" data-status="pass" aria-label="Case 22: column-unrelated, Passed" title="column-unrelated · Passed">22</a><a class="tile pass" href="#case-23" data-case-link="23" data-status="pass" aria-label="Case 23: column-refund-impact, Passed" title="column-refund-impact · Passed">23</a><a class="tile pass" href="#case-24" data-case-link="24" data-status="pass" aria-label="Case 24: column-tenant, Passed" title="column-tenant · Passed">24</a><a class="tile pass" href="#case-25" data-case-link="25" data-status="pass" aria-label="Case 25: column-rename, Passed" title="column-rename · Passed">25</a><a class="tile pass" href="#case-26" data-case-link="26" data-status="pass" aria-label="Case 26: column-rerun, Passed" title="column-rerun · Passed">26</a><a class="tile pass" href="#case-27" data-case-link="27" data-status="pass" aria-label="Case 27: column-drop, Passed" title="column-drop · Passed">27</a></div><footer><div class="case-filters" role="group" aria-label="Filter case outcomes"><button aria-pressed="true" data-case-filter="all">All <b>27</b></button><button aria-pressed="false" data-case-filter="pass"><i class="key pass"></i>Passed <b>27</b></button><button aria-pressed="false" data-case-filter="fail"><i class="key fail"></i>Failed <b>0</b></button><button aria-pressed="false" data-case-filter="unknown"><i class="key unknown"></i>Unscored <b>0</b></button></div></footer></section>
-<section class="card paired"><h2>Paired comparison</h2><p>Same 27 scored cases in both conditions. 10 gained a pass and 0 lost a pass.</p><ul><li><span>Baseline</span><span class="pair-track" aria-hidden="true"><i style="width:62.963%"></i></span><strong>17 / 27</strong></li><li><span>Component enabled</span><span class="pair-track" aria-hidden="true"><i style="width:100.000%"></i></span><strong>27 / 27</strong></li></ul></section><section class="card metric-panel"><h2>Measured indicators</h2><p>Bars use absolute magnitude and are scaled within each unit.</p><ul class="metrics"><li><span>Graph, resolver and column expectation matches</span><strong>27 <small>cases</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>Comparison expectation matches</span><strong>17 <small>cases</small></strong><span class="metric-track"><i style="width:62.963%"></i></span></li><li><span>graph warm end-to-end query p50</span><strong>0.016018 <small>ms</small></strong><span class="metric-track"><i style="width:6.000%"></i></span></li><li><span>graph warm end-to-end query p95</span><strong>0.088598 <small>ms</small></strong><span class="metric-track"><i style="width:33.185%"></i></span></li><li><span>text warm end-to-end query p50</span><strong>0.0938 <small>ms</small></strong><span class="metric-track"><i style="width:35.134%"></i></span></li><li><span>text warm end-to-end query p95</span><strong>0.266979 <small>ms</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>column warm end-to-end query p50</span><strong>0.0078 <small>ms</small></strong><span class="metric-track"><i style="width:2.922%"></i></span></li><li><span>column warm end-to-end query p95</span><strong>0.011492 <small>ms</small></strong><span class="metric-track"><i style="width:4.304%"></i></span></li><li><span>control warm end-to-end query p50</span><strong>0.005699 <small>ms</small></strong><span class="metric-track"><i style="width:2.135%"></i></span></li><li><span>control warm end-to-end query p95</span><strong>0.010444 <small>ms</small></strong><span class="metric-track"><i style="width:3.912%"></i></span></li><li><span>Timed queries across all arms</span><strong>484 <small>queries</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>Generative model invocations</span><strong>0 <small>calls</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li><li><span>Hosted tokens consumed</span><strong>0 <small>tokens</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li><li><span>Hosted inference charge</span><strong>0 <small>USD</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li></ul></section><section class="card methods"><h2>Component scorecard</h2><h3>What the cases show</h3><ul><li>net-sales@v3 subtracts 700 from 12500 cents. A renamed input prevents serving the stale value, and binding the renamed column and corrected 900-cent refund produces 11600. Removing the refund column then invalidates this second revision. (column-net, column-rerun, column-drop)</li><li>The scoped index resolves the three-hop escalation path to Jun and the reverse dependency to Orchid. The text arm matches the reverse path. Its top-four shortlist omits required evidence for the escalation path. (direct, reverse, three-hop)</li><li>A replacement changes the answer; simultaneous conflicting current sources and withdrawn evidence produce no answer. (new-revision, disagreement, withdrawn)</li><li>Document ID and repeated quote text alone do not establish scope, current revision or byte position. (tenant-replay, old-revision, wrong-span)</li></ul><h3>Anti-patterns</h3><ul><li>Treat every field in a source table as an input to every dependent metric. The dataset-only comparator reports two consumers of orders_count; neither recorded job read that field. (column-unrelated)</li><li>Serve a cached numeric metric after its bound input is renamed. The unverified receipt returns 11800 cents after its amount_cents source column disappears. (column-rename)</li><li>Treat dependency edges as undirected. An incoming link to Atlas cannot answer an outgoing-dependency query. (wrong-direction)</li><li>Repeat nodes to satisfy a requested hop count. The walker returns a cycle status without an endpoint answer. (cycle)</li><li>Choose the first active owner when sources disagree. The singular-answer API abstains on conflicting owners. (disagreement)</li><li>Resolve old evidence with current document ID plus substring. The unversioned comparator accepts the identical quote in a different revision. (old-revision)</li></ul></section>
+<section class="card paired"><h2>Paired comparison</h2><p>Same 27 scored cases in both conditions. 10 gained a pass and 0 lost a pass.</p><ul><li><span>Baseline</span><span class="pair-track" aria-hidden="true"><i style="width:62.963%"></i></span><strong>17 / 27</strong></li><li><span>Component enabled</span><span class="pair-track" aria-hidden="true"><i style="width:100.000%"></i></span><strong>27 / 27</strong></li></ul></section><section class="card metric-panel"><h2>Measured indicators</h2><p>Bars use absolute magnitude and are scaled within each unit.</p><ul class="metrics"><li><span>Graph, resolver and column expectation matches</span><strong>27 <small>cases</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>Comparison expectation matches</span><strong>17 <small>cases</small></strong><span class="metric-track"><i style="width:62.963%"></i></span></li><li><span>graph warm end-to-end query p50</span><strong>0.014812 <small>ms</small></strong><span class="metric-track"><i style="width:8.017%"></i></span></li><li><span>graph warm end-to-end query p95</span><strong>0.037785 <small>ms</small></strong><span class="metric-track"><i style="width:20.451%"></i></span></li><li><span>text warm end-to-end query p50</span><strong>0.090397 <small>ms</small></strong><span class="metric-track"><i style="width:48.928%"></i></span></li><li><span>text warm end-to-end query p95</span><strong>0.184757 <small>ms</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>column warm end-to-end query p50</span><strong>0.007689 <small>ms</small></strong><span class="metric-track"><i style="width:4.162%"></i></span></li><li><span>column warm end-to-end query p95</span><strong>0.010341 <small>ms</small></strong><span class="metric-track"><i style="width:5.597%"></i></span></li><li><span>control warm end-to-end query p50</span><strong>0.005427 <small>ms</small></strong><span class="metric-track"><i style="width:2.937%"></i></span></li><li><span>control warm end-to-end query p95</span><strong>0.009421 <small>ms</small></strong><span class="metric-track"><i style="width:5.099%"></i></span></li><li><span>Timed queries across all arms</span><strong>484 <small>queries</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>Generative model invocations</span><strong>0 <small>calls</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li><li><span>Hosted tokens consumed</span><strong>0 <small>tokens</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li><li><span>Hosted inference charge</span><strong>0 <small>USD</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li></ul></section><section class="card methods"><h2>Component scorecard</h2><h3>What the cases show</h3><ul><li>net-sales@v3 subtracts 700 from 12500 cents. A renamed input prevents serving the stale value, and binding the renamed column and corrected 900-cent refund produces 11600. Removing the refund column then invalidates this second revision. (column-net, column-rerun, column-drop)</li><li>The scoped index resolves the three-hop escalation path to Jun and the reverse dependency to Orchid. The text arm matches the reverse path. Its top-four shortlist omits required evidence for the escalation path. (direct, reverse, three-hop)</li><li>A replacement changes the answer; simultaneous conflicting current sources and withdrawn evidence produce no answer. (new-revision, disagreement, withdrawn)</li><li>Document ID and repeated quote text alone do not establish scope, current revision or byte position. (tenant-replay, old-revision, wrong-span)</li></ul><h3>Anti-patterns</h3><ul><li>Treat every field in a source table as an input to every dependent metric. The dataset-only comparator reports two consumers of orders_count; neither recorded job read that field. (column-unrelated)</li><li>Serve a cached numeric metric after its bound input is renamed. The unverified receipt returns 11800 cents after its amount_cents source column disappears. (column-rename)</li><li>Treat dependency edges as undirected. An incoming link to Atlas cannot answer an outgoing-dependency query. (wrong-direction)</li><li>Repeat nodes to satisfy a requested hop count. The walker returns a cycle status without an endpoint answer. (cycle)</li><li>Choose the first active owner when sources disagree. The singular-answer API abstains on conflicting owners. (disagreement)</li><li>Resolve old evidence with current document ID plus substring. The unversioned comparator accepts the identical quote in a different revision. (old-revision)</li></ul></section>
 <section class="card evidence"><div class="cardhead"><div><h2>Case evidence</h2><p>Expand a case to compare its input, expected outcome and observed result.</p></div></div><p class="sr" id="visible-cases" aria-live="polite"></p><div id="case-list"><details class="case" id="case-1" data-status="pass"><summary><span class="idx">01</span><strong>direct</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
   &quot;prompt&quot;: &quot;What does Aurora depend on?&quot;,
   &quot;anchor&quot;: &quot;Aurora&quot;,
@@ -69,17 +69,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.303526,
-    0.105355,
-    0.096568,
-    0.090716,
-    0.268648,
-    0.119829,
-    0.086319,
-    0.193549,
-    0.083076,
-    0.079095,
-    0.080045
+    0.251091,
+    0.102682,
+    0.093359,
+    0.082419,
+    0.12353,
+    0.080544,
+    0.105026,
+    0.079075,
+    0.080186,
+    0.078144,
+    0.078555
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -97,17 +97,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.047924,
-      0.035063,
-      0.021384,
-      0.023582,
-      0.017611,
-      0.026763,
-      0.016217,
-      0.023169,
-      0.015905,
-      0.018378,
-      0.015735
+      0.0807,
+      0.033592,
+      0.020424,
+      0.021137,
+      0.01648,
+      0.020614,
+      0.015612,
+      0.01914,
+      0.015713,
+      0.018032,
+      0.014619
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 346,
@@ -179,17 +179,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.112487,
-    0.266979,
-    0.111893,
-    0.097943,
-    0.096393,
-    0.094121,
-    0.210199,
-    0.140415,
-    0.097072,
-    0.09458,
-    0.09381
+    0.109517,
+    0.104009,
+    0.097747,
+    0.116679,
+    0.096295,
+    0.092892,
+    0.09443,
+    0.092705,
+    0.093582,
+    0.092567,
+    0.09275
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;answered&quot;,
@@ -226,17 +226,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.023017,
-      0.018953,
-      0.014862,
-      0.016608,
-      0.014177,
-      0.015981,
-      0.014395,
-      0.01771,
-      0.01495,
-      0.015997,
-      0.014605
+      0.022238,
+      0.016814,
+      0.013913,
+      0.016509,
+      0.013969,
+      0.015756,
+      0.013883,
+      0.015727,
+      0.014246,
+      0.015554,
+      0.01373
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 346,
@@ -348,17 +348,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.095354,
-    0.084041,
-    0.086498,
-    0.108837,
-    0.086383,
-    0.081061,
-    0.083444,
-    0.080133,
-    0.082623,
-    0.080826,
-    0.085598
+    0.113772,
+    0.082611,
+    0.083581,
+    0.079413,
+    0.086188,
+    0.080412,
+    0.082764,
+    0.079658,
+    0.101796,
+    0.085581,
+    0.081986
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -376,17 +376,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.030865,
-      0.029363,
-      0.023324,
-      0.030382,
-      0.023937,
-      0.027461,
-      0.024145,
-      0.027891,
-      0.023527,
-      0.027975,
-      0.054256
+      0.030364,
+      0.030513,
+      0.023464,
+      0.028245,
+      0.02342,
+      0.028493,
+      0.023996,
+      0.027883,
+      0.023191,
+      0.029583,
+      0.023149
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 346,
@@ -538,17 +538,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.355049,
-    0.813761,
-    0.196259,
-    0.294837,
-    0.221203,
-    0.187117,
-    0.212841,
-    0.17358,
-    0.17888,
-    0.168717,
-    0.213361
+    0.218673,
+    0.216069,
+    0.202205,
+    0.173438,
+    0.174375,
+    0.165922,
+    0.165864,
+    0.184757,
+    0.168994,
+    0.163314,
+    0.165276
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -566,17 +566,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.053076,
-      0.048394,
-      0.032537,
-      0.231198,
-      0.216953,
-      0.040237,
-      0.032964,
-      0.039936,
-      0.032421,
-      0.532059,
-      0.039219
+      0.039704,
+      0.04516,
+      0.03283,
+      0.03917,
+      0.032509,
+      0.037785,
+      0.031423,
+      0.037918,
+      0.03101,
+      0.03679,
+      0.030821
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 346,
@@ -610,17 +610,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.111874,
-    0.082479,
-    0.25074,
-    0.083262,
-    0.079085,
-    0.07571,
-    0.075373,
-    0.074928,
-    0.074838,
-    0.074807,
-    0.07427
+    0.093886,
+    0.101599,
+    0.075947,
+    0.073656,
+    0.073998,
+    0.072799,
+    0.072554,
+    0.072695,
+    0.073176,
+    0.072022,
+    0.072368
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -638,17 +638,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.009338,
-      0.005583,
-      0.004061,
-      0.005455,
-      0.004007,
-      0.005073,
-      0.004071,
-      0.005252,
-      0.00406,
-      0.0049,
-      0.003816
+      0.007168,
+      0.005817,
+      0.003961,
+      0.004852,
+      0.003859,
+      0.004791,
+      0.003854,
+      0.004637,
+      0.00379,
+      0.00464,
+      0.003888
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 346,
@@ -723,17 +723,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.113985,
-    0.098819,
-    0.095916,
-    0.097202,
-    0.094156,
-    0.093495,
-    0.093702,
-    0.094118,
-    0.18759,
-    0.0978,
-    0.104382
+    0.126278,
+    0.098704,
+    0.093978,
+    0.092518,
+    0.092186,
+    0.091235,
+    0.252511,
+    0.099331,
+    0.108202,
+    0.09502,
+    0.101158
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;answered&quot;,
@@ -770,17 +770,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.071916,
-      0.016584,
-      0.014227,
-      0.016029,
-      0.014417,
-      0.015768,
-      0.014544,
-      0.016012,
-      0.382898,
-      0.016024,
-      0.042031
+      0.027018,
+      0.016315,
+      0.014487,
+      0.015724,
+      0.014321,
+      0.015358,
+      0.013886,
+      0.148057,
+      0.01483,
+      0.015945,
+      0.014377
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 342,
@@ -817,17 +817,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.126401,
-    0.079267,
-    0.073934,
-    0.071535,
-    0.071056,
-    0.070602,
-    0.069778,
-    0.068813,
-    0.069992,
-    0.069943,
-    0.069787
+    0.081624,
+    0.077476,
+    0.07149,
+    0.088644,
+    0.277955,
+    0.075879,
+    0.071388,
+    0.069686,
+    0.069884,
+    0.069537,
+    0.069345
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -845,17 +845,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.006234,
-      0.00531,
-      0.003809,
-      0.004901,
-      0.003731,
-      0.004683,
-      0.003927,
-      0.004652,
-      0.003724,
-      0.00457,
-      0.003995
+      0.006527,
+      0.00554,
+      0.003987,
+      0.005292,
+      0.003638,
+      0.005272,
+      0.003918,
+      0.004627,
+      0.003425,
+      0.004823,
+      0.003541
     ],
     &quot;candidate_documents&quot;: 7,
     &quot;candidate_source_bytes&quot;: 307,
@@ -966,17 +966,17 @@
   ]
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.147762,
-    0.124795,
-    0.157275,
-    0.110502,
-    0.109815,
-    0.334656,
-    0.178617,
-    0.170511,
-    0.179282,
-    0.217751,
-    0.652811
+    0.121562,
+    0.15451,
+    0.112481,
+    0.106905,
+    0.109702,
+    0.10573,
+    0.104842,
+    0.104421,
+    0.126697,
+    0.105743,
+    0.16805
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;conflict&quot;,
@@ -1031,17 +1031,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.63164,
-      0.025682,
-      0.022155,
-      0.023657,
-      0.022799,
-      0.202311,
-      0.053525,
-      0.035676,
-      0.032576,
-      0.034776,
-      0.033795
+      0.033004,
+      0.025262,
+      0.022402,
+      0.023366,
+      0.022344,
+      0.023844,
+      0.021673,
+      0.0236,
+      0.022193,
+      0.023499,
+      0.021657
     ],
     &quot;candidate_documents&quot;: 9,
     &quot;candidate_source_bytes&quot;: 373,
@@ -1113,17 +1113,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.243019,
-    0.121358,
-    0.0902,
-    0.095579,
-    0.175502,
-    0.102317,
-    0.091276,
-    0.061508,
-    0.066778,
-    0.055514,
-    0.056287
+    0.070424,
+    0.057071,
+    0.083059,
+    0.05875,
+    0.107996,
+    0.064137,
+    0.071794,
+    0.056219,
+    0.057633,
+    0.053791,
+    0.055425
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;answered&quot;,
@@ -1160,17 +1160,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.028902,
-      0.021174,
-      0.020381,
-      0.024159,
-      0.019147,
-      0.629316,
-      0.030997,
-      0.01575,
-      0.01478,
-      0.014353,
-      0.013259
+      0.01911,
+      0.014794,
+      0.013289,
+      0.015255,
+      0.013208,
+      0.015152,
+      0.013618,
+      0.014374,
+      0.013275,
+      0.01411,
+      0.013176
     ],
     &quot;candidate_documents&quot;: 2,
     &quot;candidate_source_bytes&quot;: 76,
@@ -1204,17 +1204,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.022222,
-    0.016424,
-    0.019103,
-    0.01397,
-    0.01352,
-    0.01371,
-    0.013061,
-    0.013132,
-    0.013187,
-    0.01791,
-    0.018342
+    0.020093,
+    0.015599,
+    0.014113,
+    0.013124,
+    0.012818,
+    0.013305,
+    0.013188,
+    0.012787,
+    0.012964,
+    0.012769,
+    0.012838
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -1232,17 +1232,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.006123,
-      0.003194,
-      0.0027,
-      0.002957,
-      0.002778,
-      0.002736,
-      0.00268,
-      0.002654,
-      0.002663,
-      0.088598,
-      0.004991
+      0.005081,
+      0.003189,
+      0.002685,
+      0.002732,
+      0.002553,
+      0.00274,
+      0.002497,
+      0.002515,
+      0.002619,
+      0.002653,
+      0.002574
     ],
     &quot;candidate_documents&quot;: 0,
     &quot;candidate_source_bytes&quot;: 0,
@@ -1276,17 +1276,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.022843,
-    0.016679,
-    0.014919,
-    0.014295,
-    0.014238,
-    0.014042,
-    0.014118,
-    0.014018,
-    0.013755,
-    0.013864,
-    0.01453
+    0.020697,
+    0.016412,
+    0.014807,
+    0.014213,
+    0.014485,
+    0.013908,
+    0.013579,
+    0.038321,
+    0.018114,
+    0.014355,
+    0.01445
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -1304,17 +1304,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.005568,
-      0.003097,
-      0.002798,
-      0.00276,
-      0.002644,
-      0.002725,
-      0.002668,
-      0.00257,
-      0.002587,
-      0.002681,
-      0.002631
+      0.004477,
+      0.003045,
+      0.002728,
+      0.002844,
+      0.002477,
+      0.002664,
+      0.002436,
+      0.002998,
+      0.002582,
+      0.002679,
+      0.002626
     ],
     &quot;candidate_documents&quot;: 0,
     &quot;candidate_source_bytes&quot;: 0,
@@ -1348,17 +1348,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.156367,
-    0.092634,
-    0.118183,
-    0.077356,
-    0.074916,
-    0.073502,
-    0.082409,
-    0.081634,
-    0.075815,
-    0.073961,
-    0.0735
+    0.093372,
+    0.078107,
+    0.07423,
+    0.073002,
+    0.073314,
+    0.072176,
+    0.072527,
+    0.072612,
+    0.074865,
+    0.089636,
+    0.075228
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -1376,17 +1376,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.006484,
-      0.006107,
-      0.004211,
-      0.00512,
-      0.004108,
-      0.005038,
-      0.0038,
-      0.005299,
-      0.003968,
-      0.005192,
-      0.00388
+      0.006188,
+      0.005501,
+      0.004209,
+      0.00497,
+      0.003676,
+      0.004807,
+      0.003792,
+      0.004831,
+      0.003678,
+      0.005475,
+      0.003855
     ],
     &quot;candidate_documents&quot;: 8,
     &quot;candidate_source_bytes&quot;: 346,
@@ -1503,17 +1503,17 @@
   ]
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.239157,
-    0.109067,
-    0.099075,
-    0.092373,
-    0.094228,
-    0.090513,
-    0.092157,
-    0.128805,
-    0.110061,
-    0.093789,
-    0.09253
+    0.118306,
+    0.095923,
+    0.095816,
+    0.090825,
+    0.093623,
+    0.091963,
+    0.095258,
+    0.16242,
+    0.098396,
+    0.08997,
+    0.187016
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;no_evidence&quot;,
@@ -1531,17 +1531,17 @@
   &quot;acceptable_alternatives&quot;: [],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.041787,
-      0.037088,
-      0.025272,
-      0.029113,
-      0.023848,
-      0.028816,
-      0.023718,
-      0.030771,
-      0.023513,
-      0.02921,
-      0.023367
+      0.03713,
+      0.031462,
+      0.02392,
+      0.028767,
+      0.023054,
+      0.028521,
+      0.044582,
+      0.032792,
+      0.023479,
+      0.028472,
+      0.023478
     ],
     &quot;candidate_documents&quot;: 9,
     &quot;candidate_source_bytes&quot;: 371,
@@ -1616,17 +1616,17 @@
   &quot;blocking_evidence&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.12454,
-    0.108589,
-    0.248673,
-    0.136467,
-    0.109789,
-    0.104934,
-    0.112962,
-    0.168854,
-    0.143518,
-    0.107479,
-    0.108441
+    0.143779,
+    0.11594,
+    0.106938,
+    0.106631,
+    0.10533,
+    0.102559,
+    0.108818,
+    0.103277,
+    0.12386,
+    0.103385,
+    0.105751
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;answered&quot;,
@@ -1689,17 +1689,17 @@
   ],
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.02191,
-      0.017127,
-      0.014618,
-      0.01787,
-      0.015286,
-      0.016614,
-      0.014907,
-      0.016768,
-      0.01461,
-      0.016478,
-      0.014824
+      0.023582,
+      0.017037,
+      0.014363,
+      0.0161,
+      0.014333,
+      0.016195,
+      0.015153,
+      0.015682,
+      0.014502,
+      0.016461,
+      0.014766
     ],
     &quot;candidate_documents&quot;: 9,
     &quot;candidate_source_bytes&quot;: 371,
@@ -1914,17 +1914,17 @@
   &quot;stale&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.013027,
-    0.009302,
-    0.008054,
-    0.007896,
-    0.007913,
-    0.007547,
-    0.009238,
-    0.007602,
-    0.007847,
-    0.007625,
-    0.007773
+    0.01301,
+    0.008817,
+    0.007988,
+    0.007332,
+    0.007764,
+    0.00724,
+    0.009253,
+    0.007578,
+    0.007592,
+    0.007414,
+    0.00752
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;current&quot;,
@@ -1971,17 +1971,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.02692,
-      0.009724,
-      0.009191,
-      0.008311,
-      0.008293,
-      0.008263,
-      0.008397,
-      0.00854,
-      0.008298,
-      0.008357,
-      0.008379
+      0.022147,
+      0.0095,
+      0.00906,
+      0.008164,
+      0.00809,
+      0.008337,
+      0.008132,
+      0.008139,
+      0.008186,
+      0.008225,
+      0.008369
     ]
   }
 }</pre></div></div></details><details class="case" id="case-21" data-status="pass"><summary><span class="idx">21</span><strong>column-fanout</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2012,17 +2012,17 @@
   }
 ]</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.004022,
-    0.002601,
-    0.002055,
-    0.001966,
+    0.003614,
+    0.002443,
     0.002009,
-    0.001999,
-    0.001955,
-    0.001973,
-    0.001919,
-    0.001949,
-    0.001975
+    0.001917,
+    0.001992,
+    0.001988,
+    0.001936,
+    0.001849,
+    0.00187,
+    0.001899,
+    0.001837
   ],
   &quot;actual&quot;: [
     {
@@ -2039,17 +2039,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.008162,
-      0.002962,
-      0.002286,
-      0.002171,
-      0.002203,
-      0.003782,
-      0.002155,
-      0.002061,
-      0.002206,
-      0.002183,
-      0.00205
+      0.006777,
+      0.002668,
+      0.00237,
+      0.001989,
+      0.002027,
+      0.002179,
+      0.002073,
+      0.002039,
+      0.001997,
+      0.00209,
+      0.002042
     ]
   }
 }</pre></div></div></details><details class="case" id="case-22" data-status="pass"><summary><span class="idx">22</span><strong>column-unrelated</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2062,17 +2062,17 @@
   &quot;changes&quot;: &quot;Two successful jobs share only the gross amount column.&quot;
 }</pre></div><div class="payload"><h4>Expected</h4><pre>[]</pre></div><div class="payload"><h4>Observed</h4><pre>[]</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.002106,
-    0.002187,
+    0.002047,
+    0.002024,
     0.001869,
-    0.002022,
-    0.002044,
-    0.00196,
-    0.00196,
-    0.001981,
-    0.001882,
-    0.001954,
-    0.001905
+    0.001919,
+    0.001912,
+    0.001868,
+    0.00182,
+    0.001914,
+    0.001871,
+    0.001912,
+    0.001904
   ],
   &quot;actual&quot;: [
     {
@@ -2089,17 +2089,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.002182,
-      0.002036,
-      0.001821,
-      0.001966,
+      0.002453,
+      0.002005,
+      0.003575,
+      0.001857,
       0.001805,
-      0.001817,
-      0.001797,
-      0.001843,
-      0.001772,
-      0.001843,
-      0.001985
+      0.001782,
+      0.001786,
+      0.001744,
+      0.00169,
+      0.001835,
+      0.001828
     ]
   }
 }</pre></div></div></details><details class="case" id="case-23" data-status="pass"><summary><span class="idx">23</span><strong>column-refund-impact</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2122,17 +2122,17 @@
   }
 ]</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.001928,
-    0.001868,
-    0.00186,
-    0.001829,
-    0.001852,
-    0.001985,
-    0.001856,
-    0.001864,
-    0.001836,
-    0.001782,
-    0.001824
+    0.001742,
+    0.001801,
+    0.001717,
+    0.001717,
+    0.001841,
+    0.001811,
+    0.001906,
+    0.001759,
+    0.001843,
+    0.001716,
+    0.001724
   ],
   &quot;actual&quot;: [
     {
@@ -2145,17 +2145,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.002306,
-      0.00209,
-      0.003626,
-      0.001895,
-      0.001964,
-      0.00194,
-      0.001853,
-      0.001953,
-      0.001923,
-      0.001869,
-      0.001864
+      0.002265,
+      0.002015,
+      0.003678,
+      0.001934,
+      0.00184,
+      0.001938,
+      0.001771,
+      0.001854,
+      0.001832,
+      0.001776,
+      0.001757
     ]
   }
 }</pre></div></div></details><details class="case" id="case-24" data-status="pass"><summary><span class="idx">24</span><strong>column-tenant</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2172,17 +2172,17 @@
   &quot;status&quot;: &quot;missing&quot;
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.001395,
-    0.00122,
-    0.001097,
-    0.001045,
-    0.001152,
-    0.001056,
-    0.001022,
-    0.001031,
+    0.00124,
+    0.00134,
+    0.001159,
     0.001094,
-    0.001126,
-    0.001075
+    0.001033,
+    0.001043,
+    0.001247,
+    0.001057,
+    0.001057,
+    0.001045,
+    0.001044
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;missing&quot;
@@ -2192,17 +2192,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.001591,
-      0.001279,
-      0.001156,
-      0.001105,
-      0.001025,
-      0.001049,
-      0.001087,
-      0.001046,
-      0.001083,
-      0.001101,
-      0.001021
+      0.001532,
+      0.001263,
+      0.001143,
+      0.001108,
+      0.001092,
+      0.001045,
+      0.016092,
+      0.00103,
+      0.001009,
+      0.001063,
+      0.000979
     ]
   }
 }</pre></div></div></details><details class="case" id="case-25" data-status="pass"><summary><span class="idx">25</span><strong>column-rename</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2297,17 +2297,17 @@
   ]
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.010444,
-    0.008172,
-    0.007851,
-    0.007489,
-    0.007973,
-    0.007483,
-    0.00759,
-    0.007484,
-    0.007618,
-    0.007776,
-    0.007811
+    0.010562,
+    0.00781,
+    0.007806,
+    0.0076,
+    0.007581,
+    0.007493,
+    0.007677,
+    0.007394,
+    0.007479,
+    0.007398,
+    0.007534
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;current&quot;,
@@ -2354,17 +2354,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.012345,
-      0.010642,
-      0.008525,
-      0.007955,
-      0.007989,
-      0.007985,
-      0.009476,
-      0.007916,
-      0.007858,
-      0.008102,
-      0.007994
+      0.012931,
+      0.008619,
+      0.009947,
+      0.007943,
+      0.008046,
+      0.007728,
+      0.009264,
+      0.007849,
+      0.007849,
+      0.007781,
+      0.007749
     ]
   }
 }</pre></div></div></details><details class="case" id="case-26" data-status="pass"><summary><span class="idx">26</span><strong>column-rerun</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2455,17 +2455,17 @@
   &quot;stale&quot;: []
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.008475,
-    0.010025,
-    0.007838,
-    0.007439,
-    0.02339,
-    0.008332,
-    0.007666,
-    0.00754,
-    0.008056,
-    0.011646,
-    0.007622
+    0.00836,
+    0.007911,
+    0.007571,
+    0.007364,
+    0.007607,
+    0.007433,
+    0.007704,
+    0.007393,
+    0.007892,
+    0.009421,
+    0.024197
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;current&quot;,
@@ -2512,17 +2512,17 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.011486,
-      0.00895,
-      0.008603,
-      0.008308,
-      0.008197,
-      0.010149,
-      0.008189,
-      0.014157,
-      0.008749,
-      0.008066,
-      0.008326
+      0.010341,
+      0.008721,
+      0.008678,
+      0.008086,
+      0.007865,
+      0.009656,
+      0.008184,
+      0.008147,
+      0.008064,
+      0.008112,
+      0.008299
     ]
   }
 }</pre></div></div></details><details class="case" id="case-27" data-status="pass"><summary><span class="idx">27</span><strong>column-drop</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
@@ -2617,17 +2617,17 @@
   ]
 }</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
   &quot;latency_ms&quot;: [
-    0.013294,
-    0.008218,
-    0.00857,
-    0.008007,
-    0.00799,
-    0.007714,
-    0.007665,
-    0.007605,
-    0.007615,
-    0.007377,
-    0.007621
+    0.009879,
+    0.009299,
+    0.007948,
+    0.007457,
+    0.007573,
+    0.0076,
+    0.00748,
+    0.007322,
+    0.007386,
+    0.007362,
+    0.007421
   ],
   &quot;actual&quot;: {
     &quot;status&quot;: &quot;current&quot;,
@@ -2674,18 +2674,18 @@
 }</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
   &quot;detail&quot;: {
     &quot;latency_ms&quot;: [
-      0.011492,
-      0.054047,
-      0.01092,
-      0.008146,
-      0.007856,
-      0.009875,
-      0.008042,
-      0.007744,
-      0.007856,
-      0.007974,
-      0.007954
+      0.009772,
+      0.048599,
+      0.009254,
+      0.00788,
+      0.007722,
+      0.009869,
+      0.007973,
+      0.007721,
+      0.007656,
+      0.007776,
+      0.007756
     ]
   }
 }</pre></div></div></details></div><p class="empty" id="no-cases" hidden>No matching cases.</p></section>
-<section class="card methods"><h2>How to interpret this benchmark</h2><dl><dt>Method</dt><dd>Replay independent typed path and UTF-8 byte-span answer keys on synthetic mobile operations sheets. Each of 14 path inputs runs 11 times per arm, alternating order; fixture setup is outside the timer. Eight accounting column queries exercise an actual subtraction over scoped source snapshots, its two parents, downstream consumers and stale-schema checks. Five additional citation-lifecycle cases compare the resolver with scoped document/quote lookup. A path passes only when its status, answer, evidence for conflicts/cycles and every source revision, direction, offset and quote match an admissible proof. Two independently valid records are accepted for duplicate support.</dd><dt>Limits</dt><dd>Small hand-authored singular-answer fact grammar and caller-supplied plan. Same evidence parser in both arms. Text ranking returns at most four documents. Graph mode scans the authorized in-memory index. Candidate bytes count source size, not model context. One-host warm query times exclude index build, persistence, network, identity authentication and deployment. Column tests cover single-period integer snapshot arithmetic and explicitly instrumented jobs. General SQL inference, external warehouse logs, row-level sharing, joins and currency conversion are outside the measurement.  No external model or provider billing was exercised.</dd><dt>Implementation</dt><dd>benchmarks/lineage_cases.py</dd><dt>Provenance</dt><dd>lineage-cases.json</dd></dl></section><p class="runline">Report run <code>862d5c318a96</code><span>Generated 2026-12-09T23:43:16+00:00</span></p></main></div></div></body></html>
+<section class="card methods"><h2>How to interpret this benchmark</h2><dl><dt>Method</dt><dd>Replay independent typed path and UTF-8 byte-span answer keys on synthetic mobile operations sheets. Each of 14 path inputs runs 11 times per arm, alternating order; fixture setup is outside the timer. Eight accounting column queries exercise an actual subtraction over scoped source snapshots, its two parents, downstream consumers and stale-schema checks. Five additional citation-lifecycle cases compare the resolver with scoped document/quote lookup. A path passes only when its status, answer, evidence for conflicts/cycles and every source revision, direction, offset and quote match an admissible proof. Two independently valid records are accepted for duplicate support.</dd><dt>Limits</dt><dd>Small hand-authored singular-answer fact grammar and caller-supplied plan. Same evidence parser in both arms. Text ranking returns at most four documents. Graph mode scans the authorized in-memory index. Candidate bytes count source size, not model context. One-host warm query times exclude index build, persistence, network, identity authentication and deployment. Column tests cover single-period integer snapshot arithmetic and explicitly instrumented jobs. General SQL inference, external warehouse logs, row-level sharing, joins and currency conversion are outside the measurement.  No external model or provider billing was exercised.</dd><dt>Implementation</dt><dd>benchmarks/lineage_cases.py</dd><dt>Provenance</dt><dd>lineage-cases.json</dd></dl></section><p class="runline">Report run <code>8d9962fb7893</code><span>Generated 2026-12-09T23:48:24+00:00</span></p></main></div></div></body></html>

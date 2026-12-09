@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T23:42:12.398322+00:00",
+  "generated_at": "2026-12-09T23:47:23.468438+00:00",
   "repetitions": 3,
   "timing_method": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
   "paired_timing_method": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -23,33 +23,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          54.646568,
-          53.370622,
-          53.143245
+          58.636597,
+          47.477779,
+          51.472986
         ],
         "cpu_ms_samples": [
-          17.02069,
-          16.360492,
-          15.572322
+          18.056579,
+          14.982014,
+          14.842574
         ],
-        "wall_ms_median": 53.370622,
-        "cpu_ms_median": 16.360492
+        "wall_ms_median": 51.472986,
+        "cpu_ms_median": 14.982014
       },
       "paired_timings": [
         {
           "case": "Portfolio registry",
           "enabled_ms_samples": [
-            2.4701,
-            2.5612,
-            2.4625
+            2.4787,
+            2.6218,
+            2.7007
           ],
           "baseline_ms_samples": [
-            0.0058,
-            0.0049,
-            0.0049
+            0.0055,
+            0.0043,
+            0.0042
           ],
-          "enabled_ms_median": 2.4701,
-          "baseline_ms_median": 0.0049
+          "enabled_ms_median": 2.6218,
+          "baseline_ms_median": 0.0043
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -65,12 +65,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 53.370622,
+          "value": 51.472986,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 16.360492,
+          "value": 14.982014,
           "unit": "ms"
         },
         {
@@ -102,33 +102,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          9.718868,
-          7.891843,
-          9.245144
+          6.771407,
+          8.595494,
+          7.631194
         ],
         "cpu_ms_samples": [
-          2.908425,
-          2.781617,
-          2.642291
+          2.216974,
+          2.608552,
+          2.326948
         ],
-        "wall_ms_median": 9.245144,
-        "cpu_ms_median": 2.781617
+        "wall_ms_median": 7.631194,
+        "cpu_ms_median": 2.326948
       },
       "paired_timings": [
         {
           "case": "Resolve with reviewed remedy",
           "enabled_ms_samples": [
-            4.9772,
-            3.8607,
-            4.8695
+            3.0218,
+            3.9086,
+            3.5554
           ],
           "baseline_ms_samples": [
-            0.1262,
-            0.2552,
-            0.145
+            0.1236,
+            0.2913,
+            0.1531
           ],
-          "enabled_ms_median": 4.8695,
-          "baseline_ms_median": 0.145
+          "enabled_ms_median": 3.5554,
+          "baseline_ms_median": 0.1531
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -144,12 +144,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 9.245144,
+          "value": 7.631194,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 2.781617,
+          "value": 2.326948,
           "unit": "ms"
         },
         {
@@ -181,33 +181,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          43.846708,
-          44.298244,
-          59.818301
+          49.568843,
+          44.280003,
+          46.031181
         ],
         "cpu_ms_samples": [
-          12.935389,
-          12.92311,
-          12.807597
+          13.056684,
+          11.668712,
+          10.741745
         ],
-        "wall_ms_median": 44.298244,
-        "cpu_ms_median": 12.92311
+        "wall_ms_median": 46.031181,
+        "cpu_ms_median": 11.668712
       },
       "paired_timings": [
         {
           "case": "Schema rejection versus JSON parsing",
           "enabled_ms_samples": [
-            0.0167,
-            0.013,
-            0.012
+            0.0166,
+            0.0135,
+            0.0127
           ],
           "baseline_ms_samples": [
-            0.0047,
-            0.005,
-            0.0038
+            0.0045,
+            0.0053,
+            0.0039
           ],
-          "enabled_ms_median": 0.013,
-          "baseline_ms_median": 0.0047
+          "enabled_ms_median": 0.0135,
+          "baseline_ms_median": 0.0045
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -223,12 +223,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 44.298244,
+          "value": 46.031181,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 12.92311,
+          "value": 11.668712,
           "unit": "ms"
         },
         {
@@ -260,33 +260,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          11.614339,
-          8.62573,
-          9.287269
+          7.30772,
+          8.873315,
+          8.125201
         ],
         "cpu_ms_samples": [
-          3.589951,
-          3.102717,
-          3.477278
+          2.691788,
+          3.108782,
+          3.394927
         ],
-        "wall_ms_median": 9.287269,
-        "cpu_ms_median": 3.477278
+        "wall_ms_median": 8.125201,
+        "cpu_ms_median": 3.108782
       },
       "paired_timings": [
         {
           "case": "Retired digest",
           "enabled_ms_samples": [
-            0.1384,
-            0.1359,
-            0.1437
+            0.1291,
+            0.2412,
+            0.1448
           ],
           "baseline_ms_samples": [
-            0.0013,
-            0.0016,
-            0.0016
+            0.0014,
+            0.0017,
+            0.0015
           ],
-          "enabled_ms_median": 0.1384,
-          "baseline_ms_median": 0.0016
+          "enabled_ms_median": 0.1448,
+          "baseline_ms_median": 0.0015
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -302,12 +302,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 9.287269,
+          "value": 8.125201,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 3.477278,
+          "value": 3.108782,
           "unit": "ms"
         },
         {
@@ -339,33 +339,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          67.386699,
-          61.946649,
-          70.464656
+          64.025527,
+          54.437201,
+          62.705389
         ],
         "cpu_ms_samples": [
-          21.211964,
-          21.121011,
-          21.152605
+          20.427013,
+          19.048966,
+          19.525202
         ],
-        "wall_ms_median": 67.386699,
-        "cpu_ms_median": 21.152605
+        "wall_ms_median": 62.705389,
+        "cpu_ms_median": 19.525202
       },
       "paired_timings": [
         {
           "case": "Canary and rollback",
           "enabled_ms_samples": [
-            21.0253,
-            20.7608,
-            21.8236
+            22.8603,
+            20.5694,
+            21.4747
           ],
           "baseline_ms_samples": [
-            12.1713,
-            10.4146,
-            10.469
+            10.0959,
+            9.0439,
+            9.2056
           ],
-          "enabled_ms_median": 21.0253,
-          "baseline_ms_median": 10.469
+          "enabled_ms_median": 21.4747,
+          "baseline_ms_median": 9.2056
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -381,12 +381,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 67.386699,
+          "value": 62.705389,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 21.152605,
+          "value": 19.525202,
           "unit": "ms"
         },
         {
@@ -418,33 +418,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          9.605381,
-          9.895037,
-          8.078939
+          8.497819,
+          11.136498,
+          8.178033
         ],
         "cpu_ms_samples": [
-          3.357832,
-          3.209784,
-          3.303222
+          2.915697,
+          4.334519,
+          2.699126
         ],
-        "wall_ms_median": 9.605381,
-        "cpu_ms_median": 3.303222
+        "wall_ms_median": 8.497819,
+        "cpu_ms_median": 2.915697
       },
       "paired_timings": [
         {
           "case": "Expiry boundary",
           "enabled_ms_samples": [
-            2.2651,
-            1.9834,
-            1.8875
+            1.9925,
+            2.266,
+            2.0673
           ],
           "baseline_ms_samples": [
-            0.0044,
-            0.0029,
-            0.0021
+            0.0046,
+            0.0035,
+            0.002
           ],
-          "enabled_ms_median": 1.9834,
-          "baseline_ms_median": 0.0029
+          "enabled_ms_median": 2.0673,
+          "baseline_ms_median": 0.0035
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -460,12 +460,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 9.605381,
+          "value": 8.497819,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 3.303222,
+          "value": 2.915697,
           "unit": "ms"
         },
         {
@@ -497,17 +497,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          161.84167,
-          157.226689,
-          168.197959
+          150.169821,
+          141.424944,
+          142.17188
         ],
         "cpu_ms_samples": [
-          41.515403,
-          42.07318,
-          42.465944
+          39.294332,
+          35.855195,
+          35.955171
         ],
-        "wall_ms_median": 161.84167,
-        "cpu_ms_median": 42.07318
+        "wall_ms_median": 142.17188,
+        "cpu_ms_median": 35.955171
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -523,12 +523,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 161.84167,
+          "value": 142.17188,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 42.07318,
+          "value": 35.955171,
           "unit": "ms"
         },
         {
@@ -560,33 +560,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          14.014048,
-          12.889203,
-          14.992745
+          14.158478,
+          10.497956,
+          12.463194
         ],
         "cpu_ms_samples": [
-          6.002779,
-          6.332847,
-          6.249912
+          5.290655,
+          4.728251,
+          4.875208
         ],
-        "wall_ms_median": 14.014048,
-        "cpu_ms_median": 6.249912
+        "wall_ms_median": 12.463194,
+        "cpu_ms_median": 4.875208
       },
       "paired_timings": [
         {
           "case": "Verified conflicting sources",
           "enabled_ms_samples": [
-            6.1598,
-            5.1374,
-            5.6406
+            5.1363,
+            3.9407,
+            5.2507
           ],
           "baseline_ms_samples": [
-            5.0331,
-            4.976,
-            7.0767
+            5.7703,
+            3.9928,
+            4.5382
           ],
-          "enabled_ms_median": 5.6406,
-          "baseline_ms_median": 5.0331
+          "enabled_ms_median": 5.1363,
+          "baseline_ms_median": 4.5382
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -602,12 +602,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 14.014048,
+          "value": 12.463194,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 6.249912,
+          "value": 4.875208,
           "unit": "ms"
         },
         {
@@ -639,17 +639,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          293.054981,
-          286.77023,
-          251.761022
+          242.788922,
+          212.220073,
+          238.863334
         ],
         "cpu_ms_samples": [
-          95.383783,
-          80.007688,
-          68.024165
+          63.69341,
+          58.970148,
+          62.334671
         ],
-        "wall_ms_median": 286.77023,
-        "cpu_ms_median": 80.007688
+        "wall_ms_median": 238.863334,
+        "cpu_ms_median": 62.334671
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -665,12 +665,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 286.77023,
+          "value": 238.863334,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 80.007688,
+          "value": 62.334671,
           "unit": "ms"
         },
         {
@@ -702,17 +702,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.027858,
-          0.010428,
-          0.010417
+          0.011374,
+          0.01044,
+          0.013164
         ],
         "cpu_ms_samples": [
-          0.025561,
-          0.008883,
-          0.00892
+          0.009617,
+          0.00884,
+          0.011343
         ],
-        "wall_ms_median": 0.010428,
-        "cpu_ms_median": 0.00892
+        "wall_ms_median": 0.011374,
+        "cpu_ms_median": 0.009617
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -728,12 +728,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.010428,
+          "value": 0.011374,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.00892,
+          "value": 0.009617,
           "unit": "ms"
         },
         {
@@ -765,17 +765,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          640.131128,
-          652.254979,
-          597.862974
+          558.699015,
+          619.319519,
+          545.053045
         ],
         "cpu_ms_samples": [
-          185.216116,
-          190.617868,
-          167.590063
+          145.010785,
+          165.19869,
+          143.376811
         ],
-        "wall_ms_median": 640.131128,
-        "cpu_ms_median": 185.216116
+        "wall_ms_median": 558.699015,
+        "cpu_ms_median": 145.010785
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -791,12 +791,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 640.131128,
+          "value": 558.699015,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 185.216116,
+          "value": 145.010785,
           "unit": "ms"
         },
         {
@@ -828,33 +828,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          22.245067,
-          34.536645,
-          24.596716
+          20.91144,
+          24.014687,
+          21.449519
         ],
         "cpu_ms_samples": [
-          9.281456,
-          9.585598,
-          8.495428
+          8.298045,
+          9.185967,
+          9.092941
         ],
-        "wall_ms_median": 24.596716,
-        "cpu_ms_median": 9.281456
+        "wall_ms_median": 21.449519,
+        "cpu_ms_median": 9.092941
       },
       "paired_timings": [
         {
           "case": "Concurrent fan-out and join",
           "enabled_ms_samples": [
-            17.082,
-            28.2211,
-            15.2426
+            15.0795,
+            18.0196,
+            15.6472
           ],
           "baseline_ms_samples": [
-            5.11,
-            6.2405,
-            9.293
+            5.7791,
+            5.9404,
+            5.7449
           ],
-          "enabled_ms_median": 17.082,
-          "baseline_ms_median": 6.2405
+          "enabled_ms_median": 15.6472,
+          "baseline_ms_median": 5.7791
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -870,12 +870,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 24.596716,
+          "value": 21.449519,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 9.281456,
+          "value": 9.092941,
           "unit": "ms"
         },
         {
@@ -907,33 +907,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          12.737865,
-          13.250677,
-          10.781208
+          11.425536,
+          11.763661,
+          14.069844
         ],
         "cpu_ms_samples": [
-          3.513551,
-          4.100144,
-          3.252418
+          3.022463,
+          3.507436,
+          3.736895
         ],
-        "wall_ms_median": 12.737865,
-        "cpu_ms_median": 3.513551
+        "wall_ms_median": 11.763661,
+        "cpu_ms_median": 3.507436
       },
       "paired_timings": [
         {
           "case": "Expired handoff",
           "enabled_ms_samples": [
-            0.1783,
-            0.5628,
-            0.1671
+            0.1789,
+            0.1719,
+            0.2001
           ],
           "baseline_ms_samples": [
-            1.3459,
-            1.6061,
-            1.6599
+            2.3314,
+            1.8213,
+            2.9818
           ],
-          "enabled_ms_median": 0.1783,
-          "baseline_ms_median": 1.6061
+          "enabled_ms_median": 0.1789,
+          "baseline_ms_median": 2.3314
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -949,12 +949,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 12.737865,
+          "value": 11.763661,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 3.513551,
+          "value": 3.507436,
           "unit": "ms"
         },
         {
@@ -986,33 +986,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          16.162698,
-          15.073551,
-          17.92205
+          17.958339,
+          15.372498,
+          18.241141
         ],
         "cpu_ms_samples": [
-          6.95609,
-          7.000448,
-          7.307406
+          7.649503,
+          6.646363,
+          7.432981
         ],
-        "wall_ms_median": 16.162698,
-        "cpu_ms_median": 7.000448
+        "wall_ms_median": 17.958339,
+        "cpu_ms_median": 7.432981
       },
       "paired_timings": [
         {
           "case": "Unknown service",
           "enabled_ms_samples": [
-            4.6913,
-            4.0539,
-            5.0248
+            4.659,
+            3.9806,
+            5.0542
           ],
           "baseline_ms_samples": [
-            4.7034,
-            4.2286,
-            5.1357
+            5.5411,
+            4.4132,
+            5.1739
           ],
-          "enabled_ms_median": 4.6913,
-          "baseline_ms_median": 4.7034
+          "enabled_ms_median": 4.659,
+          "baseline_ms_median": 5.1739
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1028,12 +1028,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 16.162698,
+          "value": 17.958339,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 7.000448,
+          "value": 7.432981,
           "unit": "ms"
         },
         {
@@ -1065,33 +1065,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          19.993855,
-          19.577069,
-          21.461155
+          18.243806,
+          24.744444,
+          21.990505
         ],
         "cpu_ms_samples": [
-          5.90445,
-          5.71039,
-          5.61598
+          4.9792,
+          7.27645,
+          6.409263
         ],
-        "wall_ms_median": 19.993855,
-        "cpu_ms_median": 5.71039
+        "wall_ms_median": 21.990505,
+        "cpu_ms_median": 6.409263
       },
       "paired_timings": [
         {
           "case": "resume after disconnect",
           "enabled_ms_samples": [
-            0.34149,
-            0.32901,
-            0.29513
+            0.30099,
+            0.42461,
+            0.30277
           ],
           "baseline_ms_samples": [
-            6.70181,
-            6.53775,
-            6.73859
+            6.95015,
+            9.85782,
+            7.61188
           ],
-          "enabled_ms_median": 0.32901,
-          "baseline_ms_median": 6.70181
+          "enabled_ms_median": 0.30277,
+          "baseline_ms_median": 7.61188
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1107,12 +1107,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 19.993855,
+          "value": 21.990505,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 5.71039,
+          "value": 6.409263,
           "unit": "ms"
         },
         {
@@ -1144,33 +1144,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.065788,
-          0.059724,
-          0.058694
+          0.064069,
+          0.132976,
+          0.068046
         ],
         "cpu_ms_samples": [
-          0.064632,
-          0.058653,
-          0.056852
+          0.063382,
+          0.131956,
+          0.066851
         ],
-        "wall_ms_median": 0.059724,
-        "cpu_ms_median": 0.058653
+        "wall_ms_median": 0.068046,
+        "cpu_ms_median": 0.066851
       },
       "paired_timings": [
         {
           "case": "read public policy",
           "enabled_ms_samples": [
-            0.0046,
-            0.00415,
-            0.00457
+            0.00461,
+            0.00488,
+            0.00426
           ],
           "baseline_ms_samples": [
-            0.00368,
-            0.0041,
-            0.00333
+            0.00361,
+            0.00412,
+            0.01229
           ],
-          "enabled_ms_median": 0.00457,
-          "baseline_ms_median": 0.00368
+          "enabled_ms_median": 0.00461,
+          "baseline_ms_median": 0.00412
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1186,12 +1186,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.059724,
+          "value": 0.068046,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.058653,
+          "value": 0.066851,
           "unit": "ms"
         },
         {
@@ -1223,33 +1223,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.067327,
-          0.062013,
-          0.108468
+          0.06351,
+          0.067336,
+          0.147552
         ],
         "cpu_ms_samples": [
-          0.067351,
-          0.062065,
-          0.108713
+          0.063484,
+          0.066945,
+          0.147876
         ],
-        "wall_ms_median": 0.067327,
-        "cpu_ms_median": 0.067351
+        "wall_ms_median": 0.067336,
+        "cpu_ms_median": 0.066945
       },
       "paired_timings": [
         {
           "case": "delegate priority one",
           "enabled_ms_samples": [
-            0.03028,
-            0.02869,
-            0.07401
+            0.02764,
+            0.03069,
+            0.11148
           ],
           "baseline_ms_samples": [
-            0.00335,
-            0.00188,
-            0.00192
+            0.00293,
+            0.00198,
+            0.00183
           ],
-          "enabled_ms_median": 0.03028,
-          "baseline_ms_median": 0.00192
+          "enabled_ms_median": 0.03069,
+          "baseline_ms_median": 0.00198
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1265,12 +1265,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.067327,
+          "value": 0.067336,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.067351,
+          "value": 0.066945,
           "unit": "ms"
         },
         {
@@ -1302,33 +1302,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.153144,
-          0.098622,
-          0.108473
+          0.203724,
+          0.138554,
+          0.12047
         ],
         "cpu_ms_samples": [
-          0.153226,
-          0.098662,
-          0.108259
+          0.204146,
+          0.138703,
+          0.120155
         ],
-        "wall_ms_median": 0.108473,
-        "cpu_ms_median": 0.108259
+        "wall_ms_median": 0.138554,
+        "cpu_ms_median": 0.138703
       },
       "paired_timings": [
         {
           "case": "revoked issuer",
           "enabled_ms_samples": [
-            0.00077,
-            0.00063,
-            0.00086
+            0.00086,
+            0.00076,
+            0.00097
           ],
           "baseline_ms_samples": [
-            0.00854,
-            0.00679,
-            0.00712
+            0.00848,
+            0.00762,
+            0.00747
           ],
-          "enabled_ms_median": 0.00077,
-          "baseline_ms_median": 0.00712
+          "enabled_ms_median": 0.00086,
+          "baseline_ms_median": 0.00762
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1344,12 +1344,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.108473,
+          "value": 0.138554,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.108259,
+          "value": 0.138703,
           "unit": "ms"
         },
         {
@@ -1381,33 +1381,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.028293,
-          0.038348,
-          0.025171
+          0.028882,
+          0.02774,
+          0.026256
         ],
         "cpu_ms_samples": [
-          0.028125,
-          0.038286,
-          0.025083
+          0.028398,
+          0.027587,
+          0.026113
         ],
-        "wall_ms_median": 0.028293,
-        "cpu_ms_median": 0.028125
+        "wall_ms_median": 0.02774,
+        "cpu_ms_median": 0.027587
       },
       "paired_timings": [
         {
           "case": "escaped content",
           "enabled_ms_samples": [
-            0.00897,
-            0.00996,
-            0.0084
+            0.0091,
+            0.00954,
+            0.0083
           ],
           "baseline_ms_samples": [
-            0.00184,
-            0.00189,
-            0.00165
+            0.00178,
+            0.00188,
+            0.00155
           ],
-          "enabled_ms_median": 0.00897,
-          "baseline_ms_median": 0.00184
+          "enabled_ms_median": 0.0091,
+          "baseline_ms_median": 0.00178
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1423,12 +1423,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.028293,
+          "value": 0.02774,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.028125,
+          "value": 0.027587,
           "unit": "ms"
         },
         {
@@ -1460,33 +1460,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.088364,
-          0.073072,
-          0.087109
+          0.084927,
+          0.101318,
+          0.080722
         ],
         "cpu_ms_samples": [
-          0.088433,
-          0.072998,
-          0.087181
+          0.084948,
+          0.10146,
+          0.080741
         ],
-        "wall_ms_median": 0.087109,
-        "cpu_ms_median": 0.087181
+        "wall_ms_median": 0.084927,
+        "cpu_ms_median": 0.084948
       },
       "paired_timings": [
         {
           "case": "duplicate sequence",
           "enabled_ms_samples": [
-            0.00201,
-            0.0014,
-            0.00168
+            0.00185,
+            0.00149,
+            0.00154
           ],
           "baseline_ms_samples": [
-            0.0197,
-            0.01691,
-            0.01708
+            0.01872,
+            0.01776,
+            0.01723
           ],
-          "enabled_ms_median": 0.00168,
-          "baseline_ms_median": 0.01708
+          "enabled_ms_median": 0.00154,
+          "baseline_ms_median": 0.01776
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1502,12 +1502,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.087109,
+          "value": 0.084927,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.087181,
+          "value": 0.084948,
           "unit": "ms"
         },
         {
@@ -1539,33 +1539,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          5.306834,
-          3.576627,
-          3.649513
+          4.683194,
+          5.363332,
+          3.562809
         ],
         "cpu_ms_samples": [
-          1.560912,
-          1.319004,
-          1.204379
+          1.822135,
+          1.595825,
+          1.389657
         ],
-        "wall_ms_median": 3.649513,
-        "cpu_ms_median": 1.319004
+        "wall_ms_median": 4.683194,
+        "cpu_ms_median": 1.595825
       },
       "paired_timings": [
         {
           "case": "local classification",
           "enabled_ms_samples": [
-            0.31966,
-            0.04542,
-            0.04654
+            0.40574,
+            0.04822,
+            0.2871
           ],
           "baseline_ms_samples": [
-            0.00718,
+            0.00744,
             0.00605,
-            0.0056
+            0.00633
           ],
-          "enabled_ms_median": 0.04654,
-          "baseline_ms_median": 0.00605
+          "enabled_ms_median": 0.2871,
+          "baseline_ms_median": 0.00633
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1581,12 +1581,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 3.649513,
+          "value": 4.683194,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 1.319004,
+          "value": 1.595825,
           "unit": "ms"
         },
         {
@@ -1618,33 +1618,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.196256,
-          0.061566,
-          0.117933
+          0.238986,
+          0.069383,
+          0.123749
         ],
         "cpu_ms_samples": [
-          0.19587,
-          0.060977,
-          0.117628
+          0.238923,
+          0.068571,
+          0.123479
         ],
-        "wall_ms_median": 0.117933,
-        "cpu_ms_median": 0.117628
+        "wall_ms_median": 0.123749,
+        "cpu_ms_median": 0.123479
       },
       "paired_timings": [
         {
           "case": "valid duration",
           "enabled_ms_samples": [
-            0.16171,
-            0.03155,
-            0.07711
+            0.20189,
+            0.03798,
+            0.05947
           ],
           "baseline_ms_samples": [
-            0.00698,
-            0.00375,
-            0.00627
+            0.00722,
+            0.00371,
+            0.00414
           ],
-          "enabled_ms_median": 0.07711,
-          "baseline_ms_median": 0.00627
+          "enabled_ms_median": 0.05947,
+          "baseline_ms_median": 0.00414
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1660,12 +1660,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.117933,
+          "value": 0.123749,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.117628,
+          "value": 0.123479,
           "unit": "ms"
         },
         {
@@ -1697,33 +1697,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          112.370335,
-          109.826912,
-          114.514792
+          114.473776,
+          139.564889,
+          134.922943
         ],
         "cpu_ms_samples": [
-          28.744835,
-          28.800397,
-          29.789802
+          27.017801,
+          44.989539,
+          31.328206
         ],
-        "wall_ms_median": 112.370335,
-        "cpu_ms_median": 28.800397
+        "wall_ms_median": 134.922943,
+        "cpu_ms_median": 31.328206
       },
       "paired_timings": [
         {
           "case": "revoked before dispatch",
           "enabled_ms_samples": [
-            2.92156,
-            2.69541,
-            3.25575
+            2.59256,
+            2.94594,
+            3.42513
           ],
           "baseline_ms_samples": [
-            3.3114,
-            3.65593,
-            4.16016
+            3.49108,
+            4.03966,
+            3.12539
           ],
-          "enabled_ms_median": 2.92156,
-          "baseline_ms_median": 3.65593
+          "enabled_ms_median": 2.94594,
+          "baseline_ms_median": 3.49108
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1739,12 +1739,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 112.370335,
+          "value": 134.922943,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 28.800397,
+          "value": 31.328206,
           "unit": "ms"
         },
         {
@@ -1776,33 +1776,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.047612,
-          0.044643,
-          0.040553
+          0.047967,
+          0.042578,
+          0.038446
         ],
         "cpu_ms_samples": [
-          0.045818,
-          0.042503,
-          0.038136
+          0.045999,
+          0.039673,
+          0.036109
         ],
-        "wall_ms_median": 0.044643,
-        "cpu_ms_median": 0.042503
+        "wall_ms_median": 0.042578,
+        "cpu_ms_median": 0.039673
       },
       "paired_timings": [
         {
           "case": "step limit",
           "enabled_ms_samples": [
-            0.00356,
+            0.00417,
             0.00391,
-            0.00291
+            0.00327
           ],
           "baseline_ms_samples": [
-            0.00324,
-            0.00155,
-            0.00142
+            0.00336,
+            0.0015,
+            0.00151
           ],
-          "enabled_ms_median": 0.00356,
-          "baseline_ms_median": 0.00155
+          "enabled_ms_median": 0.00391,
+          "baseline_ms_median": 0.00151
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1818,12 +1818,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.044643,
+          "value": 0.042578,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.042503,
+          "value": 0.039673,
           "unit": "ms"
         },
         {
@@ -1855,33 +1855,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.111903,
-          0.178216,
-          0.102677
+          0.108348,
+          0.271664,
+          0.123139
         ],
         "cpu_ms_samples": [
-          0.112004,
-          0.178613,
-          0.102688
+          0.108457,
+          0.272168,
+          0.123311
         ],
-        "wall_ms_median": 0.111903,
-        "cpu_ms_median": 0.112004
+        "wall_ms_median": 0.123139,
+        "cpu_ms_median": 0.123311
       },
       "paired_timings": [
         {
           "case": "run approved skill",
           "enabled_ms_samples": [
-            0.04364,
-            0.04351,
-            0.04006
+            0.04251,
+            0.13788,
+            0.04076
           ],
           "baseline_ms_samples": [
-            0.00814,
-            0.00646,
-            0.00612
+            0.00741,
+            0.0066,
+            0.00618
           ],
-          "enabled_ms_median": 0.04351,
-          "baseline_ms_median": 0.00646
+          "enabled_ms_median": 0.04251,
+          "baseline_ms_median": 0.0066
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1897,12 +1897,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.111903,
+          "value": 0.123139,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.112004,
+          "value": 0.123311,
           "unit": "ms"
         },
         {
@@ -1934,33 +1934,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          20.51328,
-          20.826334,
-          22.049408
+          23.819095,
+          22.843014,
+          27.067414
         ],
         "cpu_ms_samples": [
-          6.28215,
-          6.397017,
-          6.244347
+          5.769886,
+          6.011734,
+          8.783478
         ],
-        "wall_ms_median": 20.826334,
-        "cpu_ms_median": 6.28215
+        "wall_ms_median": 23.819095,
+        "cpu_ms_median": 6.011734
       },
       "paired_timings": [
         {
           "case": "same intent after reopening",
           "enabled_ms_samples": [
-            0.28128,
-            0.30197,
-            0.35082
+            0.27938,
+            0.33927,
+            0.29215
           ],
           "baseline_ms_samples": [
-            3.60032,
-            3.28763,
-            3.48157
+            5.22286,
+            3.70843,
+            4.24167
           ],
-          "enabled_ms_median": 0.30197,
-          "baseline_ms_median": 3.48157
+          "enabled_ms_median": 0.29215,
+          "baseline_ms_median": 4.24167
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -1976,12 +1976,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 20.826334,
+          "value": 23.819095,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 6.28215,
+          "value": 6.011734,
           "unit": "ms"
         },
         {
@@ -2013,17 +2013,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          135.596068,
-          129.988203,
-          190.653876
+          108.89291,
+          111.943602,
+          111.992685
         ],
         "cpu_ms_samples": [
-          50.081454,
-          38.989901,
-          48.745594
+          30.737621,
+          30.875785,
+          33.188278
         ],
-        "wall_ms_median": 135.596068,
-        "cpu_ms_median": 48.745594
+        "wall_ms_median": 111.943602,
+        "cpu_ms_median": 30.875785
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2039,12 +2039,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 135.596068,
+          "value": 111.943602,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 48.745594,
+          "value": 30.875785,
           "unit": "ms"
         },
         {
@@ -2076,17 +2076,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.163133,
-          0.045343,
-          0.040078
+          0.073121,
+          0.041397,
+          0.03945
         ],
         "cpu_ms_samples": [
-          0.161792,
-          0.043627,
-          0.038219
+          0.071776,
+          0.039806,
+          0.037804
         ],
-        "wall_ms_median": 0.045343,
-        "cpu_ms_median": 0.043627
+        "wall_ms_median": 0.041397,
+        "cpu_ms_median": 0.039806
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2102,12 +2102,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.045343,
+          "value": 0.041397,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.043627,
+          "value": 0.039806,
           "unit": "ms"
         },
         {
@@ -2139,17 +2139,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          18.377687,
-          28.685043,
-          23.676759
+          18.241589,
+          18.479627,
+          17.913029
         ],
         "cpu_ms_samples": [
-          6.370585,
-          7.294843,
-          6.906684
+          5.162433,
+          5.076088,
+          5.321526
         ],
-        "wall_ms_median": 23.676759,
-        "cpu_ms_median": 6.906684
+        "wall_ms_median": 18.241589,
+        "cpu_ms_median": 5.162433
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2165,12 +2165,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 23.676759,
+          "value": 18.241589,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 6.906684,
+          "value": 5.162433,
           "unit": "ms"
         },
         {
@@ -2202,17 +2202,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          4.886166,
-          5.265853,
-          5.228284
+          4.221835,
+          4.806204,
+          4.441764
         ],
         "cpu_ms_samples": [
-          4.906496,
-          5.266606,
-          5.109784
+          4.221898,
+          4.806524,
+          4.441884
         ],
-        "wall_ms_median": 5.228284,
-        "cpu_ms_median": 5.109784
+        "wall_ms_median": 4.441764,
+        "cpu_ms_median": 4.441884
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2228,12 +2228,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 5.228284,
+          "value": 4.441764,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 5.109784,
+          "value": 4.441884,
           "unit": "ms"
         },
         {
@@ -2265,17 +2265,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.138991,
-          0.045686,
-          0.042235
+          0.04847,
+          0.039551,
+          0.038026
         ],
         "cpu_ms_samples": [
-          0.117725,
-          0.042972,
-          0.040422
+          0.047204,
+          0.037713,
+          0.036543
         ],
-        "wall_ms_median": 0.045686,
-        "cpu_ms_median": 0.042972
+        "wall_ms_median": 0.039551,
+        "cpu_ms_median": 0.037713
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2291,12 +2291,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.045686,
+          "value": 0.039551,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.042972,
+          "value": 0.037713,
           "unit": "ms"
         },
         {
@@ -2328,17 +2328,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.207827,
-          0.146472,
-          0.143014
+          0.177451,
+          0.212926,
+          0.164363
         ],
         "cpu_ms_samples": [
-          0.207588,
-          0.146603,
-          0.143041
+          0.177525,
+          0.214135,
+          0.164507
         ],
-        "wall_ms_median": 0.146472,
-        "cpu_ms_median": 0.146603
+        "wall_ms_median": 0.177451,
+        "cpu_ms_median": 0.177525
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2354,12 +2354,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.146472,
+          "value": 0.177451,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.146603,
+          "value": 0.177525,
           "unit": "ms"
         },
         {
@@ -2391,17 +2391,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          40.775534,
-          43.916322,
-          54.090501
+          38.642279,
+          41.713416,
+          40.917882
         ],
         "cpu_ms_samples": [
-          12.877322,
-          12.118519,
-          15.460355
+          10.599513,
+          11.057889,
+          11.061559
         ],
-        "wall_ms_median": 43.916322,
-        "cpu_ms_median": 12.877322
+        "wall_ms_median": 40.917882,
+        "cpu_ms_median": 11.057889
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2417,12 +2417,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 43.916322,
+          "value": 40.917882,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 12.877322,
+          "value": 11.057889,
           "unit": "ms"
         },
         {
@@ -2454,17 +2454,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          28.124528,
-          30.126573,
-          30.376898
+          29.336558,
+          29.021093,
+          25.742828
         ],
         "cpu_ms_samples": [
-          12.145287,
-          13.083273,
-          13.472129
+          11.620427,
+          11.89309,
+          10.81091
         ],
-        "wall_ms_median": 30.126573,
-        "cpu_ms_median": 13.083273
+        "wall_ms_median": 29.021093,
+        "cpu_ms_median": 11.620427
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2480,12 +2480,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 30.126573,
+          "value": 29.021093,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 13.083273,
+          "value": 11.620427,
           "unit": "ms"
         },
         {
@@ -2517,17 +2517,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          13.076074,
-          13.63319,
-          16.061863
+          13.70722,
+          13.252392,
+          16.620618
         ],
         "cpu_ms_samples": [
-          3.864298,
-          4.302145,
-          5.001984
+          3.891939,
+          3.610432,
+          3.846299
         ],
-        "wall_ms_median": 13.63319,
-        "cpu_ms_median": 4.302145
+        "wall_ms_median": 13.70722,
+        "cpu_ms_median": 3.846299
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2543,12 +2543,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 13.63319,
+          "value": 13.70722,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 4.302145,
+          "value": 3.846299,
           "unit": "ms"
         },
         {
@@ -2580,17 +2580,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          78.577266,
-          75.802116,
-          77.844681
+          71.461129,
+          73.320049,
+          71.927841
         ],
         "cpu_ms_samples": [
-          0.950422,
-          0.727482,
-          0.857881
+          0.780606,
+          0.626603,
+          0.623376
         ],
-        "wall_ms_median": 77.844681,
-        "cpu_ms_median": 0.857881
+        "wall_ms_median": 71.927841,
+        "cpu_ms_median": 0.626603
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2613,12 +2613,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 77.844681,
+          "value": 71.927841,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.857881,
+          "value": 0.626603,
           "unit": "ms"
         },
         {
@@ -2650,17 +2650,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.53934,
-          0.582781,
-          0.715592
+          0.452099,
+          0.470491,
+          0.426626
         ],
         "cpu_ms_samples": [
-          0.30923,
-          0.295108,
-          0.289715
+          0.302064,
+          0.309372,
+          0.262667
         ],
-        "wall_ms_median": 0.582781,
-        "cpu_ms_median": 0.295108
+        "wall_ms_median": 0.452099,
+        "cpu_ms_median": 0.302064
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2683,12 +2683,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.582781,
+          "value": 0.452099,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.295108,
+          "value": 0.302064,
           "unit": "ms"
         },
         {
@@ -2720,17 +2720,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.049237,
-          0.032777,
-          0.028648
+          0.045347,
+          0.034282,
+          0.028929
         ],
         "cpu_ms_samples": [
-          0.048413,
-          0.031716,
-          0.02784
+          0.044402,
+          0.033403,
+          0.028068
         ],
-        "wall_ms_median": 0.032777,
-        "cpu_ms_median": 0.031716
+        "wall_ms_median": 0.034282,
+        "cpu_ms_median": 0.033403
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2746,12 +2746,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.032777,
+          "value": 0.034282,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.031716,
+          "value": 0.033403,
           "unit": "ms"
         },
         {
@@ -2783,17 +2783,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          5.238734,
-          5.396993,
-          5.176923
+          5.083716,
+          5.080843,
+          5.029876
         ],
         "cpu_ms_samples": [
-          5.240083,
-          5.398265,
-          5.178179
+          5.084532,
+          5.081971,
+          5.03057
         ],
-        "wall_ms_median": 5.238734,
-        "cpu_ms_median": 5.240083
+        "wall_ms_median": 5.080843,
+        "cpu_ms_median": 5.081971
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2816,12 +2816,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 5.238734,
+          "value": 5.080843,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 5.240083,
+          "value": 5.081971,
           "unit": "ms"
         },
         {
@@ -2853,17 +2853,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.247568,
-          0.243282,
-          0.248792
+          0.229996,
+          0.228314,
+          0.222567
         ],
         "cpu_ms_samples": [
-          0.246225,
-          0.242115,
-          0.247584
+          0.22911,
+          0.227162,
+          0.221799
         ],
-        "wall_ms_median": 0.247568,
-        "cpu_ms_median": 0.246225
+        "wall_ms_median": 0.228314,
+        "cpu_ms_median": 0.227162
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2886,12 +2886,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.247568,
+          "value": 0.228314,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.246225,
+          "value": 0.227162,
           "unit": "ms"
         },
         {
@@ -2923,17 +2923,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          2.361969,
-          2.057177,
-          2.061875
+          2.826513,
+          2.008352,
+          1.993257
         ],
         "cpu_ms_samples": [
-          1.704111,
-          1.563091,
-          1.735077
+          2.339023,
+          1.487021,
+          1.510687
         ],
-        "wall_ms_median": 2.061875,
-        "cpu_ms_median": 1.704111
+        "wall_ms_median": 2.008352,
+        "cpu_ms_median": 1.510687
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -2956,12 +2956,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 2.061875,
+          "value": 2.008352,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 1.704111,
+          "value": 1.510687,
           "unit": "ms"
         },
         {
@@ -2993,17 +2993,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          44.283543,
-          46.263916,
-          48.705159
+          45.323186,
+          44.123656,
+          43.830367
         ],
         "cpu_ms_samples": [
-          0.655466,
-          0.740351,
-          0.615377
+          0.641085,
+          0.64279,
+          0.543596
         ],
-        "wall_ms_median": 46.263916,
-        "cpu_ms_median": 0.655466
+        "wall_ms_median": 44.123656,
+        "cpu_ms_median": 0.641085
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3026,12 +3026,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 46.263916,
+          "value": 44.123656,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.655466,
+          "value": 0.641085,
           "unit": "ms"
         },
         {
@@ -3063,17 +3063,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          63.720505,
-          81.548028,
-          66.356572
+          55.711401,
+          56.184728,
+          57.317789
         ],
         "cpu_ms_samples": [
-          18.341862,
-          18.951712,
-          20.941248
+          15.493589,
+          14.941567,
+          15.746646
         ],
-        "wall_ms_median": 66.356572,
-        "cpu_ms_median": 18.951712
+        "wall_ms_median": 56.184728,
+        "cpu_ms_median": 15.493589
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3089,12 +3089,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 66.356572,
+          "value": 56.184728,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 18.951712,
+          "value": 15.493589,
           "unit": "ms"
         },
         {
@@ -3126,17 +3126,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.020536,
-          0.031713,
-          0.017232
+          0.04629,
+          0.018428,
+          0.048491
         ],
         "cpu_ms_samples": [
-          0.018367,
-          0.022623,
-          0.015817
+          0.045112,
+          0.017046,
+          0.017232
         ],
-        "wall_ms_median": 0.020536,
-        "cpu_ms_median": 0.018367
+        "wall_ms_median": 0.04629,
+        "cpu_ms_median": 0.017232
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3152,12 +3152,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.020536,
+          "value": 0.04629,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.018367,
+          "value": 0.017232,
           "unit": "ms"
         },
         {
@@ -3189,17 +3189,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.106688,
-          0.057693,
-          0.04714
+          0.054716,
+          0.048214,
+          0.047421
         ],
         "cpu_ms_samples": [
-          0.107218,
-          0.057621,
-          0.047239
+          0.054485,
+          0.048304,
+          0.047394
         ],
-        "wall_ms_median": 0.057693,
-        "cpu_ms_median": 0.057621
+        "wall_ms_median": 0.048214,
+        "cpu_ms_median": 0.048304
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3215,12 +3215,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.057693,
+          "value": 0.048214,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.057621,
+          "value": 0.048304,
           "unit": "ms"
         },
         {
@@ -3252,17 +3252,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.555001,
-          0.406702,
-          0.477788
+          0.349146,
+          0.341737,
+          0.390222
         ],
         "cpu_ms_samples": [
-          0.555496,
-          0.407262,
-          0.479702
+          0.349245,
+          0.34175,
+          0.390761
         ],
-        "wall_ms_median": 0.477788,
-        "cpu_ms_median": 0.479702
+        "wall_ms_median": 0.349146,
+        "cpu_ms_median": 0.349245
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3278,12 +3278,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.477788,
+          "value": 0.349146,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.479702,
+          "value": 0.349245,
           "unit": "ms"
         },
         {
@@ -3315,17 +3315,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          203.529659,
-          193.884832,
-          182.13239
+          146.650799,
+          133.741479,
+          144.665093
         ],
         "cpu_ms_samples": [
-          59.843493,
-          64.635693,
-          59.030972
+          52.213245,
+          48.468754,
+          49.082275
         ],
-        "wall_ms_median": 193.884832,
-        "cpu_ms_median": 59.843493
+        "wall_ms_median": 144.665093,
+        "cpu_ms_median": 49.082275
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3341,12 +3341,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 193.884832,
+          "value": 144.665093,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 59.843493,
+          "value": 49.082275,
           "unit": "ms"
         },
         {
@@ -3378,17 +3378,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.041013,
-          0.034416,
-          0.035709
+          0.039265,
+          0.033294,
+          0.037682
         ],
         "cpu_ms_samples": [
-          0.039504,
-          0.03318,
-          0.034242
+          0.037583,
+          0.031991,
+          0.036258
         ],
-        "wall_ms_median": 0.035709,
-        "cpu_ms_median": 0.034242
+        "wall_ms_median": 0.037682,
+        "cpu_ms_median": 0.036258
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3404,12 +3404,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.035709,
+          "value": 0.037682,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.034242,
+          "value": 0.036258,
           "unit": "ms"
         },
         {
@@ -3441,33 +3441,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          30.756944,
-          34.22714,
-          54.325396
+          30.344403,
+          28.680828,
+          23.744126
         ],
         "cpu_ms_samples": [
-          9.134633,
-          10.11521,
-          13.322989
+          7.912488,
+          6.678701,
+          6.421715
         ],
-        "wall_ms_median": 34.22714,
-        "cpu_ms_median": 10.11521
+        "wall_ms_median": 28.680828,
+        "cpu_ms_median": 6.678701
       },
       "paired_timings": [
         {
           "case": "Scope mismatch",
           "enabled_ms_samples": [
-            0.1406,
-            0.1362,
-            0.1592
+            0.1495,
+            0.1336,
+            0.345
           ],
           "baseline_ms_samples": [
-            0.1397,
-            0.1316,
-            0.2022
+            0.1978,
+            0.1352,
+            0.3409
           ],
-          "enabled_ms_median": 0.1406,
-          "baseline_ms_median": 0.1397
+          "enabled_ms_median": 0.1495,
+          "baseline_ms_median": 0.1978
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3483,12 +3483,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 34.22714,
+          "value": 28.680828,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 10.11521,
+          "value": 6.678701,
           "unit": "ms"
         },
         {
@@ -3520,32 +3520,32 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.139729,
-          0.17249,
-          0.10894
+          0.187094,
+          0.156178,
+          0.107307
         ],
         "cpu_ms_samples": [
-          0.138944,
-          0.171492,
-          0.107578
+          0.186683,
+          0.155843,
+          0.106058
         ],
-        "wall_ms_median": 0.139729,
-        "cpu_ms_median": 0.138944
+        "wall_ms_median": 0.156178,
+        "cpu_ms_median": 0.155843
       },
       "paired_timings": [
         {
           "case": "Modified policy",
           "enabled_ms_samples": [
-            0.0113,
-            0.0098,
-            0.0091
+            0.0126,
+            0.0106,
+            0.01
           ],
           "baseline_ms_samples": [
-            0.0018,
             0.002,
-            0.0024
+            0.0021,
+            0.0017
           ],
-          "enabled_ms_median": 0.0098,
+          "enabled_ms_median": 0.0106,
           "baseline_ms_median": 0.002
         }
       ],
@@ -3562,12 +3562,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.139729,
+          "value": 0.156178,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.138944,
+          "value": 0.155843,
           "unit": "ms"
         },
         {
@@ -3599,32 +3599,32 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          12.140137,
-          8.887975,
-          14.748982
+          9.045468,
+          7.657546,
+          7.37593
         ],
         "cpu_ms_samples": [
-          3.398991,
-          3.299366,
-          4.732535
+          3.094585,
+          2.30509,
+          2.109813
         ],
-        "wall_ms_median": 12.140137,
-        "cpu_ms_median": 3.398991
+        "wall_ms_median": 7.657546,
+        "cpu_ms_median": 2.30509
       },
       "paired_timings": [
         {
           "case": "Page assigned owner",
           "enabled_ms_samples": [
-            2.0054,
-            2.0681,
-            4.1742
+            2.0464,
+            1.9866,
+            2.0121
           ],
           "baseline_ms_samples": [
-            0.0016,
             0.0017,
-            0.0017
+            0.0016,
+            0.0018
           ],
-          "enabled_ms_median": 2.0681,
+          "enabled_ms_median": 2.0121,
           "baseline_ms_median": 0.0017
         }
       ],
@@ -3641,12 +3641,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 12.140137,
+          "value": 7.657546,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 3.398991,
+          "value": 2.30509,
           "unit": "ms"
         },
         {
@@ -3678,33 +3678,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          7.857208,
-          8.558558,
-          8.661056
+          5.310882,
+          4.622083,
+          3.92963
         ],
         "cpu_ms_samples": [
-          2.108084,
-          2.389994,
-          4.66026
+          1.717032,
+          1.745006,
+          1.583567
         ],
-        "wall_ms_median": 8.558558,
-        "cpu_ms_median": 2.389994
+        "wall_ms_median": 4.622083,
+        "cpu_ms_median": 1.717032
       },
       "paired_timings": [
         {
           "case": "Idempotent decision replay",
           "enabled_ms_samples": [
-            0.4454,
-            0.4386,
-            0.4452
+            0.3743,
+            0.4656,
+            0.3246
           ],
           "baseline_ms_samples": [
-            0.0049,
-            0.004,
-            0.0039
+            0.0045,
+            0.0034,
+            0.0029
           ],
-          "enabled_ms_median": 0.4452,
-          "baseline_ms_median": 0.004
+          "enabled_ms_median": 0.3743,
+          "baseline_ms_median": 0.0034
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3720,12 +3720,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 8.558558,
+          "value": 4.622083,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 2.389994,
+          "value": 1.717032,
           "unit": "ms"
         },
         {
@@ -3757,33 +3757,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          195.19357,
-          116.864561,
-          122.892414
+          101.571938,
+          86.279306,
+          72.010179
         ],
         "cpu_ms_samples": [
-          91.256177,
-          36.592457,
-          45.948495
+          48.9416,
+          28.376124,
+          24.828373
         ],
-        "wall_ms_median": 122.892414,
-        "cpu_ms_median": 45.948495
+        "wall_ms_median": 86.279306,
+        "cpu_ms_median": 28.376124
       },
       "paired_timings": [
         {
           "case": "Quiesced paired recovery",
           "enabled_ms_samples": [
-            21.3768,
-            15.4287,
-            21.5254
+            12.4894,
+            11.4156,
+            10.8837
           ],
           "baseline_ms_samples": [
-            0.8498,
-            0.7474,
-            0.8165
+            1.0418,
+            0.7995,
+            0.6358
           ],
-          "enabled_ms_median": 21.3768,
-          "baseline_ms_median": 0.8165
+          "enabled_ms_median": 11.4156,
+          "baseline_ms_median": 0.7995
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3799,12 +3799,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 122.892414,
+          "value": 86.279306,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 45.948495,
+          "value": 28.376124,
           "unit": "ms"
         },
         {
@@ -3836,33 +3836,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          5.283038,
-          6.220429,
-          11.767855
+          4.360112,
+          4.728953,
+          4.573316
         ],
         "cpu_ms_samples": [
-          2.107298,
-          2.026078,
-          5.702623
+          1.677498,
+          1.928206,
+          1.776023
         ],
-        "wall_ms_median": 6.220429,
-        "cpu_ms_median": 2.107298
+        "wall_ms_median": 4.573316,
+        "cpu_ms_median": 1.776023
       },
       "paired_timings": [
         {
           "case": "Human resolution receipt",
           "enabled_ms_samples": [
-            2.2676,
-            3.4917,
-            7.6764
+            1.6996,
+            2.0971,
+            2.0905
           ],
           "baseline_ms_samples": [
-            0.1585,
-            0.2753,
-            1.2963
+            0.158,
+            0.2065,
+            0.1627
           ],
-          "enabled_ms_median": 3.4917,
-          "baseline_ms_median": 0.2753
+          "enabled_ms_median": 2.0905,
+          "baseline_ms_median": 0.1627
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3878,12 +3878,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 6.220429,
+          "value": 4.573316,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 2.107298,
+          "value": 1.776023,
           "unit": "ms"
         },
         {
@@ -3915,33 +3915,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          17.71053,
-          27.878334,
-          23.810269
+          15.339745,
+          16.166064,
+          19.636877
         ],
         "cpu_ms_samples": [
-          8.53769,
-          11.758086,
-          9.278061
+          5.768867,
+          6.259921,
+          6.099701
         ],
-        "wall_ms_median": 23.810269,
-        "cpu_ms_median": 9.278061
+        "wall_ms_median": 16.166064,
+        "cpu_ms_median": 6.099701
       },
       "paired_timings": [
         {
           "case": "Retire subject",
           "enabled_ms_samples": [
-            6.6673,
-            11.9754,
-            8.9525
+            7.0895,
+            6.1768,
+            10.8196
           ],
           "baseline_ms_samples": [
-            1.9995,
-            3.0409,
-            2.7918
+            1.8773,
+            2.0403,
+            1.9558
           ],
-          "enabled_ms_median": 8.9525,
-          "baseline_ms_median": 2.7918
+          "enabled_ms_median": 7.0895,
+          "baseline_ms_median": 1.9558
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -3957,12 +3957,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 23.810269,
+          "value": 16.166064,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 9.278061,
+          "value": 6.099701,
           "unit": "ms"
         },
         {
@@ -3994,33 +3994,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          5.274702,
-          7.209,
-          3.411193
+          3.752866,
+          3.334445,
+          4.828112
         ],
         "cpu_ms_samples": [
-          3.229169,
-          3.560507,
-          2.071349
+          1.811866,
+          1.589874,
+          1.877107
         ],
-        "wall_ms_median": 5.274702,
-        "cpu_ms_median": 3.229169
+        "wall_ms_median": 3.752866,
+        "cpu_ms_median": 1.811866
       },
       "paired_timings": [
         {
           "case": "Current owner survives reopen",
           "enabled_ms_samples": [
-            0.666,
-            0.4217,
-            0.4427
+            0.5211,
+            0.3475,
+            0.3623
           ],
           "baseline_ms_samples": [
-            0.0006,
-            0.0005,
-            0.0005
+            0.0004,
+            0.0004,
+            0.0004
           ],
-          "enabled_ms_median": 0.4427,
-          "baseline_ms_median": 0.0005
+          "enabled_ms_median": 0.3623,
+          "baseline_ms_median": 0.0004
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -4036,12 +4036,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 5.274702,
+          "value": 3.752866,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 3.229169,
+          "value": 1.811866,
           "unit": "ms"
         },
         {
@@ -4073,33 +4073,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          120.350525,
-          105.322011,
-          105.205689
+          60.362984,
+          62.330361,
+          61.951212
         ],
         "cpu_ms_samples": [
-          35.870642,
-          35.439581,
-          29.629973
+          18.926178,
+          20.173491,
+          19.912168
         ],
-        "wall_ms_median": 105.322011,
-        "cpu_ms_median": 35.439581
+        "wall_ms_median": 61.951212,
+        "cpu_ms_median": 19.912168
       },
       "paired_timings": [
         {
           "case": "Live routes remain",
           "enabled_ms_samples": [
-            0.0146,
-            0.0118,
-            0.0108
+            0.0137,
+            0.0115,
+            0.0131
           ],
           "baseline_ms_samples": [
+            0.0012,
             0.0015,
-            0.0015,
-            0.0012
+            0.0011
           ],
-          "enabled_ms_median": 0.0118,
-          "baseline_ms_median": 0.0015
+          "enabled_ms_median": 0.0131,
+          "baseline_ms_median": 0.0012
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -4115,12 +4115,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 105.322011,
+          "value": 61.951212,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 35.439581,
+          "value": 19.912168,
           "unit": "ms"
         },
         {
@@ -4152,33 +4152,33 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          1.136162,
-          0.838055,
-          2.285431
+          0.9278,
+          1.02446,
+          0.80497
         ],
         "cpu_ms_samples": [
-          1.135496,
-          0.837574,
-          2.284859
+          0.927892,
+          1.023658,
+          0.804254
         ],
-        "wall_ms_median": 1.136162,
-        "cpu_ms_median": 1.135496
+        "wall_ms_median": 0.9278,
+        "cpu_ms_median": 0.927892
       },
       "paired_timings": [
         {
           "case": "Subject-facing correction",
           "enabled_ms_samples": [
-            0.275,
-            0.1485,
-            0.1496
+            0.1636,
+            0.1712,
+            0.1519
           ],
           "baseline_ms_samples": [
-            0.2048,
-            0.2127,
-            0.2238
+            0.3404,
+            0.3169,
+            0.245
           ],
-          "enabled_ms_median": 0.1496,
-          "baseline_ms_median": 0.2127
+          "enabled_ms_median": 0.1636,
+          "baseline_ms_median": 0.3169
         }
       ],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -4194,12 +4194,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 1.136162,
+          "value": 0.9278,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 1.135496,
+          "value": 0.927892,
           "unit": "ms"
         },
         {
@@ -4231,17 +4231,17 @@
       "timing": {
         "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
         "wall_ms_samples": [
-          0.031451,
-          0.034686,
-          0.027389
+          0.029224,
+          0.030731,
+          0.027864
         ],
         "cpu_ms_samples": [
-          0.030026,
-          0.032985,
-          0.026258
+          0.027411,
+          0.029294,
+          0.026626
         ],
-        "wall_ms_median": 0.031451,
-        "cpu_ms_median": 0.030026
+        "wall_ms_median": 0.029224,
+        "cpu_ms_median": 0.027411
       },
       "paired_timings": [],
       "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
@@ -4257,12 +4257,12 @@
       "metrics": [
         {
           "label": "Median panel wall time",
-          "value": 0.031451,
+          "value": 0.029224,
           "unit": "ms"
         },
         {
           "label": "Median parent-process CPU",
-          "value": 0.030026,
+          "value": 0.027411,
           "unit": "ms"
         },
         {

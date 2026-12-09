@@ -10,21 +10,21 @@
       "disabled": null,
       "same_answer": true,
       "http_ms_samples": [
-        2.378837,
-        2.163951,
-        1.839775,
-        1.499308,
-        1.945771
+        2.632082,
+        1.841005,
+        1.817288,
+        1.557664,
+        1.247599
       ],
       "in_process_ms_samples": [
-        0.048569,
-        0.02305,
-        0.018867,
-        0.023423,
-        0.02324
+        0.044371,
+        0.02589,
+        0.019032,
+        0.017274,
+        0.083257
       ],
-      "http_median_ms": 1.945771,
-      "in_process_median_ms": 0.02324
+      "http_median_ms": 1.817288,
+      "in_process_median_ms": 0.02589
     },
     {
       "input": "P2",
@@ -34,21 +34,21 @@
       "disabled": null,
       "same_answer": true,
       "http_ms_samples": [
-        1.628457,
-        1.606364,
-        1.38018,
-        1.543001,
-        1.8963
+        1.479557,
+        1.566666,
+        1.215565,
+        1.478654,
+        1.479664
       ],
       "in_process_ms_samples": [
-        0.017709,
-        0.022792,
-        0.017554,
-        0.022346,
-        0.017297
+        0.017482,
+        0.017212,
+        0.017151,
+        0.017126,
+        0.017395
       ],
-      "http_median_ms": 1.606364,
-      "in_process_median_ms": 0.017709
+      "http_median_ms": 1.479557,
+      "in_process_median_ms": 0.017212
     },
     {
       "input": "P3",
@@ -58,21 +58,21 @@
       "disabled": null,
       "same_answer": true,
       "http_ms_samples": [
-        1.682994,
-        1.649741,
-        1.445715,
-        1.605801,
-        1.665226
+        1.317351,
+        1.42346,
+        1.217037,
+        1.27414,
+        1.768862
       ],
       "in_process_ms_samples": [
-        0.021959,
-        0.018096,
-        0.023104,
-        0.017344,
-        0.017373
+        0.051379,
+        0.017162,
+        0.016739,
+        0.06554,
+        0.016916
       ],
-      "http_median_ms": 1.649741,
-      "in_process_median_ms": 0.018096
+      "http_median_ms": 1.317351,
+      "in_process_median_ms": 0.017162
     }
   ],
   "mcp": [
@@ -110,6 +110,6 @@
       "same_result": true
     }
   ],
-  "mcp_session_total_ms": 53.257003,
+  "mcp_session_total_ms": 63.660838,
   "mcp_agreed_version": "2025-11-25"
 }

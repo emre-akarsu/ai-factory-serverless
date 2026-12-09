@@ -1,7 +1,7 @@
 {
   "passed": true,
   "base": "pinned python:3.12-slim",
-  "image_id": "a3d6d529d4405931f24d15fe7d4ec9fa813137c9de147fea1312715c216d5cdd",
+  "image_id": "8a46e925c2eb017a82217c98ce9f145bf329abdd9be2880e9ba850dc0f8c862d",
   "runtime_uid": "65532",
   "before_restart": {
     "Who owns Orion?": "Tamsin Calder handles escalation for the release team.",
