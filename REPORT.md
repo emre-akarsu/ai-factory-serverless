@@ -1,5 +1,7 @@
 # AI factory build and benchmark report
 
+The [interactive benchmark dashboard](studio/benchmarks/index.html) contains the current local run for the complete capability inventory. The release report below records the earlier application evaluation.
+
 **9 December 2026 · local release candidate**
 
 The mobile ops assistant, its application profile and its free CI/CD configuration are implemented. The assistant ran locally through both the native server and a non-root Docker container. The container retained a user preference after restart. The deployed local SDK completed a two-step goal by verifying a recovery window and an owner citation. The Modal declaration was tested with the pinned SDK. Account credentials, the destination repository and evidence of a provider-enforced zero spend ceiling were unavailable for a live release. No Modal workload or hosted GitHub Actions job was started in this build. [Container receipt](results/container.json) · [Running application receipt](results/live-local.json) · [Deployment configuration](modal_app.py)

@@ -1,5 +1,7 @@
 # Factory pilot coverage and launch gates
 
+Each of the 59 inventory entries now has a [local pilot benchmark](studio/benchmarks/index.html). The readiness assessments below describe the broader production targets. See the [component guide](benchmarks/CAPABILITY_GUIDE.md) for the scope of the local implementations.
+
 The local build can answer handbook questions with citations, traverse a service-owner graph, remember scoped facts, classify tickets, estimate CPU time, and move a CRM record through a reviewed change. The capability map also calls for enterprise identity, event delivery, recovery, billing and model-serving practices. The detailed inventory below records what exists for each one. [Machine-readable coverage](coverage.csv) · [Original 59 requirements](../frontier/capability-map.csv) · [Pilot benchmark](results/report.md)
 
 | Status | Capabilities | Meaning |

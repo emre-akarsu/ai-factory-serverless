@@ -2,6 +2,18 @@
 
 A mobile web app and reusable runtime for low-volume agentic apps. The sample operator can answer questions about a service handbook, ingest private documents, route tickets, recover a saved preference, and approve a CRM change. The runtime runs on CPU with Python 3.12 and SQLite. Its answer engine extracts cited records. A supervised local classifier routes tickets. Inference, tests and benchmarks require no model credentials.
 
+## Explore the component benchmarks
+
+Open the [interactive dashboard](studio/benchmarks/index.html) after cloning the repository, or serve the Studio locally with `python3 -m http.server 3000 --bind 127.0.0.1 --directory studio` and visit `http://127.0.0.1:3000/benchmarks/`. Each report shows the exact inputs, expected and observed outputs, available comparisons, and scope of the experiment. The 28 components in the Studio wizard link to their reports.
+
+| Task | Local command |
+|---|---|
+| Run the 59 inventory benchmarks concurrently | `python3 -m benchmarks.capabilities --output results` |
+| Run all tests, ablations, HTTP/protocol trials and the Docker restart check, then rebuild the dashboard | `make verify` |
+| Regenerate HTML from recorded results | `make dashboard` |
+
+Python 3.12 and Docker with Compose are sufficient for the full local run. The component experiments use synthetic inputs. The [component guide](benchmarks/CAPABILITY_GUIDE.md) describes the public APIs and what each implementation demonstrates.
+
 ## Run locally
 
 From this directory on Linux or macOS:

@@ -47,8 +47,12 @@ jobs:
           python3 -m benchmarks.monitor_cases --output results
           python3 -m benchmarks.dataops_cases --output results
           python3 -m benchmarks.connector_cases --output results
+          python3 -m benchmarks.estimator_cases --output results
+          python3 -m benchmarks.capabilities --output results
       - name: Build and smoke-test the Docker package
         run: python3 -m benchmarks.container_smoke --output results
+      - name: Generate interactive benchmark reports
+        run: python3 -m benchmarks.dashboard
       - name: Publish benchmark report to the run summary
         run: |
           for report in results/*.md; do
