@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "cases": 3,
+    "checkpoint_pass": 3,
+    "ephemeral_pass": 1
+  },
+  "cases": [
+    {
+      "id": "remember-after-container-replacement",
+      "inputs": [
+        "Remember my region is York",
+        "restart",
+        "What is my region?"
+      ],
+      "expected_final_substring": "York",
+      "checkpoint": {
+        "outputs": [
+          "I saved your region as York.",
+          "Your saved region is York."
+        ],
+        "elapsed_ms": 80.47,
+        "bundle_bytes": 110656,
+        "commits": 2,
+        "passed": true
+      },
+      "ephemeral": {
+        "outputs": [
+          "I saved your region as York.",
+          "I have no saved region for you."
+        ],
+        "elapsed_ms": 43.12,
+        "bundle_bytes": 0,
+        "commits": 0,
+        "passed": false
+      }
+    },
+    {
+      "id": "approved-queue-and-receipt-after-replacement",
+      "inputs": [
+        "Dry run set CRM account northstar stage pilot",
+        "Approve proposal <hash>",
+        "restart",
+        "Run next approved job",
+        "Show receipt <hash>"
+      ],
+      "expected_final_substring": "\"stage\":\"pilot\"",
+      "checkpoint": {
+        "outputs": [
+          "Dry run: set CRM account northstar to pilot from version 0. Approve proposal 4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902",
+          "Proposal 4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902 is queued.",
+          "Set northstar to pilot. Receipt 4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902.",
+          "{\"account\":\"northstar\",\"operation\":\"crm.set_stage.v1\",\"proposal\":\"4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902\",\"stage\":\"pilot\",\"version\":1}"
+        ],
+        "elapsed_ms": 99.74,
+        "bundle_bytes": 110656,
+        "commits": 4,
+        "passed": true
+      },
+      "ephemeral": {
+        "outputs": [
+          "Dry run: set CRM account northstar to pilot from version 0. Approve proposal 4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902",
+          "Proposal 4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902 is queued.",
+          "No approved job is queued.",
+          "Receipt unavailable."
+        ],
+        "elapsed_ms": 53.9,
+        "bundle_bytes": 0,
+        "commits": 0,
+        "passed": false
+      }
+    },
+    {
+      "id": "public-handbook-negative-control",
+      "inputs": [
+        "Who owns Orion?",
+        "restart",
+        "Who owns Orion?"
+      ],
+      "expected_final_substring": "Tamsin Calder",
+      "checkpoint": {
+        "outputs": [
+          "Tamsin Calder handles escalation for the release team.",
+          "Tamsin Calder handles escalation for the release team."
+        ],
+        "elapsed_ms": 86.44,
+        "bundle_bytes": 110656,
+        "commits": 2,
+        "passed": true
+      },
+      "ephemeral": {
+        "outputs": [
+          "Tamsin Calder handles escalation for the release team.",
+          "Tamsin Calder handles escalation for the release team."
+        ],
+        "elapsed_ms": 72.92,
+        "bundle_bytes": 0,
+        "commits": 0,
+        "passed": true
+      }
+    }
+  ]
+}

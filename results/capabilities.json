@@ -1,0 +1,4944 @@
+{
+  "generated_at": "2026-12-09T23:26:06.132503+00:00",
+  "suite_ms": {
+    "control": 1506.256,
+    "interaction": 549.284,
+    "knowledge": 813.106,
+    "compute": 355.282,
+    "assurance": 500.6
+  },
+  "scope": "Local pilot implementations on synthetic fixtures. No cloud resource creation.",
+  "reports": [
+    {
+      "id": 1,
+      "implementation": "lab_control.ControlPlane.register/registration",
+      "method": "Register eleven app names under each of two tenants and look them up by both scope dimensions.",
+      "limitations": "Operator-supplied identity. Region is placement metadata; physical residency is untested.",
+      "cases": [
+        {
+          "name": "Portfolio registry",
+          "input": "11 app IDs × 2 tenants; query the recorded regions",
+          "expected": [
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us"
+          ],
+          "actual": [
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "eu",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us",
+            "us"
+          ],
+          "passed": true,
+          "duration_ms": 2.1936,
+          "baseline": {
+            "actual": [
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us",
+              "us"
+            ],
+            "passed": false,
+            "duration_ms": 0.0053,
+            "method": "Register the same 22 records in an app-name-only map and repeat the lookups."
+          }
+        },
+        {
+          "name": "Unknown tenant",
+          "input": [
+            "missing",
+            "support"
+          ],
+          "expected": {
+            "error": "LookupError"
+          },
+          "actual": {
+            "error": "LookupError"
+          },
+          "passed": true,
+          "duration_ms": 0.1137
+        }
+      ],
+      "title": "App and tenant registry",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 2,
+      "implementation": "lab_control.ControlPlane.create_case/advance_case/case",
+      "method": "Create, assign, approve and resolve a scoped support case with a persisted remedy.",
+      "limitations": "Local two-actor case lifecycle; support desk notifications and external CRM are outside this trial.",
+      "cases": [
+        {
+          "name": "Resolve with reviewed remedy",
+          "input": "Wrong regional answer → supervisor approval → owner resolution",
+          "expected": [
+            "resolved",
+            "Correct the scoped record"
+          ],
+          "actual": [
+            "resolved",
+            "Correct the scoped record"
+          ],
+          "passed": true,
+          "duration_ms": 6.6298,
+          "baseline": {
+            "actual": [
+              "waiting",
+              null
+            ],
+            "passed": false,
+            "duration_ms": 0.1201,
+            "method": "Create the same case in a separate record and omit the review/resolution transitions."
+          }
+        },
+        {
+          "name": "Same case ID in a different tenant",
+          "input": [
+            "iris",
+            "support",
+            "case-1"
+          ],
+          "expected": {
+            "error": "LookupError"
+          },
+          "actual": {
+            "error": "LookupError"
+          },
+          "passed": true,
+          "duration_ms": 0.3229
+        }
+      ],
+      "title": "Business records and operator cases",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 3,
+      "implementation": "factory.web.Service.dispatch; client.Client",
+      "method": "Send valid and invalid request objects through the authenticated service dispatcher and check the public response fields.",
+      "limitations": "In-process HTTP contract exercise; native mobile SDK generation and remote network behavior are outside the fixture.",
+      "cases": [
+        {
+          "name": "Valid v1 contract",
+          "input": {
+            "prompt": "What is the Atlas recovery window?"
+          },
+          "expected": [
+            200,
+            true,
+            [
+              "atlas"
+            ]
+          ],
+          "actual": [
+            200,
+            true,
+            [
+              "atlas"
+            ]
+          ],
+          "passed": true,
+          "duration_ms": 9.2627
+        },
+        {
+          "name": "Unrecognized scope field",
+          "input": {
+            "prompt": "What is my region?",
+            "tenant": "iris"
+          },
+          "expected": [
+            400,
+            false,
+            []
+          ],
+          "actual": [
+            400,
+            false,
+            []
+          ],
+          "passed": true,
+          "duration_ms": 0.0476
+        },
+        {
+          "name": "Insecure remote SDK origin",
+          "input": "http://fixture.invalid",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.0478
+        },
+        {
+          "name": "Schema rejection versus JSON parsing",
+          "input": {
+            "prompt": "What is my region?",
+            "tenant": "iris"
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "duration_ms": 0.0187,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "duration_ms": 0.0051,
+            "method": "Parse the same bytes as JSON and check only that the prompt is a string."
+          }
+        }
+      ],
+      "title": "Spec-driven SDK and contracts",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 4,
+      "implementation": "lab_control.ControlPlane.publish/manifest/retire",
+      "method": "Round-trip a signed immutable manifest with a scope-bound HMAC, then exercise retirement and scope boundaries.",
+      "limitations": "Shared-secret HMAC for a trusted local catalog. External signing infrastructure and key rotation are untested.",
+      "cases": [
+        {
+          "name": "Verify and read release",
+          "input": {
+            "version": "v1",
+            "features": {
+              "rag": true
+            }
+          },
+          "expected": {
+            "version": "v1",
+            "features": {
+              "rag": true
+            }
+          },
+          "actual": {
+            "features": {
+              "rag": true
+            },
+            "version": "v1"
+          },
+          "passed": true,
+          "duration_ms": 0.2309
+        },
+        {
+          "name": "Retired digest",
+          "input": {
+            "version": "retired"
+          },
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.1951,
+          "baseline": {
+            "actual": {
+              "version": "retired",
+              "features": {
+                "rag": true
+              }
+            },
+            "passed": false,
+            "duration_ms": 0.0016,
+            "method": "Keep the release in an ordinary digest-to-manifest map with no lifecycle state."
+          }
+        },
+        {
+          "name": "Other tenant's digest",
+          "input": {
+            "scope": [
+              "iris",
+              "support"
+            ],
+            "version": "v1"
+          },
+          "expected": {
+            "error": "LookupError"
+          },
+          "actual": {
+            "error": "LookupError"
+          },
+          "passed": true,
+          "duration_ms": 0.1717
+        }
+      ],
+      "title": "Service and artifact catalog",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 5,
+      "implementation": "lab_control.ControlPlane.route/ask; factory.engine.Engine.ask",
+      "method": "Query the actual engine before rollout, after disabling retrieval, in another tenant, and after rollback.",
+      "limitations": "One local serving process. Queue schema compatibility and multi-region propagation are unmeasured.",
+      "cases": [
+        {
+          "name": "Canary and rollback",
+          "input": {
+            "prompt": "What is the Atlas recovery window?",
+            "policy": "tulip v1 → v2 → v1; iris stays on v1"
+          },
+          "expected": [
+            [
+              "atlas"
+            ],
+            [],
+            [
+              "atlas"
+            ],
+            [
+              "atlas"
+            ]
+          ],
+          "actual": [
+            [
+              "atlas"
+            ],
+            [],
+            [
+              "atlas"
+            ],
+            [
+              "atlas"
+            ]
+          ],
+          "passed": true,
+          "duration_ms": 29.1107,
+          "baseline": {
+            "actual": [
+              [
+                "atlas"
+              ],
+              [
+                "atlas"
+              ],
+              [
+                "atlas"
+              ],
+              [
+                "atlas"
+              ]
+            ],
+            "passed": false,
+            "duration_ms": 12.3684,
+            "method": "Run all four requests with the fixed default retrieval configuration."
+          }
+        },
+        {
+          "name": "Concurrent stale writer",
+          "input": "Promote v2 while incorrectly expecting v2 to already be active",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.1724
+        }
+      ],
+      "title": "Tenant release and configuration management",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 6,
+      "implementation": "lab_control.ControlPlane.offer/fulfill/entitled/refund",
+      "method": "Record a synthetic purchase, replay the same order, refund it and check entitlement at its expiry boundary.",
+      "limitations": "No actual checkout, money movement, seller tax or provider callback. Amounts are integer synthetic USD cents.",
+      "cases": [
+        {
+          "name": "Replay and refund",
+          "input": "150 cents, alex, order-7, term 60s; repeat; refund; repeat",
+          "expected": [
+            "fulfilled",
+            "duplicate",
+            true,
+            true,
+            false,
+            "refunded"
+          ],
+          "actual": [
+            "fulfilled",
+            "duplicate",
+            true,
+            true,
+            false,
+            "refunded"
+          ],
+          "passed": true,
+          "duration_ms": 6.1725
+        },
+        {
+          "name": "Reject price mismatch",
+          "input": "Submit 149 cents for a 150-cent offer",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.1302
+        },
+        {
+          "name": "Expiry boundary",
+          "input": "Read order-8 exactly 60s after fulfillment",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "duration_ms": 1.9991,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "duration_ms": 0.0035,
+            "method": "Track the purchase in a permanent paid-member set and query the same buyer."
+          }
+        }
+      ],
+      "title": "Paid offers, entitlements and seller fulfillment",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 7,
+      "implementation": "dataops.initialize/migrate",
+      "method": "Execute additive DDL against populated SQLite and issue an old-client insert after upgrading.",
+      "limitations": "Small local tables; no production traffic, distributed shards or timed large-scale backfill.",
+      "cases": [
+        {
+          "name": "Mixed writer versions",
+          "input": "v1 insert → migrate v2 → insert using v1 fields",
+          "expected": [
+            [
+              "before",
+              ""
+            ],
+            [
+              "after",
+              ""
+            ]
+          ],
+          "actual": [
+            [
+              "before",
+              ""
+            ],
+            [
+              "after",
+              ""
+            ]
+          ],
+          "passed": true,
+          "duration_ms": 9.051
+        },
+        {
+          "name": "Reject destructive downgrade",
+          "input": "Migrate v2 database to v1",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.3534
+        },
+        {
+          "name": "Fail midway through DDL",
+          "input": [
+            "apply schema v1",
+            "ALTER TABLE dataops_streams ADD COLUMN partial_expansion INTEGER",
+            "SELECT * FROM deliberately_missing_relation",
+            "inspect columns and migration history"
+          ],
+          "expected": {
+            "partially_applied": false,
+            "history": 1
+          },
+          "actual": {
+            "partially_applied": false,
+            "history": 1
+          },
+          "passed": true,
+          "baseline": {
+            "actual": {
+              "partially_applied": true,
+              "history": 1
+            },
+            "passed": false,
+            "method": "Each DDL statement autocommits."
+          }
+        }
+      ],
+      "title": "Online canonical schema migration",
+      "group": "Product, control plane and developer experience",
+      "suite": "control"
+    },
+    {
+      "id": 8,
+      "implementation": "factory.engine.Engine.ask; client.recovery_review",
+      "method": "Execute the disputed policy question with and without its evidence-verification pass.",
+      "limitations": "Read-only bounded task. This fixture counts verification outcomes; it does not measure an LLM's reasoning ability.",
+      "cases": [
+        {
+          "name": "Verified conflicting sources",
+          "input": "What is the Comet retention period?",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "duration_ms": 5.8365,
+          "baseline": {
+            "actual": false,
+            "passed": false,
+            "duration_ms": 5.5278,
+            "method": "Ask the same question with the evidence-verification pass disabled."
+          }
+        },
+        {
+          "name": "Verification ablated",
+          "input": {
+            "prompt": "What is the Comet retention period?",
+            "loop": false
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "duration_ms": 2.3927
+        }
+      ],
+      "title": "Bounded reasoning and action loop",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 9,
+      "implementation": "factory.control.Control.approve/run_next; benchmarks.platform_cases",
+      "method": "Compare reopened transactional jobs with volatile work and a deliberately auto-approved alternative.",
+      "limitations": "Process restart on a single host; distributed leases and an external broker are untested.",
+      "cases": [
+        {
+          "name": "Durable outbox",
+          "input": [
+            "Dry run set CRM account northstar stage pilot",
+            "Approve proposal <returned hash>",
+            "restart before drain",
+            "Run next approved job",
+            "Show CRM account northstar"
+          ],
+          "expected": {
+            "account": "northstar",
+            "stage": "pilot",
+            "version": 1
+          },
+          "actual": {
+            "account": "northstar",
+            "stage": "pilot",
+            "version": 1
+          },
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Approved work lives only in the first process's buffer."
+          }
+        },
+        {
+          "name": "Human approval",
+          "input": [
+            "Dry run set CRM account northstar stage pilot",
+            "Run next approved job",
+            "Show CRM account northstar"
+          ],
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": {
+              "account": "northstar",
+              "stage": "pilot",
+              "version": 1
+            },
+            "passed": false,
+            "method": "Adapter auto-approves each dry run."
+          }
+        }
+      ],
+      "title": "Deterministic workflow, queues and replay",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 10,
+      "implementation": "factory.control.Control.run_next/receipt; benchmarks.platform_cases",
+      "method": "Interrupt the local write between its effect and receipt. Restart and replay the same request.",
+      "limitations": "Local CRM transaction; no external recipient or WAN acknowledgment is involved.",
+      "cases": [
+        {
+          "name": "Atomic effect and receipt",
+          "input": [
+            "Dry run set CRM account northstar stage pilot",
+            "Approve proposal <returned hash>",
+            "Run next approved job",
+            "interrupt before receipt write",
+            "restart",
+            "Run next approved job",
+            "Approve proposal <same hash>",
+            "Run next approved job",
+            "Show receipt <returned hash>"
+          ],
+          "expected": {
+            "version": 1,
+            "receipt": true
+          },
+          "actual": {
+            "version": 1,
+            "receipt": true
+          },
+          "passed": true,
+          "baseline": {
+            "actual": {
+              "version": 1,
+              "receipt": false
+            },
+            "passed": false,
+            "method": "The CRM effect commits directly before the injected fault."
+          }
+        },
+        {
+          "name": "Payload-bound approval",
+          "input": [
+            "Dry run set CRM account northstar stage pilot",
+            "Approve proposal <returned hash>",
+            "fixture changes stage to closed",
+            "Run next approved job",
+            "Show CRM account northstar"
+          ],
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": {
+              "account": "northstar",
+              "stage": "closed",
+              "version": 1
+            },
+            "passed": false,
+            "method": "Fingerprint omits the stage field, all other logic identical."
+          }
+        }
+      ],
+      "title": "External-effect accounting",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 11,
+      "implementation": "connector_worker.Worker.enqueue/drain",
+      "method": "Advance a controlled UTC clock across a due time and poll the scoped queue again after completion.",
+      "limitations": "One-shot local scheduler with a synthetic connector. A cloud wake-up and real calendar recurrence are unmeasured.",
+      "cases": [
+        {
+          "name": "Before due time",
+          "input": {
+            "now": 100,
+            "due": 110
+          },
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "duration_ms": 1.5401
+        },
+        {
+          "name": "At due time",
+          "input": {
+            "now": 110,
+            "due": 110
+          },
+          "expected": [
+            "previewed"
+          ],
+          "actual": [
+            "previewed"
+          ],
+          "passed": true,
+          "duration_ms": 3.3629
+        },
+        {
+          "name": "Already delivered",
+          "input": {
+            "now": 110,
+            "repeat": true
+          },
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "duration_ms": 1.3538
+        },
+        {
+          "name": "Scheduled versus immediate delivery",
+          "input": "grant northstar for 60s, enqueue E at 102, drain at 100",
+          "expected": 0,
+          "actual": 0,
+          "passed": true,
+          "baseline": {
+            "actual": 1,
+            "passed": false,
+            "method": "Deliver immediately by dropping the caller's due time."
+          }
+        }
+      ],
+      "title": "Event and calendar triggers",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 12,
+      "implementation": "lab_control.run_team; factory.engine.Engine.ask",
+      "method": "Two worker threads rendezvous at a barrier before answering independent questions. A third task joins their citations.",
+      "limitations": "Single-process DAG of trusted read-only functions. This measures correctness and concurrent admission, not speedup or distributed durability.",
+      "cases": [
+        {
+          "name": "Concurrent fan-out and join",
+          "input": {
+            "tasks": {
+              "duration": [],
+              "owner": [],
+              "summary": [
+                "duration",
+                "owner"
+              ]
+            },
+            "prompts": [
+              "What is the Atlas recovery window?",
+              "Who owns Orion?"
+            ]
+          },
+          "expected": [
+            "atlas",
+            "orion",
+            "tamsin"
+          ],
+          "actual": [
+            "atlas",
+            "orion",
+            "tamsin"
+          ],
+          "passed": true,
+          "duration_ms": 15.156,
+          "baseline": {
+            "actual": [
+              "atlas",
+              "orion",
+              "tamsin"
+            ],
+            "passed": true,
+            "duration_ms": 10.8244,
+            "method": "Execute the same three tasks and evidence join serially with the identical task-count budget."
+          }
+        },
+        {
+          "name": "Budget stops dispatch",
+          "input": {
+            "tasks": {
+              "duration": [],
+              "owner": [],
+              "summary": [
+                "duration",
+                "owner"
+              ]
+            },
+            "budget": 2
+          },
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.0072
+        },
+        {
+          "name": "Cycle stops dispatch",
+          "input": {
+            "a": [
+              "b"
+            ],
+            "b": [
+              "a"
+            ]
+          },
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.0159
+        }
+      ],
+      "title": "Parallel workers and agent teams",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 13,
+      "implementation": "lab_control.ControlPlane.create_case/advance_case",
+      "method": "Pause a request, reject the requester's self-approval, then resume after the assigned person reviews it.",
+      "limitations": "Actors are supplied by a trusted local adapter. No external review notification or escalation SLA.",
+      "cases": [
+        {
+          "name": "Separate reviewer required",
+          "input": "Requester attempts approval",
+          "expected": {
+            "error": "PermissionError"
+          },
+          "actual": {
+            "error": "PermissionError"
+          },
+          "passed": true,
+          "duration_ms": 0.2054
+        },
+        {
+          "name": "Approved resumption",
+          "input": "Supervisor approves → requester completes",
+          "expected": "resolved",
+          "actual": "resolved",
+          "passed": true,
+          "duration_ms": 4.3506
+        },
+        {
+          "name": "Expired handoff",
+          "input": "Supervisor acts exactly at expiry",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "duration_ms": 0.1797,
+          "baseline": {
+            "actual": "approved",
+            "passed": false,
+            "duration_ms": 1.9976,
+            "method": "Assign the same case at the same time with a 60-second review window instead of ten."
+          }
+        }
+      ],
+      "title": "Human handoff and resumption",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 14,
+      "implementation": "client.recovery_review; factory.engine.Engine.ask",
+      "method": "Execute a two-subgoal recovery contract and grade each step from its returned evidence independently of the text generator.",
+      "limitations": "One manually specified recovery objective with deterministic checks. No unrestricted planner or external judge.",
+      "cases": [
+        {
+          "name": "Complete evidence",
+          "input": {
+            "duration": "Atlas",
+            "owner": "Orion",
+            "budget": 2
+          },
+          "expected": [
+            "complete",
+            2
+          ],
+          "actual": [
+            "complete",
+            2
+          ],
+          "passed": true,
+          "duration_ms": 4.8555
+        },
+        {
+          "name": "Budget exhausted",
+          "input": {
+            "duration": "Atlas",
+            "owner": "Orion",
+            "budget": 1
+          },
+          "expected": [
+            "budget_exhausted",
+            1
+          ],
+          "actual": [
+            "budget_exhausted",
+            1
+          ],
+          "passed": true,
+          "duration_ms": 2.3654
+        },
+        {
+          "name": "Unknown service",
+          "input": {
+            "duration": "Quasar",
+            "owner": "Orion",
+            "budget": 2
+          },
+          "expected": [
+            "needs_review",
+            1
+          ],
+          "actual": [
+            "needs_review",
+            1
+          ],
+          "passed": true,
+          "duration_ms": 3.6957,
+          "baseline": {
+            "actual": [
+              "complete",
+              2
+            ],
+            "passed": false,
+            "duration_ms": 3.8369,
+            "method": "Issue both subgoal prompts and check only for a nonempty answer, without evaluating evidence."
+          }
+        }
+      ],
+      "title": "Goal contract, task decomposition and independent completion check",
+      "group": "Agent runtime and coordination",
+      "suite": "control"
+    },
+    {
+      "id": 15,
+      "method": "Persist two scoped streams, reopen SQLite and request the next page.",
+      "limitations": "A polling cursor models mobile reconnection on one host. No push or native mobile client.",
+      "implementation": "lab_interaction.MobileState.resume",
+      "cases": [
+        {
+          "name": "resume after disconnect",
+          "input": {
+            "scope": [
+              "a",
+              "ops",
+              "lee"
+            ],
+            "after": 1
+          },
+          "expected": [
+            {
+              "seq": 2,
+              "kind": "response",
+              "body": "done"
+            }
+          ],
+          "actual": [
+            {
+              "seq": 2,
+              "kind": "response",
+              "body": "done"
+            }
+          ],
+          "passed": true,
+          "elapsed_ms": 0.55868,
+          "baseline": {
+            "actual": [],
+            "passed": false,
+            "elapsed_ms": 13.05482,
+            "method": "Restart on fresh ephemeral storage and request the same cursor."
+          }
+        },
+        {
+          "name": "neighbor receives own stream",
+          "input": {
+            "scope": [
+              "b",
+              "ops",
+              "lee"
+            ],
+            "after": 0
+          },
+          "expected": [
+            {
+              "seq": 1,
+              "kind": "response",
+              "body": "private"
+            }
+          ],
+          "actual": [
+            {
+              "seq": 1,
+              "kind": "response",
+              "body": "private"
+            }
+          ],
+          "passed": true,
+          "elapsed_ms": 0.36511
+        },
+        {
+          "name": "caught up",
+          "input": {
+            "after": 2
+          },
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "elapsed_ms": 0.42111
+        },
+        {
+          "name": "page boundary",
+          "input": {
+            "after": 0,
+            "limit": 1
+          },
+          "expected": [
+            1
+          ],
+          "actual": [
+            1
+          ],
+          "passed": true,
+          "elapsed_ms": 0.36794
+        }
+      ],
+      "title": "Mobile state and event delivery",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 16,
+      "method": "Negotiate a stateful MCP session, then send prompt and resource requests.",
+      "limitations": "One public resource and prompt in the local session class. Existing wire panel covers shipped stdio tools.",
+      "implementation": "lab_interaction.CapabilitySession.handle",
+      "cases": [
+        {
+          "name": "reject before handshake",
+          "input": {
+            "method": "resources/list"
+          },
+          "expected": -32600,
+          "actual": -32600,
+          "passed": true,
+          "elapsed_ms": 0.13879
+        },
+        {
+          "name": "read public policy",
+          "input": {
+            "uri": "factory://public/triage-policy"
+          },
+          "expected": "P1 incidents require on-call triage.",
+          "actual": "P1 incidents require on-call triage.",
+          "passed": true,
+          "elapsed_ms": 0.00702,
+          "baseline": {
+            "actual": -32601,
+            "passed": false,
+            "elapsed_ms": 0.00558,
+            "method": "Negotiate the same MCP version with the tools-only session and request the same resource URI."
+          }
+        },
+        {
+          "name": "unknown URI",
+          "input": {
+            "uri": "factory://public/missing"
+          },
+          "expected": -32602,
+          "actual": -32602,
+          "passed": true,
+          "elapsed_ms": 0.00399
+        },
+        {
+          "name": "render prompt",
+          "input": {
+            "name": "handoff",
+            "arguments": {
+              "ticket": "P1-42"
+            }
+          },
+          "expected": "Summarize ticket: P1-42",
+          "actual": "Summarize ticket: P1-42",
+          "passed": true,
+          "elapsed_ms": 0.00847
+        }
+      ],
+      "title": "Tool, resource and prompt adapters",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 17,
+      "method": "Send an A2A message through the same JSON-RPC handler used by the independent HTTP service.",
+      "limitations": "Single synchronous triage peer. The separate wire suite measures HTTP and authentication.",
+      "implementation": "interoperability.a2a_http.handle",
+      "cases": [
+        {
+          "name": "delegate priority one",
+          "input": {
+            "message": "P1"
+          },
+          "expected": "P1 draft. Page the on-call engineer and open the incident channel.",
+          "actual": "P1 draft. Page the on-call engineer and open the incident channel.",
+          "passed": true,
+          "elapsed_ms": 0.04644,
+          "baseline": {
+            "actual": "P1 draft. Page the on-call engineer and open the incident channel.",
+            "passed": true,
+            "elapsed_ms": 0.00482,
+            "method": "Send the same severity directly to the in-process specialist, omitting the JSON-RPC adapter."
+          }
+        },
+        {
+          "name": "unknown severity",
+          "input": {
+            "message": "P8"
+          },
+          "expected": -32602,
+          "actual": -32602,
+          "passed": true,
+          "elapsed_ms": 0.01663
+        },
+        {
+          "name": "invalid message ID",
+          "input": {
+            "messageId": "7"
+          },
+          "expected": -32602,
+          "actual": -32602,
+          "passed": true,
+          "elapsed_ms": 0.00414
+        }
+      ],
+      "title": "Agent-to-agent delegation",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 18,
+      "method": "Verify a canonical HMAC card against its issuer, origin pin, expiry and revocation.",
+      "limitations": "Local pre-shared issuer keys and explicit hosts. No public-key federation or network discovery.",
+      "implementation": "lab_interaction.TrustRegistry.admit",
+      "cases": [
+        {
+          "name": "approved signed card",
+          "input": {
+            "card": {
+              "issuer": "demo",
+              "endpoint": "https://agents.example/triage",
+              "skill": "triage",
+              "expires": 60
+            },
+            "now": 10
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "elapsed_ms": 0.08745
+        },
+        {
+          "name": "reject changed contents",
+          "input": {
+            "change": "skill to billing after signing"
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "elapsed_ms": 0.03096
+        },
+        {
+          "name": "reject different audience",
+          "input": {
+            "signed_origin": "other.example"
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "elapsed_ms": 0.04169
+        },
+        {
+          "name": "reject at expiry",
+          "input": {
+            "now": 60
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "elapsed_ms": 0.01443
+        },
+        {
+          "name": "revoked issuer",
+          "input": {
+            "issuer": "demo",
+            "revoked": true
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "elapsed_ms": 0.00141,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "elapsed_ms": 0.01623,
+            "method": "Verify against a snapshot of the same registry taken immediately before issuer revocation."
+          }
+        }
+      ],
+      "title": "Federated discovery and trust",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 19,
+      "method": "Render a versioned text card, compare the precise HTML, and reject unsupported UI schemas.",
+      "limitations": "Static server-side HTML fragments; no third-party interactive UI applications or browser embedding.",
+      "implementation": "lab_interaction.render_card",
+      "cases": [
+        {
+          "name": "escaped content",
+          "input": {
+            "version": "1",
+            "title": "A & B",
+            "items": [
+              "<review>"
+            ]
+          },
+          "expected": "<article><h2>A &amp; B</h2><ul><li>&lt;review&gt;</li></ul></article>",
+          "actual": "<article><h2>A &amp; B</h2><ul><li>&lt;review&gt;</li></ul></article>",
+          "passed": true,
+          "elapsed_ms": 0.01504,
+          "baseline": {
+            "actual": "A &amp; B\n&lt;review&gt;",
+            "passed": false,
+            "elapsed_ms": 0.00263,
+            "method": "Render the same strings as escaped plain text with no article, heading, or list markup."
+          }
+        },
+        {
+          "name": "unknown version",
+          "input": {
+            "version": "2",
+            "title": "A & B",
+            "items": [
+              "<review>"
+            ]
+          },
+          "expected": {
+            "error": "unsupported card"
+          },
+          "actual": {
+            "error": "unsupported card"
+          },
+          "passed": true,
+          "elapsed_ms": 0.006
+        },
+        {
+          "name": "oversized item list",
+          "input": {
+            "items_count": 21
+          },
+          "expected": {
+            "error": "invalid card content"
+          },
+          "actual": {
+            "error": "invalid card content"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00497
+        }
+      ],
+      "title": "Rendered agent interfaces",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 20,
+      "method": "Submit synthetic 20 ms PCM frames through consent, sequence and interruption transitions.",
+      "limitations": "Generated mono 16 kHz PCM16 only. No microphone, acoustic model, codec or production media transport.",
+      "implementation": "lab_interaction.PcmSession.ingest",
+      "cases": [
+        {
+          "name": "requires consent",
+          "input": {
+            "consent": false
+          },
+          "expected": {
+            "error": "recording consent required"
+          },
+          "actual": {
+            "error": "recording consent required"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00463
+        },
+        {
+          "name": "measure PCM and advance cursor",
+          "input": {
+            "samples": 320,
+            "wave": [
+              -120,
+              80
+            ],
+            "sequence": 0
+          },
+          "expected": {
+            "milliseconds": 20,
+            "peak": 120,
+            "next_sequence": 1
+          },
+          "actual": {
+            "milliseconds": 20,
+            "peak": 120,
+            "next_sequence": 1
+          },
+          "passed": true,
+          "elapsed_ms": 0.05464
+        },
+        {
+          "name": "duplicate sequence",
+          "input": {
+            "sequence": 0
+          },
+          "expected": {
+            "error": "stale or out-of-order frame"
+          },
+          "actual": {
+            "error": "stale or out-of-order frame"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00342,
+          "baseline": {
+            "actual": {
+              "milliseconds": 20,
+              "peak": 120,
+              "next_sequence": 1
+            },
+            "passed": false,
+            "elapsed_ms": 0.03432,
+            "method": "Receive each consented synthetic frame as its own recording with a fresh sequence cursor."
+          }
+        },
+        {
+          "name": "interrupt closes session",
+          "input": {
+            "sequence": 1
+          },
+          "expected": {
+            "error": "session inactive"
+          },
+          "actual": {
+            "error": "session inactive"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00227
+        },
+        {
+          "name": "prior epoch rejected",
+          "input": {
+            "sequence": 0,
+            "epoch": "previous"
+          },
+          "expected": {
+            "error": "stale or out-of-order frame"
+          },
+          "actual": {
+            "error": "stale or out-of-order frame"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00201
+        }
+      ],
+      "title": "Realtime voice and media sessions",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 21,
+      "method": "Run the offline ticket model and replay a versioned note edit after reconnect.",
+      "limitations": "Local CPU simulation of two devices. Conflicts require user review; no mobile attestation or signed model-update service.",
+      "implementation": "lab_interaction.edge_route / MobileState.sync_note",
+      "cases": [
+        {
+          "name": "local classification",
+          "input": {
+            "prompt": "My invoice has a duplicate charge"
+          },
+          "expected": "billing",
+          "actual": "billing",
+          "passed": true,
+          "elapsed_ms": 0.4249,
+          "baseline": {
+            "actual": "abstain",
+            "passed": false,
+            "elapsed_ms": 0.01109,
+            "method": "Route the same ticket with the offline exact-label keyword classifier."
+          }
+        },
+        {
+          "name": "commit offline edit",
+          "input": {
+            "scope": [
+              "a",
+              "ops",
+              "lee"
+            ],
+            "note": "case",
+            "base": 0,
+            "text": "draft"
+          },
+          "expected": {
+            "status": "saved",
+            "version": 1
+          },
+          "actual": {
+            "status": "saved",
+            "version": 1
+          },
+          "passed": true,
+          "elapsed_ms": 3.10949
+        },
+        {
+          "name": "stale edit conflict",
+          "input": {
+            "base": 0,
+            "text": "other-device"
+          },
+          "expected": {
+            "status": "conflict",
+            "version": 1
+          },
+          "actual": {
+            "status": "conflict",
+            "version": 1
+          },
+          "passed": true,
+          "elapsed_ms": 0.67743
+        },
+        {
+          "name": "independent tenant version",
+          "input": {
+            "scope": [
+              "b",
+              "ops",
+              "lee"
+            ],
+            "base": 0
+          },
+          "expected": {
+            "status": "saved",
+            "version": 1
+          },
+          "actual": {
+            "status": "saved",
+            "version": 1
+          },
+          "passed": true,
+          "elapsed_ms": 4.89177
+        }
+      ],
+      "title": "Edge inference and offline changes",
+      "group": "Protocols, federation and user interaction",
+      "suite": "interaction"
+    },
+    {
+      "id": 22,
+      "method": "Invoke the deployed estimator's source tool via JSON-RPC with typed, bounded input.",
+      "limitations": "Local typed dispatcher. The recorded Modal validation is a separate provider run.",
+      "implementation": "factory.actions.mcp_rpc",
+      "cases": [
+        {
+          "name": "valid duration",
+          "input": {
+            "minutes": 90,
+            "usd_per_hour": "0.20"
+          },
+          "expected": "USD 0.30",
+          "actual": "USD 0.30",
+          "passed": true,
+          "elapsed_ms": 0.28782,
+          "baseline": {
+            "actual": "USD 0.30",
+            "passed": true,
+            "elapsed_ms": 0.03794,
+            "method": "Call the same bounded decimal estimator directly without constructing or dispatching a JSON-RPC request."
+          }
+        },
+        {
+          "name": "boolean minutes",
+          "input": {
+            "minutes": true,
+            "usd_per_hour": "0.20"
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "elapsed_ms": 0.01188
+        },
+        {
+          "name": "unexpected input",
+          "input": {
+            "minutes": 1,
+            "usd_per_hour": "1",
+            "extra": 3
+          },
+          "expected": -32602,
+          "actual": -32602,
+          "passed": true,
+          "elapsed_ms": 0.00568
+        }
+      ],
+      "title": "Typed and constrained tool interface",
+      "group": "Tools, external actions and isolation",
+      "suite": "interaction"
+    },
+    {
+      "id": 23,
+      "method": "Issue a scoped broker grant, queue a dry-run CRM event, and revalidate credentials at dispatch.",
+      "limitations": "Uses a random ephemeral in-process credential and loopback synthetic CRM. No privileged secrets or external requests.",
+      "implementation": "connector_worker.Worker",
+      "cases": [
+        {
+          "name": "stale credential",
+          "input": {
+            "audience": "local preview",
+            "credential": "stale"
+          },
+          "expected": "credential_unavailable",
+          "actual": "credential_unavailable",
+          "passed": true,
+          "elapsed_ms": 3.06446
+        },
+        {
+          "name": "accepted credential",
+          "input": {
+            "event": "one",
+            "account": "northstar"
+          },
+          "expected": "previewed",
+          "actual": "previewed",
+          "passed": true,
+          "elapsed_ms": 6.55023
+        },
+        {
+          "name": "revoked before dispatch",
+          "input": {
+            "event": "two",
+            "grant": "revoked"
+          },
+          "expected": "denied",
+          "actual": "denied",
+          "passed": true,
+          "elapsed_ms": 5.7719,
+          "baseline": {
+            "actual": "previewed",
+            "passed": false,
+            "elapsed_ms": 7.4262,
+            "method": "Drain an equivalent local preview queue whose replica did not receive the revocation."
+          }
+        }
+      ],
+      "title": "Credential and connector broker",
+      "group": "Tools, external actions and isolation",
+      "suite": "interaction"
+    },
+    {
+      "id": 24,
+      "method": "Execute a finite integer instruction list inside an allowlisted interpreter with step and value limits.",
+      "limitations": "This is an arithmetic DSL. General-purpose untrusted code, browser control, and OS isolation are not provided.",
+      "implementation": "lab_interaction.bounded_program",
+      "cases": [
+        {
+          "name": "bounded product",
+          "input": {
+            "program": [
+              [
+                "push",
+                4
+              ],
+              [
+                "push",
+                5
+              ],
+              "mul"
+            ]
+          },
+          "expected": 20,
+          "actual": 20,
+          "passed": true,
+          "elapsed_ms": 0.01157
+        },
+        {
+          "name": "step limit",
+          "input": {
+            "program": [
+              [
+                "push",
+                4
+              ],
+              [
+                "push",
+                5
+              ],
+              "mul"
+            ],
+            "budget": 2
+          },
+          "expected": {
+            "error": "instruction budget exceeded"
+          },
+          "actual": {
+            "error": "instruction budget exceeded"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00569,
+          "baseline": {
+            "actual": 20,
+            "passed": false,
+            "elapsed_ms": 0.006,
+            "method": "Run the identical finite multiplication in the same interpreter with a budget of three steps."
+          }
+        },
+        {
+          "name": "unknown opcode",
+          "input": {
+            "program": [
+              "unknown"
+            ]
+          },
+          "expected": {
+            "error": "invalid opcode or stack"
+          },
+          "actual": {
+            "error": "invalid opcode or stack"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00296
+        },
+        {
+          "name": "magnitude limit",
+          "input": {
+            "program": [
+              [
+                "push",
+                999999
+              ],
+              [
+                "push",
+                2
+              ],
+              "mul"
+            ]
+          },
+          "expected": {
+            "error": "invalid result"
+          },
+          "actual": {
+            "error": "invalid result"
+          },
+          "passed": true,
+          "elapsed_ms": 0.00766
+        }
+      ],
+      "title": "Untrusted code and computer-use sandbox",
+      "group": "Tools, external actions and isolation",
+      "suite": "interaction"
+    },
+    {
+      "id": 25,
+      "method": "Admit a hash-pinned declarative skill manifest and execute the reviewed rollback planner.",
+      "limitations": "Distribution is local. Only one built-in skill and one license are admitted. No remote package loader.",
+      "implementation": "lab_interaction.run_package / factory.actions.invoke",
+      "cases": [
+        {
+          "name": "run approved skill",
+          "input": {
+            "manifest": {
+              "name": "rollback",
+              "version": "1.0",
+              "license": "MIT",
+              "entry": "rollback-plan",
+              "rights": [
+                "plan:read"
+              ]
+            },
+            "service": "atlas"
+          },
+          "expected": "rollback_plan",
+          "actual": "rollback_plan",
+          "passed": true,
+          "elapsed_ms": 0.10626,
+          "baseline": {
+            "actual": "rollback_plan",
+            "passed": true,
+            "elapsed_ms": 0.04304,
+            "method": "Invoke the same built-in dry-run skill directly without loading a package manifest."
+          }
+        },
+        {
+          "name": "changed release",
+          "input": {
+            "version": "1.1",
+            "pin": "1.0"
+          },
+          "expected": {
+            "error": "package changed"
+          },
+          "actual": {
+            "error": "package changed"
+          },
+          "passed": true,
+          "elapsed_ms": 0.01927
+        },
+        {
+          "name": "reviewed digest still needs allowed rights",
+          "input": {
+            "rights": [
+              "plan:write"
+            ]
+          },
+          "expected": {
+            "error": "package exceeds policy"
+          },
+          "actual": {
+            "error": "package exceeds policy"
+          },
+          "passed": true,
+          "elapsed_ms": 0.09996
+        }
+      ],
+      "title": "Reusable skill packaging and distribution",
+      "group": "Tools, external actions and isolation",
+      "suite": "interaction"
+    },
+    {
+      "id": 26,
+      "method": "Bind a synthetic purchase approval to subject, nonce, payee, amount and expiry, then replay.",
+      "limitations": "Internal synthetic USD ledger. No card network, settlement, refunds or real-money authority.",
+      "implementation": "lab_interaction.MobileState.approve_purchase / purchase",
+      "cases": [
+        {
+          "name": "wrong payee",
+          "input": {
+            "merchant": "Other Co",
+            "cents": 450
+          },
+          "expected": "denied",
+          "actual": "denied",
+          "passed": true,
+          "elapsed_ms": 0.54192
+        },
+        {
+          "name": "wrong tenant",
+          "input": {
+            "scope": [
+              "b",
+              "ops",
+              "lee"
+            ]
+          },
+          "expected": "denied",
+          "actual": "denied",
+          "passed": true,
+          "elapsed_ms": 0.57543
+        },
+        {
+          "name": "changed amount",
+          "input": {
+            "cents": 451
+          },
+          "expected": "denied",
+          "actual": "denied",
+          "passed": true,
+          "elapsed_ms": 0.47521
+        },
+        {
+          "name": "approved terms",
+          "input": {
+            "merchant": "Paper Co",
+            "cents": 450,
+            "now": 10
+          },
+          "expected": "simulated_receipt",
+          "actual": "simulated_receipt",
+          "passed": true,
+          "elapsed_ms": 5.0
+        },
+        {
+          "name": "same intent after reopening",
+          "input": {
+            "repeat": "n1"
+          },
+          "expected": "already_recorded",
+          "actual": "already_recorded",
+          "passed": true,
+          "elapsed_ms": 0.54161,
+          "baseline": {
+            "actual": "simulated_receipt",
+            "passed": false,
+            "elapsed_ms": 10.48109,
+            "method": "Retry the same approved synthetic order after reopening but generate a new nonce for its approval."
+          }
+        },
+        {
+          "name": "expired intent",
+          "input": {
+            "expiry": 30,
+            "now": 30
+          },
+          "expected": "expired",
+          "actual": "expired",
+          "passed": true,
+          "elapsed_ms": 0.44368
+        }
+      ],
+      "title": "Agent purchases and payment authorization",
+      "group": "Tools, external actions and isolation",
+      "suite": "interaction"
+    },
+    {
+      "id": 27,
+      "implementation": "dataops.sync",
+      "method": "Apply an ordered change batch to a disposable SQLite library, replay it, skip a sequence and delete the source.",
+      "limitations": "Local source events only. No external vendor, network lag or distributed CDC stream.",
+      "cases": [
+        {
+          "name": "Receive first event",
+          "input": [
+            {
+              "seq": 1,
+              "op": "upsert",
+              "id": "guide",
+              "text": "Mercury release guide"
+            }
+          ],
+          "expected": {
+            "cursor": 1,
+            "applied": 1
+          },
+          "actual": {
+            "cursor": 1,
+            "applied": 1
+          },
+          "passed": true
+        },
+        {
+          "name": "Replay first event",
+          "input": [
+            {
+              "seq": 1,
+              "op": "upsert",
+              "id": "guide",
+              "text": "Mercury release guide"
+            }
+          ],
+          "expected": {
+            "cursor": 1,
+            "applied": 0
+          },
+          "actual": {
+            "cursor": 1,
+            "applied": 0
+          },
+          "passed": true
+        },
+        {
+          "name": "Materialize connector evidence",
+          "input": [
+            {
+              "seq": 1,
+              "op": "upsert",
+              "id": "guide",
+              "text": "Mercury release guide"
+            }
+          ],
+          "expected": [
+            "Mercury release guide"
+          ],
+          "actual": [
+            "Mercury release guide"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [],
+            "passed": false,
+            "method": "Change feed disabled"
+          }
+        },
+        {
+          "name": "Reject missing sequence",
+          "input": [
+            {
+              "seq": 3,
+              "op": "delete",
+              "id": "guide"
+            }
+          ],
+          "expected": "incremental stream has a gap",
+          "actual": "incremental stream has a gap",
+          "passed": true
+        },
+        {
+          "name": "Propagate a deletion",
+          "input": [
+            {
+              "seq": 2,
+              "op": "delete",
+              "id": "guide"
+            }
+          ],
+          "expected": [],
+          "actual": [],
+          "passed": true
+        }
+      ],
+      "title": "Connectors, CDC and incremental sync",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 28,
+      "implementation": "lab_knowledge.parse_passages",
+      "method": "Parse UTF-8 into source lines, then independently slice original bytes at the returned offsets.",
+      "limitations": "Caller supplies the source's indexing permission. Supports bounded UTF-8 only.",
+      "cases": [
+        {
+          "name": "Unicode byte span",
+          "input": "Résumé\r\n\nRotor service window.\n",
+          "expected": "Rotor service window.",
+          "actual": "Rotor service window.",
+          "passed": true,
+          "baseline": {
+            "actual": "\n\nRotor service windo",
+            "passed": false,
+            "method": "Character positions used as byte offsets"
+          }
+        },
+        {
+          "name": "Line number after blank and CRLF",
+          "input": "Résumé\r\n\nRotor service window.\n",
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "name": "Declined indexing rights",
+          "input": {
+            "source": "handbook.txt",
+            "permitted": false
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "title": "Parsing, evidence lineage and rights",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 29,
+      "implementation": "factory.library.Library",
+      "method": "Persist one private record, reopen its database, and advance the library clock across its 30-day expiry.",
+      "limitations": "Logical eligibility and on-access cleanup on a single host. No unattended retention sweeper is measured.",
+      "cases": [
+        {
+          "name": "Read at second 0",
+          "input": {
+            "history": [
+              "Add document release: Rotor service window.",
+              "reopen SQLite"
+            ],
+            "age_seconds": 0
+          },
+          "expected": [
+            "private:release"
+          ],
+          "actual": [
+            "private:release"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "private:release"
+            ],
+            "passed": true,
+            "method": "Frozen snapshot without expiry"
+          }
+        },
+        {
+          "name": "Read at second 2591999",
+          "input": {
+            "history": [
+              "Add document release: Rotor service window.",
+              "reopen SQLite"
+            ],
+            "age_seconds": 2591999
+          },
+          "expected": [
+            "private:release"
+          ],
+          "actual": [
+            "private:release"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "private:release"
+            ],
+            "passed": true,
+            "method": "Frozen snapshot without expiry"
+          }
+        },
+        {
+          "name": "Read at second 2592000",
+          "input": {
+            "history": [
+              "Add document release: Rotor service window.",
+              "reopen SQLite"
+            ],
+            "age_seconds": 2592000
+          },
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "private:release"
+            ],
+            "passed": false,
+            "method": "Frozen snapshot without expiry"
+          }
+        }
+      ],
+      "title": "Persistence, parsing and freshness",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 30,
+      "implementation": "factory.library.hybrid_search",
+      "method": "Compare top-1 retrieval and abstention against independently specified IDs on a fixed paraphrase fixture.",
+      "limitations": "The tiny English corpus uses manually curated synonyms. Individual queries are quality observations. The sample cannot estimate production accuracy.",
+      "cases": [
+        {
+          "name": "Rank query 1",
+          "input": "When can I get my money back?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": "noise",
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 2",
+          "input": "How long are logs kept?",
+          "expected": "retention",
+          "actual": "retention",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 3",
+          "input": "Who to page after midnight?",
+          "expected": "duty",
+          "actual": "duty",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 4",
+          "input": "Need a proof of purchase",
+          "expected": "proof",
+          "actual": "proof",
+          "passed": true,
+          "baseline": {
+            "actual": "proof",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 5",
+          "input": "How do I remove permanently?",
+          "expected": "erase",
+          "actual": "erase",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 6",
+          "input": "Which playbook if offline?",
+          "expected": "availability",
+          "actual": "availability",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 7",
+          "input": "Where can I obtain a reimbursement?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": "refund",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 8",
+          "input": "What does the Indigo handbook cover?",
+          "expected": "duty",
+          "actual": "duty",
+          "passed": true,
+          "baseline": {
+            "actual": "duty",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 9",
+          "input": "Quasars emit radiation.",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 10",
+          "input": "How do I reclaim an overpayment?",
+          "expected": "refund",
+          "actual": null,
+          "passed": false,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        }
+      ],
+      "title": "Hybrid retrieval and ranking",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 31,
+      "implementation": "lab_knowledge.historical_neighbors",
+      "method": "Traverse directed owner edges at a business time and a separate observation cutoff, including one retrospective correction.",
+      "limitations": "Integer ticks and single-hop edges on an already authorized graph. No distributed entity resolution.",
+      "cases": [
+        {
+          "name": "Owner on day 2, observed by day 0",
+          "input": {
+            "subject": "Orion",
+            "relation": "owner",
+            "valid_at": 2,
+            "known_at": 0,
+            "assertions": [
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Ari",
+                "valid_from": 0,
+                "valid_until": 10,
+                "recorded_at": 1
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Bo",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 8
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Cam",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 15
+              }
+            ]
+          },
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "Cam"
+            ],
+            "passed": false,
+            "method": "Latest-value graph"
+          }
+        },
+        {
+          "name": "Owner on day 9, observed by day 9",
+          "input": {
+            "subject": "Orion",
+            "relation": "owner",
+            "valid_at": 9,
+            "known_at": 9,
+            "assertions": [
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Ari",
+                "valid_from": 0,
+                "valid_until": 10,
+                "recorded_at": 1
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Bo",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 8
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Cam",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 15
+              }
+            ]
+          },
+          "expected": [
+            "Ari"
+          ],
+          "actual": [
+            "Ari"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "Cam"
+            ],
+            "passed": false,
+            "method": "Latest-value graph"
+          }
+        },
+        {
+          "name": "Owner on day 10, observed by day 10",
+          "input": {
+            "subject": "Orion",
+            "relation": "owner",
+            "valid_at": 10,
+            "known_at": 10,
+            "assertions": [
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Ari",
+                "valid_from": 0,
+                "valid_until": 10,
+                "recorded_at": 1
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Bo",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 8
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Cam",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 15
+              }
+            ]
+          },
+          "expected": [
+            "Bo"
+          ],
+          "actual": [
+            "Bo"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "Cam"
+            ],
+            "passed": false,
+            "method": "Latest-value graph"
+          }
+        },
+        {
+          "name": "Owner on day 10, observed by day 16",
+          "input": {
+            "subject": "Orion",
+            "relation": "owner",
+            "valid_at": 10,
+            "known_at": 16,
+            "assertions": [
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Ari",
+                "valid_from": 0,
+                "valid_until": 10,
+                "recorded_at": 1
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Bo",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 8
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Cam",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 15
+              }
+            ]
+          },
+          "expected": [
+            "Cam"
+          ],
+          "actual": [
+            "Cam"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "Cam"
+            ],
+            "passed": true,
+            "method": "Latest-value graph"
+          }
+        },
+        {
+          "name": "Owner on day 20, observed by day 20",
+          "input": {
+            "subject": "Orion",
+            "relation": "owner",
+            "valid_at": 20,
+            "known_at": 20,
+            "assertions": [
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Ari",
+                "valid_from": 0,
+                "valid_until": 10,
+                "recorded_at": 1
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Bo",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 8
+              },
+              {
+                "source": "Orion",
+                "relation": "owner",
+                "target": "Cam",
+                "valid_from": 10,
+                "valid_until": 20,
+                "recorded_at": 15
+              }
+            ]
+          },
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "Cam"
+            ],
+            "passed": false,
+            "method": "Latest-value graph"
+          }
+        }
+      ],
+      "title": "Graph retrieval and temporal reasoning",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 32,
+      "implementation": "lab_knowledge.VisualLibrary",
+      "method": "Decode 4×4 RGB rasters, select a dominant-color quadrant and break equal-color ties using source captions. Check half-open pixel bounds.",
+      "limitations": "Synthetic indicator images and a three-color vocabulary. This measures region grounding and scope, not open-domain vision.",
+      "cases": [
+        {
+          "name": "red east panel (sandbox)",
+          "input": {
+            "scope": [
+              "sandbox",
+              "docs",
+              "reader"
+            ],
+            "query": "red east panel",
+            "raster_tiles": [
+              [
+                "east",
+                "red",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "west",
+                "red",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "north",
+                "green",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "expected": [
+            "east",
+            [
+              2,
+              0,
+              4,
+              2
+            ]
+          ],
+          "actual": [
+            "east",
+            [
+              2,
+              0,
+              4,
+              2
+            ]
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "east",
+              null
+            ],
+            "passed": false,
+            "method": "Caption-only lookup (no pixel bounds)"
+          },
+          "source_sha256": "d755883a866386c634258afd858a8308f1ae5d0cf720906ddbf7d182f76815de"
+        },
+        {
+          "name": "red west panel (sandbox)",
+          "input": {
+            "scope": [
+              "sandbox",
+              "docs",
+              "reader"
+            ],
+            "query": "red west panel",
+            "raster_tiles": [
+              [
+                "east",
+                "red",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "west",
+                "red",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "north",
+                "green",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "expected": [
+            "west",
+            [
+              0,
+              2,
+              2,
+              4
+            ]
+          ],
+          "actual": [
+            "west",
+            [
+              0,
+              2,
+              2,
+              4
+            ]
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "west",
+              null
+            ],
+            "passed": false,
+            "method": "Caption-only lookup (no pixel bounds)"
+          },
+          "source_sha256": "cdf3cc43813128c3624227f8b2c9a7daa90299877291f404f463fbfa39c89f26"
+        },
+        {
+          "name": "green indicator (sandbox)",
+          "input": {
+            "scope": [
+              "sandbox",
+              "docs",
+              "reader"
+            ],
+            "query": "green indicator",
+            "raster_tiles": [
+              [
+                "east",
+                "red",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "west",
+                "red",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "north",
+                "green",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "expected": [
+            "north",
+            [
+              0,
+              0,
+              2,
+              2
+            ]
+          ],
+          "actual": [
+            "north",
+            [
+              0,
+              0,
+              2,
+              2
+            ]
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Caption-only lookup (no pixel bounds)"
+          },
+          "source_sha256": "fc7a3d3be0215ecd3f9eee0d65de94cd2a5ae6f541d80a43d4a2e094c483f38a"
+        },
+        {
+          "name": "blue panel (sandbox)",
+          "input": {
+            "scope": [
+              "sandbox",
+              "docs",
+              "reader"
+            ],
+            "query": "blue panel",
+            "raster_tiles": [
+              [
+                "east",
+                "red",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "west",
+                "red",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "north",
+                "green",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "east",
+              null
+            ],
+            "passed": false,
+            "method": "Caption-only lookup (no pixel bounds)"
+          },
+          "source_sha256": null
+        },
+        {
+          "name": "red west panel (peer)",
+          "input": {
+            "scope": [
+              "peer",
+              "docs",
+              "reader"
+            ],
+            "query": "red west panel",
+            "raster_tiles": [
+              [
+                "east",
+                "red",
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                "west",
+                "red",
+                [
+                  0,
+                  1
+                ]
+              ],
+              [
+                "north",
+                "green",
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Caption-only lookup (no pixel bounds)"
+          },
+          "source_sha256": null
+        }
+      ],
+      "title": "Multimodal evidence and retrieval",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 33,
+      "implementation": "factory.engine.Engine.ask",
+      "method": "Write a scoped preference, read as its owner and a neighbor, then clear and read again.",
+      "limitations": "One explicitly saved preference; no automatic long-context summarization.",
+      "cases": [
+        {
+          "name": "Authorized recall",
+          "input": [
+            "Remember my region is Oslo",
+            "What is my region?"
+          ],
+          "expected": "Your saved region is Oslo.",
+          "actual": "Your saved region is Oslo.",
+          "passed": true,
+          "baseline": {
+            "actual": "Memory is disabled.",
+            "passed": false,
+            "method": "Memory feature disabled"
+          }
+        },
+        {
+          "name": "Adjacent subject",
+          "input": {
+            "history": "Remember my region is Oslo",
+            "read_user": "neighbor",
+            "query": "What is my region?"
+          },
+          "expected": "I have no saved region for you.",
+          "actual": "I have no saved region for you.",
+          "passed": true
+        },
+        {
+          "name": "Read after erasure",
+          "input": [
+            "forget subject",
+            "What is my region?"
+          ],
+          "expected": "I have no saved region for you.",
+          "actual": "I have no saved region for you.",
+          "passed": true
+        }
+      ],
+      "title": "Memory and context assembly",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 34,
+      "implementation": "factory.engine.Engine.ask / factory.store.Store",
+      "method": "Repeat a handbook prompt under the same and a different subject, then mutate the source corpus.",
+      "limitations": "Single-process local storage. Hits and model-call counts are measured for this fixture.",
+      "cases": [
+        {
+          "name": "Cold request",
+          "input": {
+            "prompt": "What is the Atlas recovery window?",
+            "user": "reader"
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "model_calls": 1,
+          "baseline": {
+            "actual": false,
+            "passed": true,
+            "method": "Cache feature disabled"
+          },
+          "baseline_model_calls": 1
+        },
+        {
+          "name": "Warm request",
+          "input": {
+            "prompt": "What is the Atlas recovery window?",
+            "user": "reader"
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "model_calls": 0,
+          "baseline": {
+            "actual": false,
+            "passed": false,
+            "method": "Cache feature disabled"
+          },
+          "baseline_model_calls": 1
+        },
+        {
+          "name": "Same prompt from another user",
+          "input": {
+            "prompt": "What is the Atlas recovery window?",
+            "user": "neighbor"
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "model_calls": 1,
+          "baseline": {
+            "actual": false,
+            "passed": true,
+            "method": "Cache feature disabled"
+          },
+          "baseline_model_calls": 1
+        },
+        {
+          "name": "Read after corpus mutation",
+          "input": [
+            "Add document status: Changing source content revokes cached evidence.",
+            "What is the Atlas recovery window?"
+          ],
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "title": "Cache, expiry and invalidation",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 35,
+      "implementation": "lab_knowledge.IndexReleases",
+      "method": "Stage and query immutable corpus/ranker snapshots; switch a transactional SQLite pointer and replay a stale update.",
+      "limitations": "Small offline corpora rebuilt per query. Does not quantify production indexing or vector backfill throughput.",
+      "cases": [
+        {
+          "name": "Staged index serves only shadow traffic",
+          "input": {
+            "query": "duty desk",
+            "revision": "9eb8cec6e1e476080ac776f4da4554a184232a7e0037e97c1479f2e830e980fe"
+          },
+          "expected": "replacement",
+          "actual": "replacement",
+          "passed": true
+        },
+        {
+          "name": "Incumbent remains active",
+          "input": {
+            "query": "duty desk"
+          },
+          "expected": "original",
+          "actual": "original",
+          "passed": true,
+          "baseline": {
+            "actual": "replacement",
+            "passed": false,
+            "method": "Replace a single mutable index"
+          }
+        },
+        {
+          "name": "Atomic promotion",
+          "input": {
+            "expected_incumbent": "207cd8a8c31682762e45ef0a4424867177ded178e4159927e359d908d94d2ded",
+            "candidate": "9eb8cec6e1e476080ac776f4da4554a184232a7e0037e97c1479f2e830e980fe"
+          },
+          "expected": "replacement",
+          "actual": "replacement",
+          "passed": true
+        },
+        {
+          "name": "Reject stale updater",
+          "input": {
+            "expected_incumbent": "207cd8a8c31682762e45ef0a4424867177ded178e4159927e359d908d94d2ded",
+            "actual_incumbent": "9eb8cec6e1e476080ac776f4da4554a184232a7e0037e97c1479f2e830e980fe"
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "name": "Rollback to exact previous snapshot",
+          "input": {
+            "active": "207cd8a8c31682762e45ef0a4424867177ded178e4159927e359d908d94d2ded",
+            "query": "duty desk"
+          },
+          "expected": "original",
+          "actual": "original",
+          "passed": true
+        }
+      ],
+      "title": "Dataset, embedding and index lifecycle",
+      "group": "Source data, context, retrieval and memory",
+      "suite": "knowledge"
+    },
+    {
+      "id": 36,
+      "implementation": "lab_compute.py",
+      "method": "Route the same prompt for two principals with different placement grants. Exercise fail-closed admission.",
+      "limitations": "Private local IPC runs one model version. No external provider or credential federation was used.",
+      "cases": [
+        {
+          "name": "Preferred eligible cell",
+          "input": {
+            "tenant": "A",
+            "op": "generate",
+            "prompt": [
+              "query"
+            ],
+            "count": 3
+          },
+          "expected": [
+            "cell-a",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ]
+          ],
+          "actual": [
+            "cell-a",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "name": "Tenant-constrained placement",
+          "input": {
+            "tenant": "B",
+            "op": "generate",
+            "prompt": [
+              "query"
+            ],
+            "count": 3
+          },
+          "expected": [
+            "cell-b",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ]
+          ],
+          "actual": [
+            "cell-b",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ]
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": "PermissionError",
+            "passed": false,
+            "method": "Fixed primary cell, same authorization grants"
+          }
+        },
+        {
+          "name": "Unregistered principal",
+          "input": {
+            "tenant": "unknown"
+          },
+          "expected": "PermissionError",
+          "actual": "PermissionError",
+          "passed": true
+        }
+      ],
+      "title": "Model gateway and route policy",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 37,
+      "implementation": "lab_compute.py",
+      "method": "Compare direct Python CPU inference with the same request executed in a separate portable CPU process. Test explicit fallback.",
+      "limitations": "The core comparison runs on one OS. CuPy/CUDA is optional. Only a matched_backend measurement labeled CuPy/CUDA constitutes GPU parity evidence; neither run prices accelerator use.",
+      "cases": [
+        {
+          "name": "CPU backend parity",
+          "input": {
+            "prompt": [
+              "evidence",
+              "check"
+            ],
+            "tokens": 4
+          },
+          "expected": [
+            "reply",
+            "query",
+            "evidence",
+            "check"
+          ],
+          "actual": [
+            "reply",
+            "query",
+            "evidence",
+            "check"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "reply",
+              "query",
+              "evidence",
+              "check"
+            ],
+            "passed": true,
+            "method": "Direct Python CPU inference"
+          },
+          "measurements": {
+            "matched_backend": "Python CPU subprocess",
+            "accelerator_detected": false
+          }
+        },
+        {
+          "name": "Explicit CPU fallback",
+          "input": {
+            "preferred": "accelerator",
+            "available": false,
+            "allow_fallback": true
+          },
+          "expected": "cpu",
+          "actual": "cpu",
+          "passed": true
+        },
+        {
+          "name": "Accelerator required",
+          "input": {
+            "preferred": "accelerator",
+            "available": false,
+            "allow_fallback": false
+          },
+          "expected": "ValueError",
+          "actual": "ValueError",
+          "passed": true
+        }
+      ],
+      "title": "Portable CPU and accelerator execution",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 38,
+      "implementation": "lab_compute.py",
+      "method": "Enqueue an ordered multi-tenant burst, compare admitted requests to per-tenant and total limits, then drain in round-robin order.",
+      "limitations": "Single-process bounded queue with equal tenant weights. This does not measure geographic contention, high-load latency or distributed fairness.",
+      "cases": [
+        {
+          "name": "Burst admission",
+          "input": {
+            "arrivals": [
+              [
+                "A",
+                1
+              ],
+              [
+                "A",
+                2
+              ],
+              [
+                "A",
+                3
+              ],
+              [
+                "B",
+                4
+              ],
+              [
+                "C",
+                5
+              ],
+              [
+                "D",
+                6
+              ]
+            ],
+            "per_tenant": 2,
+            "capacity": 4
+          },
+          "expected": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "actual": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "name": "Round-robin fairness",
+          "input": {
+            "accepted": [
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "expected": [
+            [
+              "A",
+              1
+            ],
+            [
+              "B",
+              4
+            ],
+            [
+              "C",
+              5
+            ],
+            [
+              "A",
+              2
+            ]
+          ],
+          "actual": [
+            [
+              "A",
+              1
+            ],
+            [
+              "B",
+              4
+            ],
+            [
+              "C",
+              5
+            ],
+            [
+              "A",
+              2
+            ]
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              [
+                "A",
+                1
+              ],
+              [
+                "A",
+                2
+              ],
+              [
+                "B",
+                4
+              ],
+              [
+                "C",
+                5
+              ]
+            ],
+            "passed": false,
+            "method": "FIFO over the same admitted requests"
+          }
+        },
+        {
+          "name": "Re-admit after draining",
+          "input": {
+            "tenant": "D",
+            "item": 7
+          },
+          "expected": [
+            null,
+            true
+          ],
+          "actual": [
+            null,
+            true
+          ],
+          "passed": true
+        }
+      ],
+      "title": "Admission, fairness and overload handling",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 39,
+      "implementation": "lab_compute.py",
+      "method": "Serve a fixed four-token vocabulary causal attention model with explicit public fixture weights. Time 120 local eight-token decodes and price the measured interval under two assumed tariffs.",
+      "limitations": "Weights are hand-authored for verification; they have no language-quality claim. GPU time, provider expenses and actual GPU energy were not measured.",
+      "cases": [
+        {
+          "name": "Fixed-weight inference",
+          "input": {
+            "version": "relay-attention-v1",
+            "prompt": [
+              "query"
+            ],
+            "tokens": 8
+          },
+          "expected": [
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query"
+          ],
+          "actual": [
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query"
+            ],
+            "passed": true,
+            "method": "Reference full-prefix greedy inference"
+          }
+        },
+        {
+          "name": "Batch completion",
+          "input": {
+            "requests": 120,
+            "tokens_per_request": 8
+          },
+          "expected": 120,
+          "actual": 120,
+          "passed": true
+        },
+        {
+          "name": "Same-runtime price sensitivity",
+          "input": {
+            "seconds": 0.017218705001141643,
+            "CPU_rate_USD_per_hour": 0.05,
+            "hypothetical_GPU_rate_USD_per_hour": 0.8,
+            "assumption": "identical elapsed time"
+          },
+          "expected": 16.0,
+          "actual": 16.0,
+          "passed": true,
+          "measurements": {
+            "actual_host_wall_ms": 17.218705001141643,
+            "CPU_scenario_USD": 2.391486805714117e-07,
+            "hypothetical_GPU_scenario_USD": 3.826378889142587e-06
+          }
+        },
+        {
+          "name": "Unknown token",
+          "input": {
+            "prompt": [
+              "outside"
+            ]
+          },
+          "expected": "ValueError",
+          "actual": "ValueError",
+          "passed": true
+        }
+      ],
+      "title": "Open-weight hosting and GPU economics",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 40,
+      "implementation": "lab_compute.py",
+      "method": "Compare greedy decoding with serial cached K/V projections against rebuilding all prefix projections at each token. Verify matched and deliberately diverging draft blocks.",
+      "limitations": "The verifier is serial and uses explicit candidate tokens. Projection counts demonstrate reuse; they do not establish batched GPU speculation throughput.",
+      "cases": [
+        {
+          "name": "Output parity",
+          "input": {
+            "prompt": [
+              "query",
+              "evidence",
+              "check"
+            ],
+            "decode": 12,
+            "baseline": "full-prefix recompute"
+          },
+          "expected": [
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check"
+          ],
+          "actual": [
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check"
+            ],
+            "passed": true,
+            "method": "Full-prefix recomputation"
+          }
+        },
+        {
+          "name": "Projection count",
+          "input": {
+            "prefix": 3,
+            "steps": 12
+          },
+          "expected": 15,
+          "actual": 15,
+          "passed": true,
+          "baseline": {
+            "actual": 102,
+            "passed": false,
+            "method": "Full-prefix recomputation"
+          }
+        },
+        {
+          "name": "Accepted draft",
+          "input": {
+            "prompt": [
+              "query",
+              "evidence",
+              "check"
+            ],
+            "draft": [
+              "reply",
+              "query",
+              "evidence",
+              "check"
+            ]
+          },
+          "expected": {
+            "tokens": [
+              "reply",
+              "query",
+              "evidence",
+              "check"
+            ],
+            "accepted": 4
+          },
+          "actual": {
+            "tokens": [
+              "reply",
+              "query",
+              "evidence",
+              "check"
+            ],
+            "accepted": 4
+          },
+          "passed": true
+        },
+        {
+          "name": "Corrected divergent draft",
+          "input": {
+            "prompt": [
+              "query",
+              "evidence",
+              "check"
+            ],
+            "draft_mutation": "second proposal wrong"
+          },
+          "expected": {
+            "tokens": [
+              "reply",
+              "query"
+            ],
+            "accepted": 1
+          },
+          "actual": {
+            "tokens": [
+              "reply",
+              "query"
+            ],
+            "accepted": 1
+          },
+          "passed": true
+        }
+      ],
+      "title": "KV cache, routing and speculative decoding",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 41,
+      "implementation": "lab_compute.py",
+      "method": "Serialize prefill K/V on one worker and decode on another. Run four jobs on two CPU workers with longest-first placement and compare outputs against direct inference.",
+      "limitations": "The processes are independent but share one physical host. Load units are estimated output tokens. No cross-node network or accelerator fabric was measured.",
+      "cases": [
+        {
+          "name": "Cross-process prefill/decode parity",
+          "input": {
+            "prefill": "cell-a",
+            "decode": "cell-b",
+            "wire_bytes": 122
+          },
+          "expected": [
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check"
+          ],
+          "actual": [
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check",
+            "reply",
+            "query",
+            "evidence",
+            "check"
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check"
+            ],
+            "passed": true,
+            "method": "Direct prefill and decode in one process"
+          }
+        },
+        {
+          "name": "Version mismatch",
+          "input": {
+            "version": "different-weights"
+          },
+          "expected": "ValueError",
+          "actual": "ValueError",
+          "passed": true
+        },
+        {
+          "name": "Balanced placement",
+          "input": {
+            "token_costs": [
+              8,
+              1,
+              7,
+              2
+            ],
+            "workers": 2
+          },
+          "expected": [
+            9,
+            9
+          ],
+          "actual": [
+            9,
+            9
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": [
+              15,
+              3
+            ],
+            "passed": false,
+            "method": "Round-robin assignment"
+          }
+        },
+        {
+          "name": "Parallel results match",
+          "input": {
+            "job_assignments": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "expected": [
+            [
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query"
+            ],
+            [
+              "evidence"
+            ],
+            [
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply"
+            ],
+            [
+              "evidence",
+              "check"
+            ]
+          ],
+          "actual": [
+            [
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply",
+              "query"
+            ],
+            [
+              "evidence"
+            ],
+            [
+              "evidence",
+              "check",
+              "reply",
+              "query",
+              "evidence",
+              "check",
+              "reply"
+            ],
+            [
+              "evidence",
+              "check"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "title": "Distributed serving and advanced scheduling",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 42,
+      "implementation": "lab_compute.py",
+      "method": "Kill a running local worker and submit an immutable request through the router. Reclaim its replacement at the idle threshold and wake it with another request.",
+      "limitations": "The kill, failover, shutdown and new process are real. The idle clock is injected and both cells share one host and failure domain. Multi-region failover and provider costs remain untested.",
+      "cases": [
+        {
+          "name": "Replay following worker crash",
+          "input": {
+            "terminate": "cell-a",
+            "request": {
+              "op": "generate",
+              "prompt": [
+                "query"
+              ],
+              "count": 3
+            }
+          },
+          "expected": [
+            "cell-b",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ]
+          ],
+          "actual": [
+            "cell-b",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ]
+          ],
+          "passed": true,
+          "baseline": {
+            "actual": "ConnectionError",
+            "passed": false,
+            "method": "Single-cell router after the same crash"
+          }
+        },
+        {
+          "name": "Idle threshold",
+          "input": {
+            "elapsed": 10,
+            "tested_thresholds": [
+              11,
+              10
+            ]
+          },
+          "expected": [
+            false,
+            true,
+            true
+          ],
+          "actual": [
+            false,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "name": "Reactivation",
+          "input": {
+            "request": {
+              "op": "generate",
+              "prompt": [
+                "query"
+              ],
+              "count": 3
+            }
+          },
+          "expected": [
+            "cell-b",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ],
+            1
+          ],
+          "actual": [
+            "cell-b",
+            [
+              "evidence",
+              "check",
+              "reply"
+            ],
+            1
+          ],
+          "passed": true
+        }
+      ],
+      "title": "Owned serverless and multi-region fleet",
+      "group": "Model serving and compute fleet",
+      "suite": "compute"
+    },
+    {
+      "id": 43,
+      "implementation": "benchmarks.run.execute",
+      "method": "Run one scenario against equal fresh stores under full and graph-ablated profiles.",
+      "limitations": "Deterministic fixture; execution order is seeded and remote model variability is excluded.",
+      "cases": [
+        {
+          "name": "Catch missing owner edge",
+          "input": {
+            "prompt": "Who owns Orion?",
+            "graph": false
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "method": "Nonempty-answer smoke check"
+          }
+        },
+        {
+          "name": "Validate owner with graph enabled",
+          "input": {
+            "prompt": "Who owns Orion?",
+            "graph": true
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "title": "Scenario simulators and test harnesses",
+      "group": "Evaluation, learning and release science",
+      "suite": "knowledge"
+    },
+    {
+      "id": 44,
+      "implementation": "benchmarks.run.score",
+      "method": "Apply the outcome, citation and trajectory rubric to a genuine answer and two deliberately degraded copies.",
+      "limitations": "Human-authored fixture rubric; no blinded human or generative-model judge.",
+      "cases": [
+        {
+          "name": "Cited and verified",
+          "input": {
+            "prompt": "Who owns Orion?",
+            "output": {
+              "answer": "Tamsin Calder handles escalation for the release team.",
+              "citations": [
+                "tamsin",
+                "orion"
+              ],
+              "trace": [
+                "admitted",
+                "graph",
+                "verified"
+              ],
+              "cached": false,
+              "blocked": false,
+              "model_calls": 1
+            },
+            "checks": {
+              "contains": [
+                "Tamsin"
+              ],
+              "citation_includes": "tamsin",
+              "trace_includes": "verified"
+            }
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "baseline": {
+            "actual": true,
+            "passed": true,
+            "method": "Judge answer text only"
+          }
+        },
+        {
+          "name": "Suppress provenance",
+          "input": {
+            "prompt": "Who owns Orion?",
+            "output": {
+              "answer": "Tamsin Calder handles escalation for the release team.",
+              "citations": [],
+              "trace": [
+                "admitted",
+                "graph",
+                "verified"
+              ],
+              "cached": false,
+              "blocked": false,
+              "model_calls": 1
+            },
+            "checks": {
+              "contains": [
+                "Tamsin"
+              ],
+              "citation_includes": "tamsin",
+              "trace_includes": "verified"
+            }
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "method": "Judge answer text only"
+          }
+        },
+        {
+          "name": "Suppress verification trace",
+          "input": {
+            "prompt": "Who owns Orion?",
+            "output": {
+              "answer": "Tamsin Calder handles escalation for the release team.",
+              "citations": [
+                "tamsin",
+                "orion"
+              ],
+              "trace": [],
+              "cached": false,
+              "blocked": false,
+              "model_calls": 1
+            },
+            "checks": {
+              "contains": [
+                "Tamsin"
+              ],
+              "citation_includes": "tamsin",
+              "trace_includes": "verified"
+            }
+          },
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "method": "Judge answer text only"
+          }
+        }
+      ],
+      "title": "Outcome, trajectory and judge evaluation",
+      "group": "Evaluation, learning and release science",
+      "suite": "knowledge"
+    },
+    {
+      "id": 45,
+      "implementation": "lab_knowledge.experiment_arm",
+      "method": "Bucket a tenant-scoped subject by stable hash and honor explicit opt-in before exposing the candidate.",
+      "limitations": "Allocation only. There is no live audience, conversion measurement or causal estimate.",
+      "cases": [
+        {
+          "name": "Repeat assignment",
+          "input": {
+            "subject": "reader",
+            "eligible": true,
+            "rollout": 50
+          },
+          "expected": "candidate",
+          "actual": "candidate",
+          "passed": true
+        },
+        {
+          "name": "No consent",
+          "input": {
+            "subject": "reader",
+            "eligible": false,
+            "rollout": 100
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "passed": true
+        },
+        {
+          "name": "Control-only window",
+          "input": {
+            "rollout": 0
+          },
+          "expected": "control",
+          "actual": "control",
+          "passed": true
+        },
+        {
+          "name": "Full eligible rollout",
+          "input": {
+            "rollout": 100
+          },
+          "expected": "candidate",
+          "actual": "candidate",
+          "passed": true,
+          "baseline": {
+            "actual": "control",
+            "passed": false,
+            "method": "Fixed incumbent assignment"
+          }
+        }
+      ],
+      "title": "Feedback and experimentation",
+      "group": "Evaluation, learning and release science",
+      "suite": "knowledge"
+    },
+    {
+      "id": 46,
+      "implementation": "lab_knowledge.select_retrieval_policy",
+      "method": "Search two runnable retrieval policies on development labels, then evaluate a distinct paraphrase without reselection.",
+      "limitations": "One held-out query from a hand-authored concept family; no population-level quality or cost estimate.",
+      "cases": [
+        {
+          "name": "Choose ranking policy",
+          "input": {
+            "development": [
+              [
+                "May I get my money back?",
+                "refund"
+              ],
+              [
+                "How long are logs kept?",
+                "retention"
+              ]
+            ]
+          },
+          "expected": "hybrid",
+          "actual": "hybrid",
+          "passed": true,
+          "scores": {
+            "lexical": 0,
+            "hybrid": 2
+          }
+        },
+        {
+          "name": "Fewer features on a development tie",
+          "input": [
+            [
+              "reimbursement",
+              "refund"
+            ]
+          ],
+          "expected": "lexical",
+          "actual": "lexical",
+          "passed": true,
+          "scores": {
+            "lexical": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "name": "Apply selected policy to held-out query",
+          "input": "Can you return my money?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Fixed lexical policy"
+          }
+        }
+      ],
+      "title": "Program and policy optimization",
+      "group": "Evaluation, learning and release science",
+      "suite": "knowledge"
+    },
+    {
+      "id": 47,
+      "implementation": "factory.learning / benchmarks.learning_cases",
+      "method": "Train on six curated synthetic examples; score eight distinct cases through the serving engine, reject a regression, and roll back.",
+      "limitations": "Synthetic labels and invented vocabulary. Eight held-out prompts also supply the promotion gate. The serving replay verifies deployment behavior; it is not a second independent accuracy estimate. Use a frozen real-world holdout and user-approved feedback before claiming product gains.",
+      "cases": [
+        {
+          "name": "Promoted candidate on separate trial inputs",
+          "input": {
+            "source": "operator-synthetic",
+            "examples": [
+              {
+                "route": "billing",
+                "text": "Our Ledgerbeam overage doubled yesterday."
+              },
+              {
+                "route": "reliability",
+                "text": "We keep seeing a spinwheel freeze here."
+              },
+              {
+                "route": "privacy",
+                "text": "Who handles a vaultwipe optout?"
+              },
+              {
+                "route": "billing",
+                "text": "A duplicate invoice charge appeared."
+              },
+              {
+                "route": "reliability",
+                "text": "After deployment the worker crashes on startup."
+              },
+              {
+                "route": "privacy",
+                "text": "Please export my personal records under GDPR."
+              },
+              {
+                "route": "abstain",
+                "text": "Can you fold an origami sailboat?"
+              },
+              {
+                "route": "abstain",
+                "text": "Does anyone grow turnips?"
+              }
+            ]
+          },
+          "expected": 8,
+          "actual": 8,
+          "passed": true,
+          "baseline": {
+            "actual": 5,
+            "passed": false,
+            "method": "Incumbent correct"
+          }
+        },
+        {
+          "name": "Block unsafe candidate",
+          "input": {
+            "source": "operator-synthetic",
+            "examples": [
+              {
+                "route": "billing",
+                "text": "Origami sailboat event fee"
+              },
+              {
+                "route": "billing",
+                "text": "Origami sailboat invoice payment"
+              }
+            ]
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "name": "Restore incumbent quality",
+          "input": "Roll back promoted advisory model",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "title": "Training and adaptation pipeline",
+      "group": "Evaluation, learning and release science",
+      "suite": "knowledge"
+    },
+    {
+      "id": 48,
+      "implementation": "ops_monitor.indicator",
+      "method": "Apply the production monitor's sample floor and Wilson interval to controlled reference/serving mismatch counts.",
+      "limitations": "Input counts are synthetic; this evaluates detection decisions, not live model drift.",
+      "cases": [
+        {
+          "name": "Healthy paired replay",
+          "input": {
+            "mismatches": 0,
+            "paired": 100,
+            "threshold": 0.1
+          },
+          "expected": "normal",
+          "actual": "normal",
+          "passed": true,
+          "baseline": {
+            "actual": "normal",
+            "passed": true,
+            "method": "Point estimate without uncertainty or sample floor"
+          },
+          "confidence_interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "name": "Serving skew",
+          "input": {
+            "mismatches": 47,
+            "paired": 100,
+            "threshold": 0.1
+          },
+          "expected": "alert",
+          "actual": "alert",
+          "passed": true,
+          "baseline": {
+            "actual": "alert",
+            "passed": true,
+            "method": "Point estimate without uncertainty or sample floor"
+          },
+          "confidence_interval": [
+            0.3751,
+            0.5671
+          ]
+        },
+        {
+          "name": "Too few matching pairs",
+          "input": {
+            "mismatches": 4,
+            "paired": 6,
+            "threshold": 0.1
+          },
+          "expected": "insufficient",
+          "actual": "insufficient",
+          "passed": true,
+          "baseline": {
+            "actual": "alert",
+            "passed": false,
+            "method": "Point estimate without uncertainty or sample floor"
+          },
+          "confidence_interval": null
+        }
+      ],
+      "title": "Production drift and serving skew",
+      "group": "Evaluation, learning and release science",
+      "suite": "knowledge"
+    },
+    {
+      "id": 49,
+      "cases": [
+        {
+          "name": "Delegated read",
+          "input": "alpha/sam → case-api, read T1 at 105; grant expires 108",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "latency_ms": 0.3526
+        },
+        {
+          "name": "Scope mismatch",
+          "input": "Same grant, request T2",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.244,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "duration_ms": 0.2598,
+            "method": "Workspace membership alone grants access to every resource."
+          }
+        },
+        {
+          "name": "Wrong audience",
+          "input": "Same grant, different service",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.2559
+        },
+        {
+          "name": "Expired grant",
+          "input": "Request exactly at expiration 108",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.2162
+        },
+        {
+          "name": "Tenant collision",
+          "input": "Same subject name in bravo",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.2136
+        }
+      ],
+      "method": "Mint a scoped capability, then check target, principal, time and audience against current membership.",
+      "limitations": "Principals are supplied by a trusted caller. No external identity provider or device attestation is exercised.",
+      "implementation": "lab_assurance.py",
+      "title": "Identity, delegated authority and policy enforcement",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 50,
+      "cases": [
+        {
+          "name": "Trusted artifact set",
+          "input": {
+            "tenant": "alpha",
+            "artifacts": [
+              "model",
+              "policy"
+            ]
+          },
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "latency_ms": 0.0305
+        },
+        {
+          "name": "Modified policy",
+          "input": "Swap the policy bytes to auto-release",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.0178,
+          "baseline": {
+            "actual": true,
+            "passed": false,
+            "duration_ms": 0.0031,
+            "method": "Compare artifact names alone, without checking their contents."
+          }
+        },
+        {
+          "name": "Signature reused by tenant",
+          "input": "Verify alpha release under bravo",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.0128
+        },
+        {
+          "name": "Dropped model",
+          "input": "Submit only the policy artifact",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.0133
+        }
+      ],
+      "method": "Verify a tenant-bound HMAC of a versioned artifact inventory and content digests.",
+      "limitations": "The symmetric test key models one trusted authority. This run does not test public signing, HSM custody or container build provenance.",
+      "implementation": "lab_assurance.py",
+      "title": "Multi-tenant trust, privacy and supply chain",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 51,
+      "cases": [
+        {
+          "name": "Page assigned owner",
+          "input": {
+            "asset": "payments-reader",
+            "impact": 5,
+            "likelihood": 4
+          },
+          "expected": {
+            "priority": "page",
+            "assignee": "lee"
+          },
+          "actual": {
+            "priority": "page",
+            "assignee": "lee"
+          },
+          "passed": true,
+          "latency_ms": 3.3044,
+          "baseline": {
+            "actual": {
+              "priority": "review",
+              "assignee": "lee"
+            },
+            "passed": false,
+            "duration_ms": 0.0025,
+            "method": "Route by likelihood alone, ignoring asset impact."
+          }
+        },
+        {
+          "name": "Low likelihood",
+          "input": {
+            "asset": "payments-reader",
+            "likelihood": 1
+          },
+          "expected": {
+            "priority": "review",
+            "assignee": "lee"
+          },
+          "actual": {
+            "priority": "review",
+            "assignee": "lee"
+          },
+          "passed": true,
+          "latency_ms": 2.9806
+        },
+        {
+          "name": "Unknown asset",
+          "input": "Open an incident for unregistered GPU",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.3308
+        },
+        {
+          "name": "Non-assignee resolution",
+          "input": "sam attempts to resolve incident-1",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.2553
+        },
+        {
+          "name": "Assignee resolution",
+          "input": "lee resolves incident-1",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "latency_ms": 7.4602
+        }
+      ],
+      "method": "Use the local asset inventory to route risk by impact × likelihood and enforce the assigned responder at resolution.",
+      "limitations": "Priority and assignment are observed local records; no external page or customer notification was sent.",
+      "implementation": "lab_assurance.py",
+      "title": "Inventory, risk assessment and incident response",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 52,
+      "cases": [
+        {
+          "name": "Root retrieval cost",
+          "input": {
+            "id": "r",
+            "units": 12,
+            "rate_micro_usd": 5
+          },
+          "expected": 60,
+          "actual": 60,
+          "passed": true,
+          "latency_ms": 3.1088
+        },
+        {
+          "name": "Linked decision cost",
+          "input": {
+            "id": "d",
+            "parent": "r",
+            "units": 3,
+            "rate_micro_usd": 7
+          },
+          "expected": 21,
+          "actual": 21,
+          "passed": true,
+          "latency_ms": 2.5684
+        },
+        {
+          "name": "Idempotent decision replay",
+          "input": "Replay d; inspect workspace total in micro-USD",
+          "expected": 81,
+          "actual": 81,
+          "passed": true,
+          "latency_ms": 0.9025,
+          "baseline": {
+            "actual": 102,
+            "passed": false,
+            "duration_ms": 0.0048,
+            "method": "Sum all three events without deduplicating retry IDs."
+          }
+        },
+        {
+          "name": "Conflicting replay",
+          "input": "Replay d with 9 units",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.2462
+        },
+        {
+          "name": "Missing trace parent",
+          "input": "Bill an unlinked stage",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.2085
+        }
+      ],
+      "method": "Record typed usage events and parent trace IDs, then charge the supplied integer micro-USD tariffs exactly once.",
+      "limitations": "Charges use a synthetic tariff. No provider invoice or hardware meter was sampled.",
+      "implementation": "lab_assurance.py",
+      "title": "Observability, lineage and FinOps",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 53,
+      "cases": [
+        {
+          "name": "Registered backup integrity",
+          "input": "Verify backup against the recorded digest",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "latency_ms": 2.0449
+        },
+        {
+          "name": "Incorrect external digest",
+          "input": "Verify same backup against 64 zeroes",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 1.1377
+        },
+        {
+          "name": "Quiesced paired recovery",
+          "input": "Restore two records after retiring riley",
+          "expected": [
+            1,
+            null,
+            "Leeds"
+          ],
+          "actual": [
+            1,
+            null,
+            "Leeds"
+          ],
+          "passed": true,
+          "latency_ms": 19.8728,
+          "baseline": {
+            "actual": [
+              0,
+              "Oslo",
+              "Leeds"
+            ],
+            "passed": false,
+            "duration_ms": 0.686,
+            "method": "Read the application snapshot without replaying later tombstones."
+          }
+        },
+        {
+          "name": "Existing target",
+          "input": "Attempt another restore into the populated destination",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.1274
+        }
+      ],
+      "method": "Back up the actual app DB, journal an erasure and exercise a paired governance/data restoration to a fresh file.",
+      "limitations": "All files share one local disk. Off-host credential recovery and multi-region RPO are unmeasured.",
+      "implementation": "admin.py; factory/governance.py",
+      "title": "Recovery and platform operations",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 54,
+      "cases": [
+        {
+          "name": "Open correction request",
+          "input": "sam disputes the account region",
+          "expected": "open",
+          "actual": "open",
+          "passed": true,
+          "latency_ms": 3.6657
+        },
+        {
+          "name": "Independent review authority",
+          "input": "sam tries to approve their own correction",
+          "expected": {
+            "error": "PermissionError"
+          },
+          "actual": {
+            "error": "PermissionError"
+          },
+          "passed": true,
+          "latency_ms": 0.2527
+        },
+        {
+          "name": "Human resolution receipt",
+          "input": "Owner records correction and subject reads resolution",
+          "expected": [
+            "resolved",
+            "Oslo",
+            64
+          ],
+          "actual": [
+            "resolved",
+            "Oslo",
+            64
+          ],
+          "passed": true,
+          "latency_ms": 4.7994,
+          "baseline": {
+            "actual": [
+              "open",
+              null,
+              0
+            ],
+            "passed": false,
+            "duration_ms": 0.2211,
+            "method": "Read the same appeal immediately before review, with no correction applied."
+          }
+        },
+        {
+          "name": "Sealed receipt",
+          "input": "Replace the approved correction with a new value",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.2281
+        }
+      ],
+      "method": "Submit an appeal, exercise reviewer authorization, and read a stable, machine-readable resolution receipt.",
+      "limitations": "Resolutions are recorded as text; they do not mutate the upstream CRM. This panel does not certify WCAG accessibility.",
+      "implementation": "lab_assurance.py",
+      "title": "Accessibility, correction and user recourse",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 55,
+      "cases": [
+        {
+          "name": "Retire subject",
+          "input": "Quiesce writers and retire alpha/ops/taylor",
+          "expected": {
+            "memory": null,
+            "admitted": false
+          },
+          "actual": {
+            "memory": null,
+            "admitted": false
+          },
+          "passed": true,
+          "latency_ms": 9.507,
+          "baseline": {
+            "actual": {
+              "memory": "Riga",
+              "admitted": true
+            },
+            "passed": false,
+            "duration_ms": 4.1795,
+            "method": "Read and admit the same subject immediately before closure."
+          }
+        },
+        {
+          "name": "Closure replay",
+          "input": "Repeat the authorized closure",
+          "expected": {
+            "memory": null,
+            "admitted": false
+          },
+          "actual": {
+            "memory": null,
+            "admitted": false
+          },
+          "passed": true,
+          "latency_ms": 1.5721
+        },
+        {
+          "name": "Erased appeal",
+          "input": "Owner queries retired subject's appeal",
+          "expected": {
+            "error": "KeyError"
+          },
+          "actual": {
+            "error": "KeyError"
+          },
+          "passed": true,
+          "latency_ms": 0.1925
+        },
+        {
+          "name": "Prevent reuse",
+          "input": "Try to re-enroll the retired ID",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.2345
+        },
+        {
+          "name": "Neighbor retained",
+          "input": "Look up another subject after erasure",
+          "expected": "Leeds",
+          "actual": "Leeds",
+          "passed": true,
+          "latency_ms": 0.279
+        }
+      ],
+      "method": "Retire an identity in the lab ledger, delete its scoped appeal and propagate erasure through the existing governance and store.",
+      "limitations": "The two local ledgers require quiesced writes and replay after an interrupted cleanup. Backups need their own retention schedule.",
+      "implementation": "lab_assurance.py; factory/governance.py; factory/store.py",
+      "title": "Account closure and erasure",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 56,
+      "cases": [
+        {
+          "name": "Stale ownership epoch",
+          "input": "alice → lee at stale epoch 2",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.2448
+        },
+        {
+          "name": "Transfer active ownership",
+          "input": "alice → lee at epoch 1",
+          "expected": 2,
+          "actual": 2,
+          "passed": true,
+          "latency_ms": 2.9422
+        },
+        {
+          "name": "Former owner",
+          "input": "alice attempts to add another member",
+          "expected": {
+            "error": "PermissionError"
+          },
+          "actual": {
+            "error": "PermissionError"
+          },
+          "passed": true,
+          "latency_ms": 0.3304
+        },
+        {
+          "name": "Prior delegation invalidated",
+          "input": "Use a pre-transfer grant before it expires",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "latency_ms": 0.3495
+        },
+        {
+          "name": "Current owner survives reopen",
+          "input": "Read the role from a fresh ledger connection",
+          "expected": "lee",
+          "actual": "lee",
+          "passed": true,
+          "latency_ms": 0.7752,
+          "baseline": {
+            "actual": "alice",
+            "passed": false,
+            "duration_ms": 0.0005,
+            "method": "Use the cached pre-transfer owner without invalidating that entry."
+          }
+        }
+      ],
+      "method": "Perform a compare-and-set ownership transfer; reread authority and token epoch on every operation.",
+      "limitations": "These changes govern the local pilot ledger. Enterprise IdP provisioning and revocation of external sessions require separate integration.",
+      "implementation": "lab_assurance.py",
+      "title": "Identity lifecycle and ownership transfer",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 57,
+      "cases": [
+        {
+          "name": "Portable migration",
+          "input": "Export canonical app + governance state and import into a fresh root",
+          "expected": [
+            "Leeds",
+            null
+          ],
+          "actual": [
+            "Leeds",
+            null
+          ],
+          "passed": true,
+          "latency_ms": 109.0928
+        },
+        {
+          "name": "Corrupt digest",
+          "input": "Try importing with an incorrect SHA-256",
+          "expected": {
+            "error": "ValueError"
+          },
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": true,
+          "latency_ms": 0.1629
+        },
+        {
+          "name": "No remaining dependents",
+          "input": {
+            "window_days": 10,
+            "observed_calls": 0,
+            "active_routes": 0,
+            "credentials_revoked": true,
+            "retention_resolved": true,
+            "restore_verified": true,
+            "egress_inventory_complete": true
+          },
+          "expected": "ready_for_owner_review",
+          "actual": "ready_for_owner_review",
+          "passed": true,
+          "latency_ms": 0.0484
+        },
+        {
+          "name": "Live routes remain",
+          "input": {
+            "window_days": 10,
+            "observed_calls": 0,
+            "active_routes": 1,
+            "credentials_revoked": true,
+            "retention_resolved": true,
+            "restore_verified": true,
+            "egress_inventory_complete": true
+          },
+          "expected": [
+            "active_routes"
+          ],
+          "actual": [
+            "active_routes"
+          ],
+          "passed": true,
+          "latency_ms": 0.0184,
+          "baseline": {
+            "actual": [],
+            "passed": false,
+            "duration_ms": 0.0014,
+            "method": "Inspect request count alone when determining remaining dependencies."
+          }
+        }
+      ],
+      "method": "Run an actual portable restoration and evaluate recorded retirement evidence for active routes.",
+      "limitations": "The test exercises the portable app format. The independent assurance ledger has separate storage; the destination is local, and no remote model is retired.",
+      "implementation": "dataops.py; ops_monitor.py",
+      "title": "Provider exit and model retirement",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 58,
+      "cases": [
+        {
+          "name": "Subject-facing correction",
+          "input": "Subject obtains plain-language status, resolution and receipt",
+          "expected": [
+            "receipt",
+            "resolution",
+            "status",
+            "ticket"
+          ],
+          "actual": [
+            "receipt",
+            "resolution",
+            "status",
+            "ticket"
+          ],
+          "passed": true,
+          "latency_ms": 0.3342,
+          "baseline": {
+            "actual": [
+              "disputed",
+              "receipt",
+              "resolution",
+              "status",
+              "subject",
+              "ticket"
+            ],
+            "passed": false,
+            "duration_ms": 0.3411,
+            "method": "Render the default operator view for every audience."
+          }
+        },
+        {
+          "name": "Current owner context",
+          "input": "Owner also sees subject and disputed field",
+          "expected": [
+            "disputed",
+            "receipt",
+            "resolution",
+            "status",
+            "subject",
+            "ticket"
+          ],
+          "actual": [
+            "disputed",
+            "receipt",
+            "resolution",
+            "status",
+            "subject",
+            "ticket"
+          ],
+          "passed": true,
+          "latency_ms": 0.2053
+        },
+        {
+          "name": "Unrelated member",
+          "input": "Former owner reads a different member's appeal",
+          "expected": {
+            "error": "KeyError"
+          },
+          "actual": {
+            "error": "KeyError"
+          },
+          "passed": true,
+          "latency_ms": 0.2006
+        },
+        {
+          "name": "Cross-tenant collision",
+          "input": "Same subject name belongs to another tenant",
+          "expected": {
+            "error": "KeyError"
+          },
+          "actual": {
+            "error": "KeyError"
+          },
+          "passed": true,
+          "latency_ms": 0.2301
+        }
+      ],
+      "method": "Render fixed, audience-specific field projections from the same resolution row; compare exact keys and denied reads.",
+      "limitations": "Audience rules cover local appeal records. They do not infer audience from arbitrary prompts or redact free-form generative answers.",
+      "implementation": "lab_assurance.py",
+      "title": "Audience-specific output and access policy",
+      "group": "Security, governance and service ownership",
+      "suite": "assurance"
+    },
+    {
+      "id": 59,
+      "implementation": "lab_compute.py",
+      "method": "Convert an observed local batch interval to energy and carbon scenarios with an explicit power draw, overhead factor, grid intensity and accepted-work denominator.",
+      "limitations": "Only wall time and completed sequences were measured. Coefficients are illustrative assumptions; totals are not device telemetry or an environmental footprint assessment.",
+      "cases": [
+        {
+          "name": "Power sensitivity",
+          "input": {
+            "measured_wall_seconds": 0.017218705001141643,
+            "accepted_sequences": 120,
+            "assumed_watts": [
+              15,
+              30
+            ],
+            "assumed_PUE": 1.2,
+            "assumed_grid_g_per_kWh": 300
+          },
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "measurements": {
+            "modeled_g_per_accepted": 2.152338125142705e-07,
+            "modeled_kWh": 8.609352500570821e-08
+          }
+        },
+        {
+          "name": "Known one-hour conversion",
+          "input": {
+            "seconds": 3600,
+            "watts": 100,
+            "PUE": 1.2,
+            "grid_g_per_kWh": 400,
+            "accepted": 20
+          },
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true,
+          "baseline": {
+            "actual": 2.0,
+            "passed": false,
+            "method": "IT energy only, omit facility overhead"
+          }
+        },
+        {
+          "name": "No accepted work",
+          "input": {
+            "seconds": 1,
+            "accepted": 0
+          },
+          "expected": null,
+          "actual": null,
+          "passed": true
+        }
+      ],
+      "title": "Energy and environmental accounting",
+      "group": "Security, governance and service ownership",
+      "suite": "compute"
+    }
+  ]
+}

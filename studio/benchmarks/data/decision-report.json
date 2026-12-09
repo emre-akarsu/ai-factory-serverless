@@ -1,0 +1,299 @@
+{
+  "generated_at": "2026-12-09T23:25:56.176498+00:00",
+  "model": "ticket-nb-1",
+  "method": "Exact-label paired comparison on held-out hand-authored examples; scores are uncalibrated.",
+  "train_count": 24,
+  "trained": {
+    "correct": 21,
+    "total": 24,
+    "accuracy": 0.875,
+    "routed": 15,
+    "coverage": 0.625,
+    "correct_among_routed": 15,
+    "abstained_on_expected_abstain": 6,
+    "expected_abstain": 6
+  },
+  "literal": {
+    "correct": 8,
+    "total": 24,
+    "accuracy": 0.3333333333333333,
+    "routed": 4,
+    "coverage": 0.16666666666666666,
+    "correct_among_routed": 3,
+    "abstained_on_expected_abstain": 5,
+    "expected_abstain": 6
+  },
+  "cases": [
+    {
+      "input": "My invoice has a duplicate charge",
+      "expected": "billing",
+      "trained": "billing",
+      "literal": "abstain",
+      "score": 0.935196,
+      "matched_terms": [
+        "charge",
+        "duplicate",
+        "invoice"
+      ]
+    },
+    {
+      "input": "Is there a tax adjustment on this month's receipt?",
+      "expected": "billing",
+      "trained": "billing",
+      "literal": "abstain",
+      "score": 0.676478,
+      "matched_terms": [
+        "receipt",
+        "tax"
+      ]
+    },
+    {
+      "input": "Renewal went through twice; please reverse the payment.",
+      "expected": "billing",
+      "trained": "billing",
+      "literal": "abstain",
+      "score": 0.914455,
+      "matched_terms": [
+        "payment",
+        "renewal",
+        "reverse"
+      ]
+    },
+    {
+      "input": "The billing question concerns my subscription price.",
+      "expected": "billing",
+      "trained": "billing",
+      "literal": "billing",
+      "score": 0.865117,
+      "matched_terms": [
+        "billing",
+        "price",
+        "subscription"
+      ]
+    },
+    {
+      "input": "I was billed twice for the same month.",
+      "expected": "billing",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.0,
+      "matched_terms": []
+    },
+    {
+      "input": "Why does my card show a pending payment?",
+      "expected": "billing",
+      "trained": "billing",
+      "literal": "abstain",
+      "score": 0.886893,
+      "matched_terms": [
+        "card",
+        "payment"
+      ]
+    },
+    {
+      "input": "My downloads stall when the server is slow.",
+      "expected": "reliability",
+      "trained": "reliability",
+      "literal": "abstain",
+      "score": 0.886947,
+      "matched_terms": [
+        "downloads",
+        "server",
+        "slow",
+        "stall"
+      ]
+    },
+    {
+      "input": "Received 503 after the deployment this morning.",
+      "expected": "reliability",
+      "trained": "reliability",
+      "literal": "abstain",
+      "score": 0.727084,
+      "matched_terms": [
+        "503",
+        "after",
+        "deployment"
+      ]
+    },
+    {
+      "input": "The worker crashes on startup in our region.",
+      "expected": "reliability",
+      "trained": "reliability",
+      "literal": "abstain",
+      "score": 0.855374,
+      "matched_terms": [
+        "crashes",
+        "startup",
+        "worker"
+      ]
+    },
+    {
+      "input": "How can reliability improve after repeated downtime?",
+      "expected": "reliability",
+      "trained": "reliability",
+      "literal": "reliability",
+      "score": 0.618452,
+      "matched_terms": [
+        "after",
+        "downtime",
+        "how",
+        "reliability"
+      ]
+    },
+    {
+      "input": "The spinning wheel never stops.",
+      "expected": "reliability",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.0,
+      "matched_terms": []
+    },
+    {
+      "input": "Our API shows intermittent timeout messages.",
+      "expected": "reliability",
+      "trained": "reliability",
+      "literal": "abstain",
+      "score": 0.886947,
+      "matched_terms": [
+        "api",
+        "intermittent",
+        "messages",
+        "timeout"
+      ]
+    },
+    {
+      "input": "How long is the data retention period for this profile?",
+      "expected": "privacy",
+      "trained": "privacy",
+      "literal": "abstain",
+      "score": 0.985035,
+      "matched_terms": [
+        "data",
+        "how",
+        "period",
+        "profile",
+        "retention"
+      ]
+    },
+    {
+      "input": "I withdraw consent to analytics on my personal records.",
+      "expected": "privacy",
+      "trained": "privacy",
+      "literal": "abstain",
+      "score": 0.988734,
+      "matched_terms": [
+        "analytics",
+        "consent",
+        "personal",
+        "records",
+        "withdraw"
+      ]
+    },
+    {
+      "input": "What privacy policy covers profile erasure?",
+      "expected": "privacy",
+      "trained": "privacy",
+      "literal": "privacy",
+      "score": 0.881618,
+      "matched_terms": [
+        "erasure",
+        "policy",
+        "privacy",
+        "profile"
+      ]
+    },
+    {
+      "input": "Please export my personal information under GDPR.",
+      "expected": "privacy",
+      "trained": "privacy",
+      "literal": "abstain",
+      "score": 0.957158,
+      "matched_terms": [
+        "export",
+        "gdpr",
+        "personal",
+        "under"
+      ]
+    },
+    {
+      "input": "I want to exercise my right to be forgotten.",
+      "expected": "privacy",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.495555,
+      "matched_terms": [
+        "right"
+      ]
+    },
+    {
+      "input": "Erase my records and confirm deletion.",
+      "expected": "privacy",
+      "trained": "privacy",
+      "literal": "abstain",
+      "score": 0.852723,
+      "matched_terms": [
+        "erase",
+        "records"
+      ]
+    },
+    {
+      "input": "Where can I buy a keyboard?",
+      "expected": "abstain",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.0,
+      "matched_terms": []
+    },
+    {
+      "input": "Invoice error on a privacy export; unclear which failed.",
+      "expected": "abstain",
+      "trained": "abstain",
+      "literal": "privacy",
+      "score": 0.457743,
+      "matched_terms": [
+        "error",
+        "export",
+        "failed",
+        "invoice",
+        "privacy"
+      ]
+    },
+    {
+      "input": "Bonjour, je voudrais parler à quelqu'un.",
+      "expected": "abstain",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.0,
+      "matched_terms": []
+    },
+    {
+      "input": "Do you support Android widgets?",
+      "expected": "abstain",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.0,
+      "matched_terms": []
+    },
+    {
+      "input": "I have both a billing and a reliability question.",
+      "expected": "abstain",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.410013,
+      "matched_terms": [
+        "billing",
+        "reliability"
+      ]
+    },
+    {
+      "input": "A colleague suggested contacting your team.",
+      "expected": "abstain",
+      "trained": "abstain",
+      "literal": "abstain",
+      "score": 0.405707,
+      "matched_terms": [
+        "team"
+      ]
+    }
+  ]
+}

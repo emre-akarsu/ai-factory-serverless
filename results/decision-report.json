@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:36:08.728222+00:00",
+  "generated_at": "2026-12-09T23:25:56.176498+00:00",
   "model": "ticket-nb-1",
   "method": "Exact-label paired comparison on held-out hand-authored examples; scores are uncalibrated.",
   "train_count": 24,

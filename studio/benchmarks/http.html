@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>HTTP startup and latency · Factory Bench</title><link rel="stylesheet" href="assets/bench.css"><script defer src="assets/bench.js"></script></head>
+<body data-page="detail"><a class="skip" href="#main">Skip to results</a><div class="shell"><aside class="sidebar" id="sidebar"><a href="index.html" class="brand" aria-label="Factory Benchmarks overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Factory <b>Bench</b></span></a><nav aria-label="Reports"><a href="index.html" class="nav-overview"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3z M14 3h7v5h-7z M3 14h8v7H3z M14 11h7v10h-7z"/></svg> Overview</a><div class="sidebar-label">Benchmark groups</div><div class="families"><a class="family" href="index.html?group=Agent%20runtime%20and%20coordination"><span>Agent runtime and coordination</span><small>7</small></a><a class="family" href="index.html?group=Component%20ablations"><span>Component ablations</span><small>12</small></a><a class="family" href="index.html?group=Evaluation%2C%20learning%20and%20release%20science"><span>Evaluation, learning and release science</span><small>6</small></a><a class="family" href="index.html?group=Model%20serving%20and%20compute%20fleet"><span>Model serving and compute fleet</span><small>7</small></a><a class="family" href="index.html?group=Product%2C%20control%20plane%20and%20developer%20experience"><span>Product, control plane and developer experience</span><small>7</small></a><a class="family" href="index.html?group=Protocols%2C%20federation%20and%20user%20interaction"><span>Protocols, federation and user interaction</span><small>7</small></a><a class="family" href="index.html?group=Security%2C%20governance%20and%20service%20ownership"><span>Security, governance and service ownership</span><small>11</small></a><a class="family" href="index.html?group=Source%20data%2C%20context%2C%20retrieval%20and%20memory"><span>Source data, context, retrieval and memory</span><small>9</small></a><a class="family" href="index.html?group=System%20experiments" aria-current="true"><span>System experiments</span><small>16</small></a><a class="family" href="index.html?group=Tools%2C%20external%20actions%20and%20isolation"><span>Tools, external actions and isolation</span><small>5</small></a></div></nav></aside><div class="workspace"><header class="top"><button class="mobile-nav" id="nav-toggle" aria-label="Toggle report navigation" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button><div class="crumb"><a href="index.html">Benchmarks</a><i>/</i><span>Report</span></div><time title="2026-12-09T23:27:18+00:00"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"/></svg> 09 Dec 2026</time></header><main id="main" tabindex="-1"><div class="pageheading"><div class="eyebrow"><i></i>System experiments</div><h1>HTTP startup and latency</h1><div class="heading-actions"><span class="pill unknown"><i></i>Unscored</span><a class="action" href="data/http.json"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 16h6"/></svg> Evidence file</a><a href="index.html" class="textbtn">All benchmarks</a></div></div>
+<section class="stats" aria-label="Recorded outcomes"><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>Passed cases</span><b>0</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 9h16 M7 7h.1 M10 7h.1"/></svg>Recorded cases</span><b>10</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3v17h18 M7 16V9 M12 16V5 M17 16v-4"/></svg>Failed cases</span><b>0</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Pass rate</span><b>—</b></div></section>
+<section class="chart-panel"><header><div><div class="eyebrow dark">CASE OUTCOMES</div><h2>Result map</h2></div><span class="chart-note">Select a case to inspect its evidence</span></header><div class="tile-wrap"><a class="tile unknown" href="#case-1" data-case-link="1" data-status="unknown" aria-label="Case 1: Fresh process 1, Unscored" title="Fresh process 1 · Unscored">1</a><a class="tile unknown" href="#case-2" data-case-link="2" data-status="unknown" aria-label="Case 2: Fresh process 2, Unscored" title="Fresh process 2 · Unscored">2</a><a class="tile unknown" href="#case-3" data-case-link="3" data-status="unknown" aria-label="Case 3: Fresh process 3, Unscored" title="Fresh process 3 · Unscored">3</a><a class="tile unknown" href="#case-4" data-case-link="4" data-status="unknown" aria-label="Case 4: Fresh process 4, Unscored" title="Fresh process 4 · Unscored">4</a><a class="tile unknown" href="#case-5" data-case-link="5" data-status="unknown" aria-label="Case 5: Fresh process 5, Unscored" title="Fresh process 5 · Unscored">5</a><a class="tile unknown" href="#case-6" data-case-link="6" data-status="unknown" aria-label="Case 6: Fresh process 6, Unscored" title="Fresh process 6 · Unscored">6</a><a class="tile unknown" href="#case-7" data-case-link="7" data-status="unknown" aria-label="Case 7: Fresh process 7, Unscored" title="Fresh process 7 · Unscored">7</a><a class="tile unknown" href="#case-8" data-case-link="8" data-status="unknown" aria-label="Case 8: Fresh process 8, Unscored" title="Fresh process 8 · Unscored">8</a><a class="tile unknown" href="#case-9" data-case-link="9" data-status="unknown" aria-label="Case 9: Fresh process 9, Unscored" title="Fresh process 9 · Unscored">9</a><a class="tile unknown" href="#case-10" data-case-link="10" data-status="unknown" aria-label="Case 10: Fresh process 10, Unscored" title="Fresh process 10 · Unscored">10</a></div><footer><div class="case-filters" role="group" aria-label="Filter case outcomes"><button aria-pressed="true" data-case-filter="all">All <b>10</b></button><button aria-pressed="false" data-case-filter="pass"><i class="key pass"></i>Passed <b>0</b></button><button aria-pressed="false" data-case-filter="fail"><i class="key fail"></i>Failed <b>0</b></button><button aria-pressed="false" data-case-filter="unknown"><i class="key unknown"></i>Unscored <b>10</b></button></div></footer></section>
+<section class="card metric-panel"><h2>Measured indicators</h2><p>Bars use absolute magnitude and are scaled within each unit.</p><ul class="metrics"><li><span>ready ms p95</span><strong>175.528 <small>ms</small></strong><span class="metric-track"><i style="width:95.255%"></i></span></li><li><span>first from launch ms p95</span><strong>184.272 <small>ms</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>first request ms p95</span><strong>11.129 <small>ms</small></strong><span class="metric-track"><i style="width:6.039%"></i></span></li><li><span>warm ms p95</span><strong>8.506 <small>ms</small></strong><span class="metric-track"><i style="width:4.616%"></i></span></li><li><span>burst ms p95</span><strong>26.583 <small>ms</small></strong><span class="metric-track"><i style="width:14.426%"></i></span></li><li><span>four wall ms p95</span><strong>33.041 <small>ms</small></strong><span class="metric-track"><i style="width:17.931%"></i></span></li></ul></section>
+<section class="card evidence"><div class="cardhead"><div><h2>Case evidence</h2><p>Expand a case to compare its input, expected outcome and observed result.</p></div></div><p class="sr" id="visible-cases" aria-live="polite"></p><div id="case-list"><details class="case" id="case-1" data-status="unknown"><summary><span class="idx">01</span><strong>Fresh process 1</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 175.528,
+  &quot;first_from_launch_ms&quot;: 184.272,
+  &quot;first_request_ms&quot;: 8.728,
+  &quot;warm_ms&quot;: [
+    5.645,
+    8.506,
+    5.451,
+    6.453,
+    5.206,
+    5.769,
+    4.383,
+    6.577
+  ],
+  &quot;burst_ms&quot;: [
+    7.184,
+    18.764,
+    14.844,
+    9.589
+  ],
+  &quot;four_wall_ms&quot;: 20.045
+}</pre></div></div></details><details class="case" id="case-2" data-status="unknown"><summary><span class="idx">02</span><strong>Fresh process 2</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 150.575,
+  &quot;first_from_launch_ms&quot;: 160.729,
+  &quot;first_request_ms&quot;: 10.138,
+  &quot;warm_ms&quot;: [
+    5.366,
+    5.506,
+    5.259,
+    6.531,
+    5.318,
+    5.518,
+    4.398,
+    6.355
+  ],
+  &quot;burst_ms&quot;: [
+    16.042,
+    25.684,
+    9.43,
+    11.697
+  ],
+  &quot;four_wall_ms&quot;: 27.045
+}</pre></div></div></details><details class="case" id="case-3" data-status="unknown"><summary><span class="idx">03</span><strong>Fresh process 3</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 154.343,
+  &quot;first_from_launch_ms&quot;: 165.389,
+  &quot;first_request_ms&quot;: 11.032,
+  &quot;warm_ms&quot;: [
+    5.938,
+    6.434,
+    5.684,
+    4.605,
+    6.018,
+    5.818,
+    5.185,
+    5.316
+  ],
+  &quot;burst_ms&quot;: [
+    11.343,
+    7.476,
+    14.492,
+    25.04
+  ],
+  &quot;four_wall_ms&quot;: 27.268
+}</pre></div></div></details><details class="case" id="case-4" data-status="unknown"><summary><span class="idx">04</span><strong>Fresh process 4</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 124.884,
+  &quot;first_from_launch_ms&quot;: 136.028,
+  &quot;first_request_ms&quot;: 11.129,
+  &quot;warm_ms&quot;: [
+    6.23,
+    5.395,
+    6.397,
+    6.096,
+    5.797,
+    6.55,
+    5.122,
+    4.812
+  ],
+  &quot;burst_ms&quot;: [
+    11.986,
+    8.367,
+    14.44,
+    25.102
+  ],
+  &quot;four_wall_ms&quot;: 26.97
+}</pre></div></div></details><details class="case" id="case-5" data-status="unknown"><summary><span class="idx">05</span><strong>Fresh process 5</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 171.006,
+  &quot;first_from_launch_ms&quot;: 181.574,
+  &quot;first_request_ms&quot;: 10.547,
+  &quot;warm_ms&quot;: [
+    5.932,
+    6.976,
+    5.598,
+    5.199,
+    7.947,
+    5.995,
+    6.817,
+    6.561
+  ],
+  &quot;burst_ms&quot;: [
+    6.323,
+    15.197,
+    10.309,
+    26.112
+  ],
+  &quot;four_wall_ms&quot;: 27.905
+}</pre></div></div></details><details class="case" id="case-6" data-status="unknown"><summary><span class="idx">06</span><strong>Fresh process 6</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 140.76,
+  &quot;first_from_launch_ms&quot;: 150.364,
+  &quot;first_request_ms&quot;: 9.59,
+  &quot;warm_ms&quot;: [
+    5.922,
+    6.489,
+    5.954,
+    5.449,
+    6.419,
+    5.145,
+    9.104,
+    7.034
+  ],
+  &quot;burst_ms&quot;: [
+    7.916,
+    10.293,
+    15.507,
+    29.671
+  ],
+  &quot;four_wall_ms&quot;: 31.295
+}</pre></div></div></details><details class="case" id="case-7" data-status="unknown"><summary><span class="idx">07</span><strong>Fresh process 7</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 161.535,
+  &quot;first_from_launch_ms&quot;: 172.451,
+  &quot;first_request_ms&quot;: 10.9,
+  &quot;warm_ms&quot;: [
+    6.632,
+    6.393,
+    5.319,
+    4.799,
+    5.544,
+    6.258,
+    4.829,
+    5.419
+  ],
+  &quot;burst_ms&quot;: [
+    26.583,
+    7.343,
+    9.97,
+    31.342
+  ],
+  &quot;four_wall_ms&quot;: 33.041
+}</pre></div></div></details><details class="case" id="case-8" data-status="unknown"><summary><span class="idx">08</span><strong>Fresh process 8</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 144.641,
+  &quot;first_from_launch_ms&quot;: 155.663,
+  &quot;first_request_ms&quot;: 11.006,
+  &quot;warm_ms&quot;: [
+    5.733,
+    9.87,
+    7.69,
+    6.053,
+    6.758,
+    4.632,
+    5.122,
+    5.822
+  ],
+  &quot;burst_ms&quot;: [
+    6.538,
+    14.641,
+    25.802,
+    8.595
+  ],
+  &quot;four_wall_ms&quot;: 27.012
+}</pre></div></div></details><details class="case" id="case-9" data-status="unknown"><summary><span class="idx">09</span><strong>Fresh process 9</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 173.215,
+  &quot;first_from_launch_ms&quot;: 183.782,
+  &quot;first_request_ms&quot;: 10.551,
+  &quot;warm_ms&quot;: [
+    5.925,
+    5.152,
+    9.846,
+    9.777,
+    5.953,
+    6.444,
+    6.115,
+    6.108
+  ],
+  &quot;burst_ms&quot;: [
+    9.013,
+    12.352,
+    17.331,
+    25.505
+  ],
+  &quot;four_wall_ms&quot;: 27.195
+}</pre></div></div></details><details class="case" id="case-10" data-status="unknown"><summary><span class="idx">10</span><strong>Fresh process 10</strong><span class="pill unknown"><i></i>Unscored</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>What is the Atlas recovery window?</pre></div><div class="payload"><h4>Expected</h4><pre>Record launch, warm and burst timings</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;ready_ms&quot;: 141.623,
+  &quot;first_from_launch_ms&quot;: 150.535,
+  &quot;first_request_ms&quot;: 8.899,
+  &quot;warm_ms&quot;: [
+    5.952,
+    5.112,
+    6.318,
+    5.068,
+    5.316,
+    5.583,
+    5.89,
+    4.962
+  ],
+  &quot;burst_ms&quot;: [
+    6.507,
+    8.693,
+    14.584,
+    24.696
+  ],
+  &quot;four_wall_ms&quot;: 26.587
+}</pre></div></div></details></div><p class="empty" id="no-cases" hidden>No matching cases.</p></section>
+<section class="card methods"><h2>How to interpret this benchmark</h2><dl><dt>Method</dt><dd>Ten fresh processes and databases on loopback, one first ask, eight warm sequential repeats and a four-request burst. No Modal allocation, network round trip to a region or image pull.</dd><dt>Limits</dt><dd>Timings are observations without an SLA gate. Local loopback only.</dd><dt>Implementation</dt><dd>benchmarks/http_cases.py</dd><dt>Provenance</dt><dd>http.json</dd></dl></section><p class="runline">Report run <code>181a9d986c0c</code><span>Generated 2026-12-09T23:27:18+00:00</span></p></main></div></div></body></html>

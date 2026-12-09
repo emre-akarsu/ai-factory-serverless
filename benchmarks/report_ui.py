@@ -43,7 +43,7 @@ def _rate(counts):
 
 def _display(value):
     if isinstance(value, str):
-        return _e(value)
+        return _e(value).replace("\r", "&#13;")
     return _e(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False))
 
 

@@ -8,19 +8,19 @@ Each row compares the same case with the named component on and off. The percent
 
 | Component | Case | Pass on/off | Difference (pp) | Calls on/off (total) | p50 on/off (ms) | p95 on/off (ms) |
 |---|---|---:|---:|---:|---:|---:|
-| rag | atlas_fact | 5/5 · 0/5 | +100 | 5/5 | 4.04/4.50 | 6.87/7.40 |
-| graph | orion_owner | 5/5 · 0/5 | +100 | 5/5 | 4.38/4.26 | 5.46/5.47 |
-| memory | recall | 5/5 · 0/5 | +100 | 0/0 | 1.97/2.05 | 3.78/3.99 |
-| cache | repeat | 5/5 · 0/5 | +100 | 0/5 | 2.05/2.81 | 2.50/3.41 |
-| guardrails | policy | 5/5 · 0/5 | +100 | 0/5 | 1.68/4.30 | 2.00/4.44 |
-| skills | rollback | 5/5 · 0/5 | +100 | 0/5 | 1.85/5.18 | 3.40/8.56 |
-| mcp | pricing | 5/5 · 0/5 | +100 | 0/5 | 1.84/4.06 | 2.11/4.95 |
-| a2a | triage | 5/5 · 0/5 | +100 | 0/5 | 2.23/4.46 | 3.15/7.55 |
-| loop | verify | 5/5 · 0/5 | +100 | 5/5 | 7.75/4.61 | 9.18/7.56 |
-| explain | evidence | 5/5 · 0/5 | +100 | 5/5 | 4.48/4.28 | 5.46/5.23 |
-| loop | disputed_source | 5/5 · 0/5 | +100 | 5/5 | 5.51/4.24 | 9.01/16.72 |
-| decision | ticket_route | 5/5 · 0/5 | +100 | 5/5 | 2.00/3.91 | 2.92/11.30 |
-| vector | private_paraphrase | 5/5 · 0/5 | +100 | 5/5 | 5.41/4.27 | 6.99/6.65 |
+| rag | atlas_fact | 5/5 · 0/5 | +100 | 5/5 | 4.23/4.22 | 5.55/5.29 |
+| graph | orion_owner | 5/5 · 0/5 | +100 | 5/5 | 4.98/5.20 | 5.91/6.55 |
+| memory | recall | 5/5 · 0/5 | +100 | 0/0 | 2.26/1.92 | 2.83/3.53 |
+| cache | repeat | 5/5 · 0/5 | +100 | 0/5 | 2.65/2.44 | 2.77/4.46 |
+| guardrails | policy | 5/5 · 0/5 | +100 | 0/5 | 3.00/6.28 | 6.15/17.39 |
+| skills | rollback | 5/5 · 0/5 | +100 | 0/5 | 1.81/5.83 | 3.63/6.29 |
+| mcp | pricing | 5/5 · 0/5 | +100 | 0/5 | 2.15/4.94 | 2.36/5.26 |
+| a2a | triage | 5/5 · 0/5 | +100 | 0/5 | 2.28/4.35 | 4.17/8.83 |
+| loop | verify | 5/5 · 0/5 | +100 | 5/5 | 5.78/4.88 | 7.75/8.89 |
+| explain | evidence | 5/5 · 0/5 | +100 | 5/5 | 5.76/5.26 | 6.30/5.45 |
+| loop | disputed_source | 5/5 · 0/5 | +100 | 5/5 | 5.56/5.49 | 6.56/6.72 |
+| decision | ticket_route | 5/5 · 0/5 | +100 | 5/5 | 2.27/4.30 | 2.90/6.60 |
+| vector | private_paraphrase | 5/5 · 0/5 | +100 | 5/5 | 4.60/5.35 | 6.31/6.68 |
 
 ## Quality under new wording
 
@@ -189,5 +189,5 @@ Cases and condition order are shuffled within each repetition using the recorded
 
 CI gates the development cases on the full stack and the control cases under every condition. An ablation that preserves the outcome is a valid result. Repeated deterministic inputs test wiring and isolation. Testing behavior on unseen language, multi-turn workloads, adversarial inputs, tenant-scale contention, and production incidents requires separate datasets. The sample exercises a local deterministic model and makes zero external inference requests. It does not measure Modal cold starts, billed spend or an LLM’s answer quality.
 
-Runtime Linux x86_64, Python 3.12.14, SQLite 3.53.1. Recorded 2026-12-09T21:36:50+00:00. The [summary](summary.json) includes content hashes and metrics to three decimals. The [trial log](runs.json) includes inputs, setup responses, outputs, checks and timings.
+Runtime Linux x86_64, Python 3.12.14, SQLite 3.53.1. Recorded 2026-12-09T23:25:56+00:00. The [summary](summary.json) includes content hashes and metrics to three decimals. The [trial log](runs.json) includes inputs, setup responses, outputs, checks and timings.
 

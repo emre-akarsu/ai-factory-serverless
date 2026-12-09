@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "scenarios": 5,
+    "enabled_pass": 5,
+    "reduced_pass": 0
+  },
+  "cases": [
+    {
+      "id": "no-unapproved-effect",
+      "component": "Human approval",
+      "inputs": [
+        "Dry run set CRM account northstar stage pilot",
+        "Run next approved job",
+        "Show CRM account northstar"
+      ],
+      "expected": null,
+      "enabled": null,
+      "reduced": {
+        "account": "northstar",
+        "stage": "pilot",
+        "version": 1
+      },
+      "baseline": "Adapter auto-approves each dry run.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "id": "reject-changed-stage",
+      "component": "Payload-bound approval",
+      "inputs": [
+        "Dry run set CRM account northstar stage pilot",
+        "Approve proposal <returned hash>",
+        "fixture changes stage to closed",
+        "Run next approved job",
+        "Show CRM account northstar"
+      ],
+      "expected": null,
+      "enabled": null,
+      "reduced": {
+        "account": "northstar",
+        "stage": "closed",
+        "version": 1
+      },
+      "baseline": "Fingerprint omits the stage field, all other logic identical.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "id": "reopen-approved-queue",
+      "component": "Durable outbox",
+      "inputs": [
+        "Dry run set CRM account northstar stage pilot",
+        "Approve proposal <returned hash>",
+        "restart before drain",
+        "Run next approved job",
+        "Show CRM account northstar"
+      ],
+      "expected": {
+        "account": "northstar",
+        "stage": "pilot",
+        "version": 1
+      },
+      "enabled": {
+        "account": "northstar",
+        "stage": "pilot",
+        "version": 1
+      },
+      "reduced": null,
+      "baseline": "Approved work lives only in the first process's buffer.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "id": "recover-mid-effect-and-replay",
+      "component": "Atomic effect and receipt",
+      "inputs": [
+        "Dry run set CRM account northstar stage pilot",
+        "Approve proposal <returned hash>",
+        "Run next approved job",
+        "interrupt before receipt write",
+        "restart",
+        "Run next approved job",
+        "Approve proposal <same hash>",
+        "Run next approved job",
+        "Show receipt <returned hash>"
+      ],
+      "expected": {
+        "version": 1,
+        "receipt": true
+      },
+      "enabled": {
+        "version": 1,
+        "receipt": true
+      },
+      "reduced": {
+        "version": 1,
+        "receipt": false
+      },
+      "baseline": "The CRM effect commits directly before the injected fault.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "id": "recover-scope-object",
+      "component": "Persistent object storage",
+      "inputs": [
+        "Put bytes: Approval summary 12",
+        "restart",
+        "Get object <returned sha256>"
+      ],
+      "expected": "Approval summary 12",
+      "enabled": "Approval summary 12",
+      "reduced": null,
+      "baseline": "Process-memory object map is replaced on restart.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    }
+  ]
+}

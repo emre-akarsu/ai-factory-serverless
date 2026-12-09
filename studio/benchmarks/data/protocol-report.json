@@ -1,0 +1,115 @@
+{
+  "timing_definition": "A2A HTTP timing includes GET discovery and POST message on new loopback connections, server already started; MCP timing includes subprocess startup, negotiation, tools/list, two calls and exit. Local measurements only.",
+  "repeats": 5,
+  "a2a": [
+    {
+      "input": "P1",
+      "prompt": "Delegate incident P1 to triage",
+      "http_answer": "P1 draft. Page the on-call engineer and open the incident channel.",
+      "in_process_answer": "P1 draft. Page the on-call engineer and open the incident channel.",
+      "disabled": null,
+      "same_answer": true,
+      "http_ms_samples": [
+        2.18316,
+        2.019738,
+        3.397688,
+        1.806135,
+        1.525565
+      ],
+      "in_process_ms_samples": [
+        0.038839,
+        0.021151,
+        0.017391,
+        0.016606,
+        0.016338
+      ],
+      "http_median_ms": 2.019738,
+      "in_process_median_ms": 0.017391
+    },
+    {
+      "input": "P2",
+      "prompt": "Delegate incident P2 to triage",
+      "http_answer": "P2 draft. Assign the incident to the service owner and inspect recent changes.",
+      "in_process_answer": "P2 draft. Assign the incident to the service owner and inspect recent changes.",
+      "disabled": null,
+      "same_answer": true,
+      "http_ms_samples": [
+        1.539063,
+        1.752045,
+        1.548842,
+        1.671173,
+        1.856326
+      ],
+      "in_process_ms_samples": [
+        0.015192,
+        0.015325,
+        0.015448,
+        0.016866,
+        0.015345
+      ],
+      "http_median_ms": 1.671173,
+      "in_process_median_ms": 0.015345
+    },
+    {
+      "input": "P3",
+      "prompt": "Delegate incident P3 to triage",
+      "http_answer": "P3 draft. Record the issue in the triage backlog and attach a reproduction.",
+      "in_process_answer": "P3 draft. Record the issue in the triage backlog and attach a reproduction.",
+      "disabled": null,
+      "same_answer": true,
+      "http_ms_samples": [
+        2.160786,
+        1.711244,
+        1.467898,
+        1.927823,
+        1.714441
+      ],
+      "in_process_ms_samples": [
+        0.015689,
+        0.01534,
+        0.014865,
+        0.016053,
+        0.014996
+      ],
+      "http_median_ms": 1.714441,
+      "in_process_median_ms": 0.01534
+    }
+  ],
+  "mcp": [
+    {
+      "tool": "estimate_compute",
+      "arguments": {
+        "minutes": 45,
+        "usd_per_hour": "0.40"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "USD 0.30"
+          }
+        ],
+        "isError": false
+      },
+      "same_result": true
+    },
+    {
+      "tool": "demo_crm_lookup",
+      "arguments": {
+        "slug": "northstar"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Northstar, demo account, pilot stage"
+          }
+        ],
+        "isError": false
+      },
+      "same_result": true
+    }
+  ],
+  "mcp_session_total_ms": 45.467187,
+  "mcp_agreed_version": "2025-11-25"
+}
