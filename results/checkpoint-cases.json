@@ -18,7 +18,7 @@
           "I saved your region as York.",
           "Your saved region is York."
         ],
-        "elapsed_ms": 80.47,
+        "elapsed_ms": 86.27,
         "bundle_bytes": 110656,
         "commits": 2,
         "passed": true
@@ -28,7 +28,7 @@
           "I saved your region as York.",
           "I have no saved region for you."
         ],
-        "elapsed_ms": 43.12,
+        "elapsed_ms": 51.36,
         "bundle_bytes": 0,
         "commits": 0,
         "passed": false
@@ -51,7 +51,7 @@
           "Set northstar to pilot. Receipt 4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902.",
           "{\"account\":\"northstar\",\"operation\":\"crm.set_stage.v1\",\"proposal\":\"4137473e6e2467cc410d80087a74021652f9ea38714a67da5f3d2b26ffc99902\",\"stage\":\"pilot\",\"version\":1}"
         ],
-        "elapsed_ms": 99.74,
+        "elapsed_ms": 93.25,
         "bundle_bytes": 110656,
         "commits": 4,
         "passed": true
@@ -63,7 +63,7 @@
           "No approved job is queued.",
           "Receipt unavailable."
         ],
-        "elapsed_ms": 53.9,
+        "elapsed_ms": 50.13,
         "bundle_bytes": 0,
         "commits": 0,
         "passed": false
@@ -82,7 +82,7 @@
           "Tamsin Calder handles escalation for the release team.",
           "Tamsin Calder handles escalation for the release team."
         ],
-        "elapsed_ms": 86.44,
+        "elapsed_ms": 60.44,
         "bundle_bytes": 110656,
         "commits": 2,
         "passed": true
@@ -92,7 +92,7 @@
           "Tamsin Calder handles escalation for the release team.",
           "Tamsin Calder handles escalation for the release team."
         ],
-        "elapsed_ms": 72.92,
+        "elapsed_ms": 44.43,
         "bundle_bytes": 0,
         "commits": 0,
         "passed": true

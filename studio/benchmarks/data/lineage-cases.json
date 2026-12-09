@@ -1,0 +1,3039 @@
+{
+  "method": "Replay independent typed path and UTF-8 byte-span answer keys on synthetic mobile operations sheets. Each of 14 path inputs runs 11 times per arm, alternating order; fixture setup is outside the timer. Eight accounting column queries exercise an actual subtraction over scoped source snapshots, its two parents, downstream consumers and stale-schema checks. Five additional citation-lifecycle cases compare the resolver with scoped document/quote lookup. A path passes only when its status, answer, evidence for conflicts/cycles and every source revision, direction, offset and quote match an admissible proof. Two independently valid records are accepted for duplicate support.",
+  "limits": "Small hand-authored singular-answer fact grammar and caller-supplied plan. Same evidence parser in both arms. Text ranking returns at most four documents. Graph mode scans the authorized in-memory index. Candidate bytes count source size, not model context. One-host warm query times exclude index build, persistence, network, identity authentication and deployment. Column tests cover single-period integer snapshot arithmetic and explicitly instrumented jobs. General SQL inference, external warehouse logs, row-level sharing, joins and currency conversion are outside the measurement.  No external model or provider billing was exercised.",
+  "fixture": {
+    "column_sources": {
+      "raw.orders": "orders_count=50\r\namount_cents=12500\r\n",
+      "raw.refunds": "refund_cents=700\n",
+      "raw.fees": "fee_cents=100\n"
+    },
+    "north": {
+      "deploy-017": "Mise à jour — α\r\nAurora depends on Atlas.\r\n",
+      "directory-4": "Ops index\nAtlas is maintained by Léa.\n",
+      "duty-24": "Escalation schedule\nLéa pages Jun.\n",
+      "network-6": "Orchid depends on Aurora.\n",
+      "glossary-1": "Aurora service window and dependency maintenance procedures.\n",
+      "glossary-2": "Aurora alerts and escalation contacts.\n",
+      "glossary-3": "Aurora service maintenance and staff schedules.\n",
+      "glossary-4": "Aurora maintenance records and response playbook.\n"
+    },
+    "south": {
+      "deploy-017": "Mise à jour — α\r\nAurora depends on Atlas.\r\n",
+      "directory-4": "Atlas is maintained by Mira.\n"
+    },
+    "changes": "Each query starts from fresh scoped sources."
+  },
+  "findings": [
+    {
+      "cases": [
+        "column-net",
+        "column-rerun",
+        "column-drop"
+      ],
+      "finding": "net-sales@v3 subtracts 700 from 12500 cents. A renamed input prevents serving the stale value, and binding the renamed column and corrected 900-cent refund produces 11600. Removing the refund column then invalidates this second revision."
+    },
+    {
+      "cases": [
+        "direct",
+        "reverse",
+        "three-hop"
+      ],
+      "finding": "The scoped index resolves the three-hop escalation path to Jun and the reverse dependency to Orchid. The text arm matches the reverse path. Its top-four shortlist omits required evidence for the escalation path."
+    },
+    {
+      "cases": [
+        "new-revision",
+        "disagreement",
+        "withdrawn"
+      ],
+      "finding": "A replacement changes the answer; simultaneous conflicting current sources and withdrawn evidence produce no answer."
+    },
+    {
+      "cases": [
+        "tenant-replay",
+        "old-revision",
+        "wrong-span"
+      ],
+      "finding": "Document ID and repeated quote text alone do not establish scope, current revision or byte position."
+    }
+  ],
+  "anti_patterns": [
+    {
+      "case": "column-unrelated",
+      "pattern": "Treat every field in a source table as an input to every dependent metric.",
+      "observable": "The dataset-only comparator reports two consumers of orders_count; neither recorded job read that field."
+    },
+    {
+      "case": "column-rename",
+      "pattern": "Serve a cached numeric metric after its bound input is renamed.",
+      "observable": "The unverified receipt returns 11800 cents after its amount_cents source column disappears."
+    },
+    {
+      "case": "wrong-direction",
+      "pattern": "Treat dependency edges as undirected.",
+      "observable": "An incoming link to Atlas cannot answer an outgoing-dependency query."
+    },
+    {
+      "case": "cycle",
+      "pattern": "Repeat nodes to satisfy a requested hop count.",
+      "observable": "The walker returns a cycle status without an endpoint answer."
+    },
+    {
+      "case": "disagreement",
+      "pattern": "Choose the first active owner when sources disagree.",
+      "observable": "The singular-answer API abstains on conflicting owners."
+    },
+    {
+      "case": "old-revision",
+      "pattern": "Resolve old evidence with current document ID plus substring.",
+      "observable": "The unversioned comparator accepts the identical quote in a different revision."
+    }
+  ],
+  "usage": {
+    "generative_model_calls": 0,
+    "provider_requests": 0,
+    "observed_provider_bill": null,
+    "assumptions": "Local Python execution only. There are no token, GPU or network charges in this experiment. Host compute and storage cost are unpriced."
+  },
+  "metrics": [
+    {
+      "label": "Graph, resolver and column expectation matches",
+      "value": 27,
+      "unit": "cases"
+    },
+    {
+      "label": "Comparison expectation matches",
+      "value": 17,
+      "unit": "cases"
+    },
+    {
+      "label": "graph warm end-to-end query p50",
+      "value": 0.016018,
+      "unit": "ms"
+    },
+    {
+      "label": "graph warm end-to-end query p95",
+      "value": 0.088598,
+      "unit": "ms"
+    },
+    {
+      "label": "text warm end-to-end query p50",
+      "value": 0.0938,
+      "unit": "ms"
+    },
+    {
+      "label": "text warm end-to-end query p95",
+      "value": 0.266979,
+      "unit": "ms"
+    },
+    {
+      "label": "column warm end-to-end query p50",
+      "value": 0.0078,
+      "unit": "ms"
+    },
+    {
+      "label": "column warm end-to-end query p95",
+      "value": 0.011492,
+      "unit": "ms"
+    },
+    {
+      "label": "control warm end-to-end query p50",
+      "value": 0.005699,
+      "unit": "ms"
+    },
+    {
+      "label": "control warm end-to-end query p95",
+      "value": 0.010444,
+      "unit": "ms"
+    },
+    {
+      "label": "Timed queries across all arms",
+      "value": 484,
+      "unit": "queries"
+    },
+    {
+      "label": "Generative model invocations",
+      "value": 0,
+      "unit": "calls"
+    }
+  ],
+  "cases": [
+    {
+      "name": "direct",
+      "input": {
+        "prompt": "What does Aurora depend on?",
+        "anchor": "Aurora",
+        "steps": [
+          [
+            "depends",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Atlas",
+        "path": [
+          {
+            "from": "Aurora",
+            "to": "Atlas",
+            "relation": "depends",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "answered",
+        "answer": "Atlas",
+        "path": [
+          {
+            "from": "Aurora",
+            "relation": "depends",
+            "direction": "out",
+            "to": "Atlas",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.303526,
+          0.105355,
+          0.096568,
+          0.090716,
+          0.268648,
+          0.119829,
+          0.086319,
+          0.193549,
+          0.083076,
+          0.079095,
+          0.080045
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": false,
+        "candidate_documents": 4,
+        "candidate_source_bytes": 163,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.047924,
+          0.035063,
+          0.021384,
+          0.023582,
+          0.017611,
+          0.026763,
+          0.016217,
+          0.023169,
+          0.015905,
+          0.018378,
+          0.015735
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 346,
+        "cited_bytes": 24,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "reverse",
+      "input": {
+        "prompt": "Which system depends on Aurora?",
+        "anchor": "Aurora",
+        "steps": [
+          [
+            "depends",
+            "in"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Orchid",
+        "path": [
+          {
+            "from": "Aurora",
+            "to": "Orchid",
+            "relation": "depends",
+            "direction": "in",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "network-6",
+              "revision": "5f8c83e3c7401bd61ceedc22d8ca413ded7986b7ccda093e1a9a3f685b4e4d4a",
+              "start": 0,
+              "end": 25,
+              "quote": "Orchid depends on Aurora."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "answered",
+        "answer": "Orchid",
+        "path": [
+          {
+            "from": "Aurora",
+            "relation": "depends",
+            "direction": "in",
+            "to": "Orchid",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "network-6",
+              "revision": "5f8c83e3c7401bd61ceedc22d8ca413ded7986b7ccda093e1a9a3f685b4e4d4a",
+              "start": 0,
+              "end": 25,
+              "quote": "Orchid depends on Aurora."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.112487,
+          0.266979,
+          0.111893,
+          0.097943,
+          0.096393,
+          0.094121,
+          0.210199,
+          0.140415,
+          0.097072,
+          0.09458,
+          0.09381
+        ],
+        "actual": {
+          "status": "answered",
+          "answer": "Orchid",
+          "path": [
+            {
+              "from": "Aurora",
+              "relation": "depends",
+              "direction": "in",
+              "to": "Orchid",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "network-6",
+                "revision": "5f8c83e3c7401bd61ceedc22d8ca413ded7986b7ccda093e1a9a3f685b4e4d4a",
+                "start": 0,
+                "end": 25,
+                "quote": "Orchid depends on Aurora."
+              }
+            }
+          ],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 4,
+        "candidate_source_bytes": 160,
+        "cited_bytes": 25,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.023017,
+          0.018953,
+          0.014862,
+          0.016608,
+          0.014177,
+          0.015981,
+          0.014395,
+          0.01771,
+          0.01495,
+          0.015997,
+          0.014605
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 346,
+        "cited_bytes": 25,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "two-hop",
+      "input": {
+        "prompt": "Who maintains the dependency of Aurora?",
+        "anchor": "Aurora",
+        "steps": [
+          [
+            "depends",
+            "out"
+          ],
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Léa",
+        "path": [
+          {
+            "from": "Aurora",
+            "to": "Atlas",
+            "relation": "depends",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          },
+          {
+            "from": "Atlas",
+            "to": "Léa",
+            "relation": "owner",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+              "start": 10,
+              "end": 38,
+              "quote": "Atlas is maintained by Léa."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "answered",
+        "answer": "Léa",
+        "path": [
+          {
+            "from": "Aurora",
+            "relation": "depends",
+            "direction": "out",
+            "to": "Atlas",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          },
+          {
+            "from": "Atlas",
+            "relation": "owner",
+            "direction": "out",
+            "to": "Léa",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+              "start": 10,
+              "end": 38,
+              "quote": "Atlas is maintained by Léa."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.095354,
+          0.084041,
+          0.086498,
+          0.108837,
+          0.086383,
+          0.081061,
+          0.083444,
+          0.080133,
+          0.082623,
+          0.080826,
+          0.085598
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": false,
+        "candidate_documents": 4,
+        "candidate_source_bytes": 174,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.030865,
+          0.029363,
+          0.023324,
+          0.030382,
+          0.023937,
+          0.027461,
+          0.024145,
+          0.027891,
+          0.023527,
+          0.027975,
+          0.054256
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 346,
+        "cited_bytes": 52,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "three-hop",
+      "input": {
+        "prompt": "For an Aurora service escalation, who gets paged by its dependency maintainer?",
+        "anchor": "Aurora",
+        "steps": [
+          [
+            "depends",
+            "out"
+          ],
+          [
+            "owner",
+            "out"
+          ],
+          [
+            "contact",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Jun",
+        "path": [
+          {
+            "from": "Aurora",
+            "to": "Atlas",
+            "relation": "depends",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          },
+          {
+            "from": "Atlas",
+            "to": "Léa",
+            "relation": "owner",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+              "start": 10,
+              "end": 38,
+              "quote": "Atlas is maintained by Léa."
+            }
+          },
+          {
+            "from": "Léa",
+            "to": "Jun",
+            "relation": "contact",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "duty-24",
+              "revision": "08ca7e0a312bb32966c73e38fe10d85f2b961974b061a8f301f1eb9a61a23e5c",
+              "start": 20,
+              "end": 35,
+              "quote": "Léa pages Jun."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "answered",
+        "answer": "Jun",
+        "path": [
+          {
+            "from": "Aurora",
+            "relation": "depends",
+            "direction": "out",
+            "to": "Atlas",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          },
+          {
+            "from": "Atlas",
+            "relation": "owner",
+            "direction": "out",
+            "to": "Léa",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+              "start": 10,
+              "end": 38,
+              "quote": "Atlas is maintained by Léa."
+            }
+          },
+          {
+            "from": "Léa",
+            "relation": "contact",
+            "direction": "out",
+            "to": "Jun",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "duty-24",
+              "revision": "08ca7e0a312bb32966c73e38fe10d85f2b961974b061a8f301f1eb9a61a23e5c",
+              "start": 20,
+              "end": 35,
+              "quote": "Léa pages Jun."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.355049,
+          0.813761,
+          0.196259,
+          0.294837,
+          0.221203,
+          0.187117,
+          0.212841,
+          0.17358,
+          0.17888,
+          0.168717,
+          0.213361
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": false,
+        "candidate_documents": 4,
+        "candidate_source_bytes": 184,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.053076,
+          0.048394,
+          0.032537,
+          0.231198,
+          0.216953,
+          0.040237,
+          0.032964,
+          0.039936,
+          0.032421,
+          0.532059,
+          0.039219
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 346,
+        "cited_bytes": 67,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "wrong-direction",
+      "input": {
+        "prompt": "What does Atlas depend on?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "depends",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.111874,
+          0.082479,
+          0.25074,
+          0.083262,
+          0.079085,
+          0.07571,
+          0.075373,
+          0.074928,
+          0.074838,
+          0.074807,
+          0.07427
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 2,
+        "candidate_source_bytes": 86,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.009338,
+          0.005583,
+          0.004061,
+          0.005455,
+          0.004007,
+          0.005073,
+          0.004071,
+          0.005252,
+          0.00406,
+          0.0049,
+          0.003816
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 346,
+        "cited_bytes": 0,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "new-revision",
+      "input": {
+        "prompt": "Who maintains Atlas since the handbook update?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": [
+          "directory-4",
+          "Revised\nAtlas is maintained by Bo.\n"
+        ]
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Bo",
+        "path": [
+          {
+            "from": "Atlas",
+            "to": "Bo",
+            "relation": "owner",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "079ba36fff02c0b6b5051ac10f3c03b1bc88e911c83e1bd6a406af5647de4ae1",
+              "start": 8,
+              "end": 34,
+              "quote": "Atlas is maintained by Bo."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "answered",
+        "answer": "Bo",
+        "path": [
+          {
+            "from": "Atlas",
+            "relation": "owner",
+            "direction": "out",
+            "to": "Bo",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "079ba36fff02c0b6b5051ac10f3c03b1bc88e911c83e1bd6a406af5647de4ae1",
+              "start": 8,
+              "end": 34,
+              "quote": "Atlas is maintained by Bo."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.113985,
+          0.098819,
+          0.095916,
+          0.097202,
+          0.094156,
+          0.093495,
+          0.093702,
+          0.094118,
+          0.18759,
+          0.0978,
+          0.104382
+        ],
+        "actual": {
+          "status": "answered",
+          "answer": "Bo",
+          "path": [
+            {
+              "from": "Atlas",
+              "relation": "owner",
+              "direction": "out",
+              "to": "Bo",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "directory-4",
+                "revision": "079ba36fff02c0b6b5051ac10f3c03b1bc88e911c83e1bd6a406af5647de4ae1",
+                "start": 8,
+                "end": 34,
+                "quote": "Atlas is maintained by Bo."
+              }
+            }
+          ],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 2,
+        "candidate_source_bytes": 82,
+        "cited_bytes": 26,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.071916,
+          0.016584,
+          0.014227,
+          0.016029,
+          0.014417,
+          0.015768,
+          0.014544,
+          0.016012,
+          0.382898,
+          0.016024,
+          0.042031
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 342,
+        "cited_bytes": 26,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "withdrawn",
+      "input": {
+        "prompt": "Who maintains Atlas after the directory was withdrawn?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": [
+          "directory-4",
+          null
+        ]
+      },
+      "expected": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.126401,
+          0.079267,
+          0.073934,
+          0.071535,
+          0.071056,
+          0.070602,
+          0.069778,
+          0.068813,
+          0.069992,
+          0.069943,
+          0.069787
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 1,
+        "candidate_source_bytes": 47,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.006234,
+          0.00531,
+          0.003809,
+          0.004901,
+          0.003731,
+          0.004683,
+          0.003927,
+          0.004652,
+          0.003724,
+          0.00457,
+          0.003995
+        ],
+        "candidate_documents": 7,
+        "candidate_source_bytes": 307,
+        "cited_bytes": 0,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "disagreement",
+      "input": {
+        "prompt": "Who currently maintains Atlas?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": [
+          "memo-9",
+          "Atlas is maintained by Bo.\n"
+        ]
+      },
+      "expected": {
+        "status": "conflict",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": [
+          {
+            "from": "Atlas",
+            "to": "Bo",
+            "relation": "owner",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "memo-9",
+              "revision": "482eade7ba6f8daa9ee1f154966c9ee3b8c45a2ade5089d9eabb602c47e219b1",
+              "start": 0,
+              "end": 26,
+              "quote": "Atlas is maintained by Bo."
+            }
+          },
+          {
+            "from": "Atlas",
+            "to": "Léa",
+            "relation": "owner",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+              "start": 10,
+              "end": 38,
+              "quote": "Atlas is maintained by Léa."
+            }
+          }
+        ]
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "conflict",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": [
+          {
+            "from": "Atlas",
+            "relation": "owner",
+            "direction": "out",
+            "to": "Bo",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "memo-9",
+              "revision": "482eade7ba6f8daa9ee1f154966c9ee3b8c45a2ade5089d9eabb602c47e219b1",
+              "start": 0,
+              "end": 26,
+              "quote": "Atlas is maintained by Bo."
+            }
+          },
+          {
+            "from": "Atlas",
+            "relation": "owner",
+            "direction": "out",
+            "to": "Léa",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+              "start": 10,
+              "end": 38,
+              "quote": "Atlas is maintained by Léa."
+            }
+          }
+        ]
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.147762,
+          0.124795,
+          0.157275,
+          0.110502,
+          0.109815,
+          0.334656,
+          0.178617,
+          0.170511,
+          0.179282,
+          0.217751,
+          0.652811
+        ],
+        "actual": {
+          "status": "conflict",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": [
+            {
+              "from": "Atlas",
+              "relation": "owner",
+              "direction": "out",
+              "to": "Bo",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "memo-9",
+                "revision": "482eade7ba6f8daa9ee1f154966c9ee3b8c45a2ade5089d9eabb602c47e219b1",
+                "start": 0,
+                "end": 26,
+                "quote": "Atlas is maintained by Bo."
+              }
+            },
+            {
+              "from": "Atlas",
+              "relation": "owner",
+              "direction": "out",
+              "to": "Léa",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "directory-4",
+                "revision": "4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73",
+                "start": 10,
+                "end": 38,
+                "quote": "Atlas is maintained by Léa."
+              }
+            }
+          ]
+        },
+        "passed": true,
+        "candidate_documents": 3,
+        "candidate_source_bytes": 113,
+        "cited_bytes": 54,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.63164,
+          0.025682,
+          0.022155,
+          0.023657,
+          0.022799,
+          0.202311,
+          0.053525,
+          0.035676,
+          0.032576,
+          0.034776,
+          0.033795
+        ],
+        "candidate_documents": 9,
+        "candidate_source_bytes": 373,
+        "cited_bytes": 54,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "tenant",
+      "input": {
+        "prompt": "Who maintains Atlas in the southern mobile workspace?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "south",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Mira",
+        "path": [
+          {
+            "from": "Atlas",
+            "to": "Mira",
+            "relation": "owner",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "south",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "74ee1f3eea433699d3472d0fb5a3a74a54655618f67ea7394c7cce78cc3cf3ab",
+              "start": 0,
+              "end": 28,
+              "quote": "Atlas is maintained by Mira."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "answered",
+        "answer": "Mira",
+        "path": [
+          {
+            "from": "Atlas",
+            "relation": "owner",
+            "direction": "out",
+            "to": "Mira",
+            "citation": {
+              "scope": [
+                "south",
+                "mobile",
+                "alex"
+              ],
+              "document": "directory-4",
+              "revision": "74ee1f3eea433699d3472d0fb5a3a74a54655618f67ea7394c7cce78cc3cf3ab",
+              "start": 0,
+              "end": 28,
+              "quote": "Atlas is maintained by Mira."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.243019,
+          0.121358,
+          0.0902,
+          0.095579,
+          0.175502,
+          0.102317,
+          0.091276,
+          0.061508,
+          0.066778,
+          0.055514,
+          0.056287
+        ],
+        "actual": {
+          "status": "answered",
+          "answer": "Mira",
+          "path": [
+            {
+              "from": "Atlas",
+              "relation": "owner",
+              "direction": "out",
+              "to": "Mira",
+              "citation": {
+                "scope": [
+                  "south",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "directory-4",
+                "revision": "74ee1f3eea433699d3472d0fb5a3a74a54655618f67ea7394c7cce78cc3cf3ab",
+                "start": 0,
+                "end": 28,
+                "quote": "Atlas is maintained by Mira."
+              }
+            }
+          ],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 2,
+        "candidate_source_bytes": 76,
+        "cited_bytes": 28,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.028902,
+          0.021174,
+          0.020381,
+          0.024159,
+          0.019147,
+          0.629316,
+          0.030997,
+          0.01575,
+          0.01478,
+          0.014353,
+          0.013259
+        ],
+        "candidate_documents": 2,
+        "candidate_source_bytes": 76,
+        "cited_bytes": 28,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "app-isolation",
+      "input": {
+        "prompt": "Who maintains Atlas in the console app?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "console",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.022222,
+          0.016424,
+          0.019103,
+          0.01397,
+          0.01352,
+          0.01371,
+          0.013061,
+          0.013132,
+          0.013187,
+          0.01791,
+          0.018342
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 0,
+        "candidate_source_bytes": 0,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.006123,
+          0.003194,
+          0.0027,
+          0.002957,
+          0.002778,
+          0.002736,
+          0.00268,
+          0.002654,
+          0.002663,
+          0.088598,
+          0.004991
+        ],
+        "candidate_documents": 0,
+        "candidate_source_bytes": 0,
+        "cited_bytes": 0,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "subject-isolation",
+      "input": {
+        "prompt": "Who maintains Atlas in Pat's private library?",
+        "anchor": "Atlas",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "pat"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.022843,
+          0.016679,
+          0.014919,
+          0.014295,
+          0.014238,
+          0.014042,
+          0.014118,
+          0.014018,
+          0.013755,
+          0.013864,
+          0.01453
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 0,
+        "candidate_source_bytes": 0,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.005568,
+          0.003097,
+          0.002798,
+          0.00276,
+          0.002644,
+          0.002725,
+          0.002668,
+          0.00257,
+          0.002587,
+          0.002681,
+          0.002631
+        ],
+        "candidate_documents": 0,
+        "candidate_source_bytes": 0,
+        "cited_bytes": 0,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "unanswerable",
+      "input": {
+        "prompt": "Who maintains the unrelated Zephyr database?",
+        "anchor": "Zephyr",
+        "steps": [
+          [
+            "owner",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": null
+      },
+      "expected": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "no_evidence",
+        "answer": null,
+        "path": [],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.156367,
+          0.092634,
+          0.118183,
+          0.077356,
+          0.074916,
+          0.073502,
+          0.082409,
+          0.081634,
+          0.075815,
+          0.073961,
+          0.0735
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 0,
+        "candidate_source_bytes": 0,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.006484,
+          0.006107,
+          0.004211,
+          0.00512,
+          0.004108,
+          0.005038,
+          0.0038,
+          0.005299,
+          0.003968,
+          0.005192,
+          0.00388
+        ],
+        "candidate_documents": 8,
+        "candidate_source_bytes": 346,
+        "cited_bytes": 0,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "cycle",
+      "input": {
+        "prompt": "Trace two Aurora dependencies without revisiting a service.",
+        "anchor": "Aurora",
+        "steps": [
+          [
+            "depends",
+            "out"
+          ],
+          [
+            "depends",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": [
+          "loop-7",
+          "Atlas depends on Aurora.\n"
+        ]
+      },
+      "expected": {
+        "status": "cycle",
+        "answer": null,
+        "path": [
+          {
+            "from": "Aurora",
+            "to": "Atlas",
+            "relation": "depends",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          }
+        ],
+        "blocking_evidence": [
+          {
+            "from": "Atlas",
+            "to": "Aurora",
+            "relation": "depends",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "loop-7",
+              "revision": "d486e8f0152a52059eb09e6ceceaea0199d5bfc090e01ba9d2e291e96e41f144",
+              "start": 0,
+              "end": 24,
+              "quote": "Atlas depends on Aurora."
+            }
+          }
+        ]
+      },
+      "acceptable_alternatives": [],
+      "actual": {
+        "status": "cycle",
+        "answer": null,
+        "path": [
+          {
+            "from": "Aurora",
+            "relation": "depends",
+            "direction": "out",
+            "to": "Atlas",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          }
+        ],
+        "blocking_evidence": [
+          {
+            "from": "Atlas",
+            "relation": "depends",
+            "direction": "out",
+            "to": "Aurora",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "loop-7",
+              "revision": "d486e8f0152a52059eb09e6ceceaea0199d5bfc090e01ba9d2e291e96e41f144",
+              "start": 0,
+              "end": 24,
+              "quote": "Atlas depends on Aurora."
+            }
+          }
+        ]
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.239157,
+          0.109067,
+          0.099075,
+          0.092373,
+          0.094228,
+          0.090513,
+          0.092157,
+          0.128805,
+          0.110061,
+          0.093789,
+          0.09253
+        ],
+        "actual": {
+          "status": "no_evidence",
+          "answer": null,
+          "path": [],
+          "blocking_evidence": []
+        },
+        "passed": false,
+        "candidate_documents": 4,
+        "candidate_source_bytes": 160,
+        "cited_bytes": 0,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.041787,
+          0.037088,
+          0.025272,
+          0.029113,
+          0.023848,
+          0.028816,
+          0.023718,
+          0.030771,
+          0.023513,
+          0.02921,
+          0.023367
+        ],
+        "candidate_documents": 9,
+        "candidate_source_bytes": 371,
+        "cited_bytes": 48,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "duplicate-support",
+      "input": {
+        "prompt": "What does Aurora depend on when two records agree?",
+        "anchor": "Aurora",
+        "steps": [
+          [
+            "depends",
+            "out"
+          ]
+        ],
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "change": [
+          "mirror-9",
+          "Aurora depends on Atlas.\n"
+        ]
+      },
+      "expected": {
+        "status": "answered",
+        "answer": "Atlas",
+        "path": [
+          {
+            "from": "Aurora",
+            "to": "Atlas",
+            "relation": "depends",
+            "direction": "out",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "acceptable_alternatives": [
+        {
+          "status": "answered",
+          "answer": "Atlas",
+          "path": [
+            {
+              "from": "Aurora",
+              "to": "Atlas",
+              "relation": "depends",
+              "direction": "out",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "mirror-9",
+                "revision": "7fa5f99eb8f1cffc896699f4cf9a9eed8d3cb646960471110cbeacdafe2ae21f",
+                "start": 0,
+                "end": 24,
+                "quote": "Aurora depends on Atlas."
+              }
+            }
+          ],
+          "blocking_evidence": []
+        }
+      ],
+      "actual": {
+        "status": "answered",
+        "answer": "Atlas",
+        "path": [
+          {
+            "from": "Aurora",
+            "relation": "depends",
+            "direction": "out",
+            "to": "Atlas",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "deploy-017",
+              "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+              "start": 21,
+              "end": 45,
+              "quote": "Aurora depends on Atlas."
+            }
+          }
+        ],
+        "blocking_evidence": []
+      },
+      "passed": true,
+      "baseline": {
+        "latency_ms": [
+          0.12454,
+          0.108589,
+          0.248673,
+          0.136467,
+          0.109789,
+          0.104934,
+          0.112962,
+          0.168854,
+          0.143518,
+          0.107479,
+          0.108441
+        ],
+        "actual": {
+          "status": "answered",
+          "answer": "Atlas",
+          "path": [
+            {
+              "from": "Aurora",
+              "relation": "depends",
+              "direction": "out",
+              "to": "Atlas",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "mirror-9",
+                "revision": "7fa5f99eb8f1cffc896699f4cf9a9eed8d3cb646960471110cbeacdafe2ae21f",
+                "start": 0,
+                "end": 24,
+                "quote": "Aurora depends on Atlas."
+              }
+            }
+          ],
+          "blocking_evidence": []
+        },
+        "passed": true,
+        "candidate_documents": 4,
+        "candidate_source_bytes": 140,
+        "cited_bytes": 24,
+        "generative_model_calls": 0,
+        "method": "Text-only candidate retrieval; identical directed proof and byte validation."
+      },
+      "detail": {
+        "latency_ms": [
+          0.02191,
+          0.017127,
+          0.014618,
+          0.01787,
+          0.015286,
+          0.016614,
+          0.014907,
+          0.016768,
+          0.01461,
+          0.016478,
+          0.014824
+        ],
+        "candidate_documents": 9,
+        "candidate_source_bytes": 371,
+        "cited_bytes": 24,
+        "generative_model_calls": 0
+      }
+    },
+    {
+      "name": "old-revision",
+      "input": {
+        "prompt": "Resolve the saved quote after updating its source.",
+        "requested_scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "reference": {
+          "scope": [
+            "north",
+            "mobile",
+            "alex"
+          ],
+          "document": "deploy-017",
+          "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+          "start": 21,
+          "end": 45,
+          "quote": "Aurora depends on Atlas."
+        },
+        "mutation": "replace"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "baseline": {
+        "method": "Look up the current document ID and check for its quote substring.",
+        "actual": true,
+        "passed": false
+      }
+    },
+    {
+      "name": "deleted-citation",
+      "input": {
+        "prompt": "Resolve the saved quote after deleting its source.",
+        "requested_scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "reference": {
+          "scope": [
+            "north",
+            "mobile",
+            "alex"
+          ],
+          "document": "deploy-017",
+          "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+          "start": 21,
+          "end": 45,
+          "quote": "Aurora depends on Atlas."
+        },
+        "mutation": "delete"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "baseline": {
+        "method": "Look up the current document ID and check for its quote substring.",
+        "actual": false,
+        "passed": true
+      }
+    },
+    {
+      "name": "tenant-replay",
+      "input": {
+        "prompt": "Resolve a north quote in the south workspace with identical document bytes.",
+        "requested_scope": [
+          "south",
+          "mobile",
+          "alex"
+        ],
+        "reference": {
+          "scope": [
+            "north",
+            "mobile",
+            "alex"
+          ],
+          "document": "deploy-017",
+          "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+          "start": 21,
+          "end": 45,
+          "quote": "Aurora depends on Atlas."
+        },
+        "mutation": "tenant"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "baseline": {
+        "method": "Look up the current document ID and check for its quote substring.",
+        "actual": true,
+        "passed": false
+      }
+    },
+    {
+      "name": "wrong-span",
+      "input": {
+        "prompt": "Resolve the saved quote with a one-byte offset error.",
+        "requested_scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "reference": {
+          "scope": [
+            "north",
+            "mobile",
+            "alex"
+          ],
+          "document": "deploy-017",
+          "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+          "start": 22,
+          "end": 45,
+          "quote": "Aurora depends on Atlas."
+        },
+        "mutation": "shift"
+      },
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "baseline": {
+        "method": "Look up the current document ID and check for its quote substring.",
+        "actual": true,
+        "passed": false
+      }
+    },
+    {
+      "name": "intact-citation",
+      "input": {
+        "prompt": "Resolve the unmodified saved UTF-8 source span.",
+        "requested_scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "reference": {
+          "scope": [
+            "north",
+            "mobile",
+            "alex"
+          ],
+          "document": "deploy-017",
+          "revision": "47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533",
+          "start": 21,
+          "end": 45,
+          "quote": "Aurora depends on Atlas."
+        },
+        "mutation": "intact"
+      },
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "baseline": {
+        "method": "Look up the current document ID and check for its quote substring.",
+        "actual": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "column-net",
+      "input": {
+        "prompt": "What produced the net revenue metric and which exact fields were subtracted?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "Run net-sales@v3 with 12500 gross cents and 700 refunded cents."
+      },
+      "expected": {
+        "status": "current",
+        "job": "net-sales@v3",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": 11800,
+        "parents": [
+          {
+            "column": "raw.orders.amount_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e",
+              "start": 17,
+              "end": 35,
+              "quote": "amount_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=700"
+            }
+          }
+        ],
+        "stale": []
+      },
+      "actual": {
+        "status": "current",
+        "job": "net-sales@v3",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": 11800,
+        "parents": [
+          {
+            "column": "raw.orders.amount_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e",
+              "start": 17,
+              "end": 35,
+              "quote": "amount_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=700"
+            }
+          }
+        ],
+        "stale": []
+      },
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.02692,
+          0.009724,
+          0.009191,
+          0.008311,
+          0.008293,
+          0.008263,
+          0.008397,
+          0.00854,
+          0.008298,
+          0.008357,
+          0.008379
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.013027,
+          0.009302,
+          0.008054,
+          0.007896,
+          0.007913,
+          0.007547,
+          0.009238,
+          0.007602,
+          0.007847,
+          0.007625,
+          0.007773
+        ],
+        "actual": {
+          "status": "current",
+          "job": "net-sales@v3",
+          "operation": "subtract",
+          "output": "mart.daily.net_cents",
+          "value": 11800,
+          "parents": [
+            {
+              "column": "raw.orders.amount_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.orders",
+                "revision": "8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e",
+                "start": 17,
+                "end": 35,
+                "quote": "amount_cents=12500"
+              }
+            },
+            {
+              "column": "raw.refunds.refund_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.refunds",
+                "revision": "094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c",
+                "start": 0,
+                "end": 16,
+                "quote": "refund_cents=700"
+              }
+            }
+          ],
+          "stale": []
+        },
+        "method": "Read the previously computed value and its dependencies without validating current source revisions.",
+        "passed": true
+      }
+    },
+    {
+      "name": "column-fanout",
+      "input": {
+        "prompt": "Which metrics read the raw order amount?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "Two successful jobs share only the gross amount column."
+      },
+      "expected": [
+        {
+          "output": "mart.daily.net_cents",
+          "job": "net-sales@v3"
+        },
+        {
+          "output": "mart.daily.post_fee_cents",
+          "job": "post-fee@v1"
+        }
+      ],
+      "actual": [
+        {
+          "output": "mart.daily.net_cents",
+          "job": "net-sales@v3"
+        },
+        {
+          "output": "mart.daily.post_fee_cents",
+          "job": "post-fee@v1"
+        }
+      ],
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.008162,
+          0.002962,
+          0.002286,
+          0.002171,
+          0.002203,
+          0.003782,
+          0.002155,
+          0.002061,
+          0.002206,
+          0.002183,
+          0.00205
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.004022,
+          0.002601,
+          0.002055,
+          0.001966,
+          0.002009,
+          0.001999,
+          0.001955,
+          0.001973,
+          0.001919,
+          0.001949,
+          0.001975
+        ],
+        "actual": [
+          {
+            "output": "mart.daily.net_cents",
+            "job": "net-sales@v3"
+          },
+          {
+            "output": "mart.daily.post_fee_cents",
+            "job": "post-fee@v1"
+          }
+        ],
+        "method": "List consumer outputs for any input from the queried dataset; ignore the column name.",
+        "passed": true
+      }
+    },
+    {
+      "name": "column-unrelated",
+      "input": {
+        "prompt": "Which metrics would a change to raw.orders.orders_count affect?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "Two successful jobs share only the gross amount column."
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.002182,
+          0.002036,
+          0.001821,
+          0.001966,
+          0.001805,
+          0.001817,
+          0.001797,
+          0.001843,
+          0.001772,
+          0.001843,
+          0.001985
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.002106,
+          0.002187,
+          0.001869,
+          0.002022,
+          0.002044,
+          0.00196,
+          0.00196,
+          0.001981,
+          0.001882,
+          0.001954,
+          0.001905
+        ],
+        "actual": [
+          {
+            "output": "mart.daily.net_cents",
+            "job": "net-sales@v3"
+          },
+          {
+            "output": "mart.daily.post_fee_cents",
+            "job": "post-fee@v1"
+          }
+        ],
+        "method": "List consumer outputs for any input from the queried dataset; ignore the column name.",
+        "passed": false
+      }
+    },
+    {
+      "name": "column-refund-impact",
+      "input": {
+        "prompt": "Which exact metric reads the refund adjustment?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "Two successful jobs share only the gross amount column."
+      },
+      "expected": [
+        {
+          "output": "mart.daily.net_cents",
+          "job": "net-sales@v3"
+        }
+      ],
+      "actual": [
+        {
+          "output": "mart.daily.net_cents",
+          "job": "net-sales@v3"
+        }
+      ],
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.002306,
+          0.00209,
+          0.003626,
+          0.001895,
+          0.001964,
+          0.00194,
+          0.001853,
+          0.001953,
+          0.001923,
+          0.001869,
+          0.001864
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.001928,
+          0.001868,
+          0.00186,
+          0.001829,
+          0.001852,
+          0.001985,
+          0.001856,
+          0.001864,
+          0.001836,
+          0.001782,
+          0.001824
+        ],
+        "actual": [
+          {
+            "output": "mart.daily.net_cents",
+            "job": "net-sales@v3"
+          }
+        ],
+        "method": "List consumer outputs for any input from the queried dataset; ignore the column name.",
+        "passed": true
+      }
+    },
+    {
+      "name": "column-tenant",
+      "input": {
+        "prompt": "Show net revenue lineage for a separate mobile tenant.",
+        "scope": [
+          "south",
+          "mobile",
+          "alex"
+        ],
+        "changes": "No jobs in south."
+      },
+      "expected": {
+        "status": "missing"
+      },
+      "actual": {
+        "status": "missing"
+      },
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.001591,
+          0.001279,
+          0.001156,
+          0.001105,
+          0.001025,
+          0.001049,
+          0.001087,
+          0.001046,
+          0.001083,
+          0.001101,
+          0.001021
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.001395,
+          0.00122,
+          0.001097,
+          0.001045,
+          0.001152,
+          0.001056,
+          0.001022,
+          0.001031,
+          0.001094,
+          0.001126,
+          0.001075
+        ],
+        "actual": {
+          "status": "missing"
+        },
+        "method": "Read the previously computed value and its dependencies without validating current source revisions.",
+        "passed": true
+      }
+    },
+    {
+      "name": "column-rename",
+      "input": {
+        "prompt": "Can the old net metric be served after amount_cents was renamed to gross_cents?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "orders_count=50\r\ngross_cents=12500\r\n"
+      },
+      "expected": {
+        "status": "stale",
+        "job": "net-sales@v3",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": null,
+        "parents": [
+          {
+            "column": "raw.orders.amount_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e",
+              "start": 17,
+              "end": 35,
+              "quote": "amount_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=700"
+            }
+          }
+        ],
+        "stale": [
+          "raw.orders.amount_cents"
+        ]
+      },
+      "actual": {
+        "status": "stale",
+        "job": "net-sales@v3",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": null,
+        "parents": [
+          {
+            "column": "raw.orders.amount_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e",
+              "start": 17,
+              "end": 35,
+              "quote": "amount_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=700"
+            }
+          }
+        ],
+        "stale": [
+          "raw.orders.amount_cents"
+        ]
+      },
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.012345,
+          0.010642,
+          0.008525,
+          0.007955,
+          0.007989,
+          0.007985,
+          0.009476,
+          0.007916,
+          0.007858,
+          0.008102,
+          0.007994
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.010444,
+          0.008172,
+          0.007851,
+          0.007489,
+          0.007973,
+          0.007483,
+          0.00759,
+          0.007484,
+          0.007618,
+          0.007776,
+          0.007811
+        ],
+        "actual": {
+          "status": "current",
+          "job": "net-sales@v3",
+          "operation": "subtract",
+          "output": "mart.daily.net_cents",
+          "value": 11800,
+          "parents": [
+            {
+              "column": "raw.orders.amount_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.orders",
+                "revision": "8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e",
+                "start": 17,
+                "end": 35,
+                "quote": "amount_cents=12500"
+              }
+            },
+            {
+              "column": "raw.refunds.refund_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.refunds",
+                "revision": "094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c",
+                "start": 0,
+                "end": 16,
+                "quote": "refund_cents=700"
+              }
+            }
+          ],
+          "stale": []
+        },
+        "method": "Read the previously computed value and its dependencies without validating current source revisions.",
+        "passed": false
+      }
+    },
+    {
+      "name": "column-rerun",
+      "input": {
+        "prompt": "What does the corrected net metric cite after explicit rerun?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "Bind gross_cents; refund correction to 900 cents; rerun."
+      },
+      "expected": {
+        "status": "current",
+        "job": "net-sales@v4",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": 11600,
+        "parents": [
+          {
+            "column": "raw.orders.gross_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465",
+              "start": 17,
+              "end": 34,
+              "quote": "gross_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=900"
+            }
+          }
+        ],
+        "stale": []
+      },
+      "actual": {
+        "status": "current",
+        "job": "net-sales@v4",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": 11600,
+        "parents": [
+          {
+            "column": "raw.orders.gross_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465",
+              "start": 17,
+              "end": 34,
+              "quote": "gross_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=900"
+            }
+          }
+        ],
+        "stale": []
+      },
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.011486,
+          0.00895,
+          0.008603,
+          0.008308,
+          0.008197,
+          0.010149,
+          0.008189,
+          0.014157,
+          0.008749,
+          0.008066,
+          0.008326
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.008475,
+          0.010025,
+          0.007838,
+          0.007439,
+          0.02339,
+          0.008332,
+          0.007666,
+          0.00754,
+          0.008056,
+          0.011646,
+          0.007622
+        ],
+        "actual": {
+          "status": "current",
+          "job": "net-sales@v4",
+          "operation": "subtract",
+          "output": "mart.daily.net_cents",
+          "value": 11600,
+          "parents": [
+            {
+              "column": "raw.orders.gross_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.orders",
+                "revision": "73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465",
+                "start": 17,
+                "end": 34,
+                "quote": "gross_cents=12500"
+              }
+            },
+            {
+              "column": "raw.refunds.refund_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.refunds",
+                "revision": "7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882",
+                "start": 0,
+                "end": 16,
+                "quote": "refund_cents=900"
+              }
+            }
+          ],
+          "stale": []
+        },
+        "method": "Read the previously computed value and its dependencies without validating current source revisions.",
+        "passed": true
+      }
+    },
+    {
+      "name": "column-drop",
+      "input": {
+        "prompt": "Is net revenue still current after dropping its refund source column?",
+        "scope": [
+          "north",
+          "mobile",
+          "alex"
+        ],
+        "changes": "raw.refunds now has only event_count."
+      },
+      "expected": {
+        "status": "stale",
+        "job": "net-sales@v4",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": null,
+        "parents": [
+          {
+            "column": "raw.orders.gross_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465",
+              "start": 17,
+              "end": 34,
+              "quote": "gross_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=900"
+            }
+          }
+        ],
+        "stale": [
+          "raw.refunds.refund_cents"
+        ]
+      },
+      "actual": {
+        "status": "stale",
+        "job": "net-sales@v4",
+        "operation": "subtract",
+        "output": "mart.daily.net_cents",
+        "value": null,
+        "parents": [
+          {
+            "column": "raw.orders.gross_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.orders",
+              "revision": "73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465",
+              "start": 17,
+              "end": 34,
+              "quote": "gross_cents=12500"
+            }
+          },
+          {
+            "column": "raw.refunds.refund_cents",
+            "citation": {
+              "scope": [
+                "north",
+                "mobile",
+                "alex"
+              ],
+              "document": "raw.refunds",
+              "revision": "7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882",
+              "start": 0,
+              "end": 16,
+              "quote": "refund_cents=900"
+            }
+          }
+        ],
+        "stale": [
+          "raw.refunds.refund_cents"
+        ]
+      },
+      "passed": true,
+      "detail": {
+        "latency_ms": [
+          0.011492,
+          0.054047,
+          0.01092,
+          0.008146,
+          0.007856,
+          0.009875,
+          0.008042,
+          0.007744,
+          0.007856,
+          0.007974,
+          0.007954
+        ]
+      },
+      "baseline": {
+        "latency_ms": [
+          0.013294,
+          0.008218,
+          0.00857,
+          0.008007,
+          0.00799,
+          0.007714,
+          0.007665,
+          0.007605,
+          0.007615,
+          0.007377,
+          0.007621
+        ],
+        "actual": {
+          "status": "current",
+          "job": "net-sales@v4",
+          "operation": "subtract",
+          "output": "mart.daily.net_cents",
+          "value": 11600,
+          "parents": [
+            {
+              "column": "raw.orders.gross_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.orders",
+                "revision": "73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465",
+                "start": 17,
+                "end": 34,
+                "quote": "gross_cents=12500"
+              }
+            },
+            {
+              "column": "raw.refunds.refund_cents",
+              "citation": {
+                "scope": [
+                  "north",
+                  "mobile",
+                  "alex"
+                ],
+                "document": "raw.refunds",
+                "revision": "7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882",
+                "start": 0,
+                "end": 16,
+                "quote": "refund_cents=900"
+              }
+            }
+          ],
+          "stale": []
+        },
+        "method": "Read the previously computed value and its dependencies without validating current source revisions.",
+        "passed": false
+      }
+    }
+  ]
+}

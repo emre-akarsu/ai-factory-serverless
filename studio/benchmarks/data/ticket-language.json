@@ -1,0 +1,285 @@
+{
+  "cases": [
+    {
+      "name": "The statement shows an unexpected debit.",
+      "input": "The statement shows an unexpected debit.",
+      "expected": "billing",
+      "actual": "billing",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "debit",
+          "statement"
+        ],
+        "uncalibrated_score": 0.6800500380775171
+      }
+    },
+    {
+      "name": "Why am I being invoiced for two seats?",
+      "input": "Why am I being invoiced for two seats?",
+      "expected": "billing",
+      "actual": "billing",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "invoiced",
+          "two"
+        ],
+        "uncalibrated_score": 0.6800500380775171
+      }
+    },
+    {
+      "name": "I received a second bill for that renewal.",
+      "input": "I received a second bill for that renewal.",
+      "expected": "billing",
+      "actual": "billing",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "bill",
+          "renewal"
+        ],
+        "uncalibrated_score": 0.6800500380775171
+      }
+    },
+    {
+      "name": "I need the organisation to forget the account holder.",
+      "input": "I need the organisation to forget the account holder.",
+      "expected": "privacy",
+      "actual": "privacy",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "account",
+          "forget"
+        ],
+        "uncalibrated_score": 0.7354353939998356
+      }
+    },
+    {
+      "name": "Which data subject rights apply to my information?",
+      "input": "Which data subject rights apply to my information?",
+      "expected": "privacy",
+      "actual": "privacy",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "privacy",
+        "passed": true,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "data",
+          "information",
+          "subject"
+        ],
+        "uncalibrated_score": 0.9553665324421592
+      }
+    },
+    {
+      "name": "I'd like a copy of the information you hold on me.",
+      "input": "I'd like a copy of the information you hold on me.",
+      "expected": "privacy",
+      "actual": "privacy",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "copy",
+          "information"
+        ],
+        "uncalibrated_score": 0.7875230771557744
+      }
+    },
+    {
+      "name": "The dashboard is frozen while loading my workspace.",
+      "input": "The dashboard is frozen while loading my workspace.",
+      "expected": "reliability",
+      "actual": "reliability",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "dashboard",
+          "loading",
+          "workspace"
+        ],
+        "uncalibrated_score": 0.8595554081506401
+      }
+    },
+    {
+      "name": "The loading indicator keeps moving without any progress.",
+      "input": "The loading indicator keeps moving without any progress.",
+      "expected": "reliability",
+      "actual": "reliability",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "indicator",
+          "loading",
+          "without"
+        ],
+        "uncalibrated_score": 0.8595554081506401
+      }
+    },
+    {
+      "name": "The upload never completes, even after waiting.",
+      "input": "The upload never completes, even after waiting.",
+      "expected": "reliability",
+      "actual": "reliability",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": false,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "after",
+          "completes",
+          "never",
+          "upload"
+        ],
+        "uncalibrated_score": 0.849452770652852
+      }
+    },
+    {
+      "name": "What is the best bicycle wheel diameter?",
+      "input": "What is the best bicycle wheel diameter?",
+      "expected": "abstain",
+      "actual": "abstain",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": true,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "wheel"
+        ],
+        "uncalibrated_score": 0.5017845649757182
+      }
+    },
+    {
+      "name": "I forgot where I left my bag.",
+      "input": "I forgot where I left my bag.",
+      "expected": "abstain",
+      "actual": "abstain",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": true,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [],
+        "uncalibrated_score": 0.0
+      }
+    },
+    {
+      "name": "The wheel rotates when I touch it.",
+      "input": "The wheel rotates when I touch it.",
+      "expected": "abstain",
+      "actual": "abstain",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": true,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "wheel"
+        ],
+        "uncalibrated_score": 0.5017845649757182
+      }
+    },
+    {
+      "name": "Can the tax and privacy teams discuss this together?",
+      "input": "Can the tax and privacy teams discuss this together?",
+      "expected": "abstain",
+      "actual": "abstain",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": true,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [
+          "privacy",
+          "tax"
+        ],
+        "uncalibrated_score": 0.41715571397549206
+      }
+    },
+    {
+      "name": "What keyboard layout works best for small hands?",
+      "input": "What keyboard layout works best for small hands?",
+      "expected": "abstain",
+      "actual": "abstain",
+      "passed": true,
+      "gate": false,
+      "baseline": {
+        "actual": "abstain",
+        "passed": true,
+        "method": "ticket-nb-1"
+      },
+      "detail": {
+        "evidence": [],
+        "uncalibrated_score": 0.0
+      }
+    }
+  ],
+  "model": "ticket-nb-2",
+  "baseline": "ticket-nb-1",
+  "fixture_sha256": "45d8e062979597fca75e29916271a3f8ae1ca42ff9b1d52d1032327e2e9911f0",
+  "scope": "Synthetic developer-authored probes registered before editing the ticket corpus. Visible during development. These cases are regression evidence."
+}

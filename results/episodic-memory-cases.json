@@ -1,0 +1,407 @@
+{
+  "method": "Store completed events after consent and recall by exact topic, half-open time range and result limit. Ties use ascending event ID. The timing trial queries two travel outcomes from three completed events. Each condition makes one warm-up read followed by 40 local reads. Quantiles use nearest ranks. Operators supply the recorded structured query parameters.",
+  "limits": "The bounded single-host journal supports 256 events per subject. Topics are supplied by trusted callers. The returned timed context is the compact JSON list of event IDs and outcomes. Structured outcome recall cannot infer motives or reconstruct an entire conversation. The fixed local control flow makes zero model calls and generates zero model tokens. Context is measured as UTF-8 bytes. Provider charge covers inference only. Host CPU, disk, backups, electricity and future model input billing are unpriced.",
+  "findings": [
+    "Chronological tie ordering is deterministic across restart. Topic and time interval excludes a same-time event in another topic.",
+    "Re-enrollment starts empty after consent revocation. Correct the outcome exposes only the updated outcome."
+  ],
+  "anti_patterns": [
+    "Correct the outcome: appending a conflicting second event leaves stale information available.",
+    "Default consent and Revoke episodic consent: collecting a permanent transcript stores more personal information than this task needs.",
+    "Exclusive time boundary: inclusive upper bounds double-count events in adjacent windows."
+  ],
+  "metrics": [
+    {
+      "label": "Scenarios matched",
+      "value": 12,
+      "unit": "cases"
+    },
+    {
+      "label": "Stateless baseline matched",
+      "value": 6,
+      "unit": "cases"
+    },
+    {
+      "label": "Scenarios executed",
+      "value": 12,
+      "unit": "cases"
+    },
+    {
+      "label": "Exact match",
+      "value": 100.0,
+      "unit": "%"
+    },
+    {
+      "label": "Warm read samples per condition",
+      "value": 40,
+      "unit": "reads"
+    },
+    {
+      "label": "Context returned in timed read",
+      "value": 64,
+      "unit": "UTF-8 bytes"
+    },
+    {
+      "label": "Model invocations",
+      "value": 0,
+      "unit": "calls"
+    },
+    {
+      "label": "Model-generated tokens",
+      "value": 0,
+      "unit": "tokens"
+    },
+    {
+      "label": "Provider inference charge",
+      "value": 0,
+      "unit": "USD"
+    },
+    {
+      "label": "Memory warm read p50",
+      "value": 0.08962,
+      "unit": "ms"
+    },
+    {
+      "label": "Memory warm read p95",
+      "value": 0.14332,
+      "unit": "ms"
+    },
+    {
+      "label": "Stateless warm read p50",
+      "value": 0.08083,
+      "unit": "ms"
+    },
+    {
+      "label": "Stateless warm read p95",
+      "value": 0.19281,
+      "unit": "ms"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Default consent",
+      "input": {
+        "prompt": "Keep a record of this trip.",
+        "consent": false
+      },
+      "expected": "consent required",
+      "actual": "consent required",
+      "passed": true,
+      "baseline": {
+        "method": "Propose the same write to a second empty store with default consent",
+        "actual": "consent required",
+        "passed": true
+      }
+    },
+    {
+      "name": "Chronological tie ordering",
+      "input": {
+        "prompt": "List my completed events, most recent first.",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {}
+      },
+      "expected": [
+        {
+          "id": "b",
+          "outcome": "resolved"
+        },
+        {
+          "id": "c",
+          "outcome": "departed"
+        },
+        {
+          "id": "a",
+          "outcome": "arrived"
+        }
+      ],
+      "actual": [
+        {
+          "id": "b",
+          "outcome": "resolved"
+        },
+        {
+          "id": "c",
+          "outcome": "departed"
+        },
+        {
+          "id": "a",
+          "outcome": "arrived"
+        }
+      ],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": false
+      }
+    },
+    {
+      "name": "Topic and time interval",
+      "input": {
+        "prompt": "Which travel ended during the last period?",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {
+          "topic": "travel",
+          "since": 61,
+          "until": 81
+        }
+      },
+      "expected": [
+        {
+          "id": "c",
+          "outcome": "departed"
+        }
+      ],
+      "actual": [
+        {
+          "id": "c",
+          "outcome": "departed"
+        }
+      ],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": false
+      }
+    },
+    {
+      "name": "Exclusive time boundary",
+      "input": {
+        "prompt": "List completed events strictly before time 80.",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {
+          "until": 80
+        }
+      },
+      "expected": [
+        {
+          "id": "a",
+          "outcome": "arrived"
+        }
+      ],
+      "actual": [
+        {
+          "id": "a",
+          "outcome": "arrived"
+        }
+      ],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": false
+      }
+    },
+    {
+      "name": "Neighbor profile",
+      "input": {
+        "prompt": "Which trips were completed for this account?",
+        "scope": [
+          "tenant-b",
+          "support",
+          "reader"
+        ],
+        "filters": {}
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": true
+      }
+    },
+    {
+      "name": "Unknown topic",
+      "input": {
+        "prompt": "Which garden appointments finished?",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {
+          "topic": "garden"
+        }
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": true
+      }
+    },
+    {
+      "name": "Restart with limit",
+      "input": {
+        "prompt": "Show my most recent completed case.",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {
+          "limit": 1
+        }
+      },
+      "expected": [
+        {
+          "id": "b",
+          "outcome": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "id": "b",
+          "outcome": "resolved"
+        }
+      ],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": false
+      }
+    },
+    {
+      "name": "Correct the outcome",
+      "input": {
+        "prompt": "What is the corrected billing outcome?",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {
+          "topic": "billing"
+        }
+      },
+      "expected": [
+        {
+          "id": "b",
+          "outcome": "reviewed"
+        }
+      ],
+      "actual": [
+        {
+          "id": "b",
+          "outcome": "reviewed"
+        }
+      ],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": false
+      }
+    },
+    {
+      "name": "Delete a completed event",
+      "input": {
+        "prompt": "Which travel event remains after deletion?",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {
+          "topic": "travel"
+        }
+      },
+      "expected": [
+        {
+          "id": "a",
+          "outcome": "arrived"
+        }
+      ],
+      "actual": [
+        {
+          "id": "a",
+          "outcome": "arrived"
+        }
+      ],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": false
+      }
+    },
+    {
+      "name": "Revoke episodic consent",
+      "input": {
+        "prompt": "Recall my completed events after opt-out.",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {}
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": true
+      }
+    },
+    {
+      "name": "Re-enrollment starts empty",
+      "input": {
+        "prompt": "Does opting back in restore old events?",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {}
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": true
+      }
+    },
+    {
+      "name": "Profile erasure",
+      "input": {
+        "prompt": "Recall events after erasing this profile.",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "filters": {}
+      },
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": [],
+        "passed": true
+      }
+    }
+  ]
+}

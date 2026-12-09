@@ -92,7 +92,8 @@
         "interval": [
           0.1584,
           0.3215
-        ]
+        ],
+        "next_step": "Collect more representative labels in a predeclared follow-up window."
       },
       "with": false,
       "without": false,
@@ -104,16 +105,12 @@
       "population_incident": false,
       "signal": {
         "metric": "graph.error",
+        "status": "insufficient",
         "threshold": 0.2,
-        "status": "alert",
-        "n": 100,
-        "effect": 0.7,
-        "interval": [
-          0.6042,
-          0.7811
-        ]
+        "reason": "Complaint-selected labels cannot estimate the population error rate.",
+        "next_step": "Collect a representative sample."
       },
-      "with": true,
+      "with": false,
       "without": false,
       "raw_threshold": true
     },
@@ -206,23 +203,42 @@
       "with": false,
       "without": false,
       "raw_threshold": false
+    },
+    {
+      "metric": "skills.error",
+      "input": "Independent follow-up window with 230 errors among 1,000 representative synthetic labels",
+      "population_incident": true,
+      "signal": {
+        "metric": "skills.error",
+        "threshold": 0.2,
+        "status": "alert",
+        "n": 1000,
+        "effect": 0.23,
+        "interval": [
+          0.205,
+          0.2571
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
     }
   ],
   "confusion_counts": {
     "with": {
-      "tp": 6,
-      "fp": 1,
-      "tn": 3,
+      "tp": 7,
+      "fp": 0,
+      "tn": 4,
       "fn": 1
     },
     "without": {
       "tp": 0,
       "fp": 0,
       "tn": 4,
-      "fn": 7
+      "fn": 8
     },
     "raw_threshold": {
-      "tp": 7,
+      "tp": 8,
       "fp": 2,
       "tn": 2,
       "fn": 0
@@ -407,14 +423,10 @@
         },
         {
           "metric": "graph.error",
+          "status": "insufficient",
           "threshold": 0.2,
-          "status": "alert",
-          "n": 100,
-          "effect": 0.7,
-          "interval": [
-            0.6042,
-            0.7811
-          ]
+          "reason": "Complaint-selected labels cannot estimate the population error rate.",
+          "next_step": "Collect a representative sample."
         },
         {
           "metric": "graph.paired_mismatch",
@@ -612,7 +624,8 @@
           "interval": [
             0.1584,
             0.3215
-          ]
+          ],
+          "next_step": "Collect more representative labels in a predeclared follow-up window."
         },
         {
           "metric": "skills.paired_mismatch",
@@ -690,10 +703,6 @@
           "transition": "opened"
         },
         {
-          "metric": "graph.error",
-          "transition": "opened"
-        },
-        {
           "metric": "mcp.mix_shift",
           "transition": "opened"
         },
@@ -705,7 +714,6 @@
       "open": [
         "cache.miss_increase",
         "decision.paired_mismatch",
-        "graph.error",
         "latency.over_1s",
         "mcp.mix_shift",
         "policy.block_increase",
@@ -1165,7 +1173,6 @@
       "open": [
         "cache.miss_increase",
         "decision.paired_mismatch",
-        "graph.error",
         "latency.over_1s",
         "mcp.mix_shift",
         "policy.block_increase",
@@ -1639,10 +1646,6 @@
           "transition": "recovered"
         },
         {
-          "metric": "graph.error",
-          "transition": "recovered"
-        },
-        {
           "metric": "mcp.mix_shift",
           "transition": "recovered"
         },
@@ -1652,6 +1655,445 @@
         }
       ],
       "open": []
+    },
+    {
+      "window_end": 500,
+      "period_seconds": 100,
+      "baseline_end": 100,
+      "observations": [
+        {
+          "metric": "latency.over_1s",
+          "threshold": 0.1,
+          "status": "insufficient"
+        },
+        {
+          "metric": "cache.miss_increase",
+          "threshold": 0.2,
+          "status": "insufficient"
+        },
+        {
+          "metric": "policy.block_increase",
+          "threshold": 0.2,
+          "status": "insufficient"
+        },
+        {
+          "metric": "a2a.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "a2a.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "a2a.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "cache.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "cache.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "cache.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "decision.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "decision.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "decision.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "explain.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "explain.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "explain.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "graph.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "graph.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "graph.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "guardrails.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "guardrails.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "guardrails.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "loop.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "loop.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "loop.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "mcp.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "mcp.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "mcp.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "memory.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "memory.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "memory.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "rag.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "rag.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "rag.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "skills.error",
+          "threshold": 0.2,
+          "status": "alert",
+          "n": 1000,
+          "effect": 0.23,
+          "interval": [
+            0.205,
+            0.2571
+          ]
+        },
+        {
+          "metric": "skills.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "skills.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "vector.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "vector.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "vector.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "metric": "skills.error",
+          "transition": "opened"
+        }
+      ],
+      "open": [
+        "skills.error"
+      ]
     }
   ],
   "label_inputs": [
@@ -1666,7 +2108,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "a2a": {
+        "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 45,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1682,22 +2132,6 @@
           "reference_calls": 100,
           "serving_calls": 1500
         },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "graph": {
-          "labeled": 100,
-          "correct": 30,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
         "rag": {
           "labeled": 100,
           "correct": 48,
@@ -1706,7 +2140,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "guardrails": {
+        "a2a": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1714,7 +2148,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "vector": {
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "guardrails": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1746,13 +2188,14 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "decision": {
+        "graph": {
           "labeled": 100,
-          "correct": 98,
+          "correct": 30,
           "paired": 100,
-          "mismatch": 45,
+          "mismatch": 0,
           "reference_calls": 100,
-          "serving_calls": 100
+          "serving_calls": 100,
+          "sampling": "complaints"
         }
       }
     },
@@ -1767,7 +2210,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "a2a": {
+        "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1783,22 +2234,6 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "graph": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
         "rag": {
           "labeled": 100,
           "correct": 98,
@@ -1807,7 +2242,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "guardrails": {
+        "a2a": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1815,7 +2250,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "vector": {
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "guardrails": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1847,7 +2290,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "decision": {
+        "graph": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1868,7 +2311,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "a2a": {
+        "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1884,22 +2335,6 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "loop": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
-        "graph": {
-          "labeled": 100,
-          "correct": 98,
-          "paired": 100,
-          "mismatch": 0,
-          "reference_calls": 100,
-          "serving_calls": 100
-        },
         "rag": {
           "labeled": 100,
           "correct": 98,
@@ -1908,7 +2343,7 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "guardrails": {
+        "a2a": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1916,7 +2351,15 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
-        "vector": {
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "guardrails": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,
@@ -1948,7 +2391,109 @@
           "reference_calls": 100,
           "serving_calls": 100
         },
+        "graph": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        }
+      }
+    },
+    {
+      "window_end": 500,
+      "components": {
+        "skills": {
+          "labeled": 1000,
+          "correct": 770,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100,
+          "sampling": "representative"
+        },
         "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "rag": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "explain": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "memory": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "graph": {
           "labeled": 100,
           "correct": 98,
           "paired": 100,

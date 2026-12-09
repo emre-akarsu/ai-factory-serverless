@@ -1,0 +1,302 @@
+{
+  "method": "Write ordered turns into the authenticated subject and conversation. Read the newest contiguous suffix with a two-turn window, ten-second TTL and explicit byte budget. Each condition makes one warm-up read followed by 40 local reads. Quantiles use nearest ranks. Operators supply the recorded structured query parameters.",
+  "limits": "This single-host fixture measures context assembly. The recorded prompt describes the read; an assistant does not generate an answer. Clock advances in the expiry trial are injected. Expired payloads are physically pruned on subsequent access to this conversation or on forget. The fixed local control flow makes zero model calls and generates zero model tokens. Context is measured as UTF-8 bytes. Provider charge covers inference only. Host CPU, disk, backups, electricity and future model input billing are unpriced.",
+  "findings": [
+    "Ordered turn replay and Worker restart return the same recent context until its deadline.",
+    "Unicode byte budget keeps a complete turn. A smaller budget returns an empty context."
+  ],
+  "anti_patterns": [
+    "Window evicts oldest: relying on chat history for permanent decisions loses old turns.",
+    "Conversation boundary and Tenant boundary: a shared transcript key would expose a neighbor's context.",
+    "Oversize newest turn: measuring characters or dropping newer turns to fit older ones changes the context contract."
+  ],
+  "metrics": [
+    {
+      "label": "Scenarios matched",
+      "value": 10,
+      "unit": "cases"
+    },
+    {
+      "label": "Stateless baseline matched",
+      "value": 6,
+      "unit": "cases"
+    },
+    {
+      "label": "Scenarios executed",
+      "value": 10,
+      "unit": "cases"
+    },
+    {
+      "label": "Exact match",
+      "value": 100.0,
+      "unit": "%"
+    },
+    {
+      "label": "Warm read samples per condition",
+      "value": 40,
+      "unit": "reads"
+    },
+    {
+      "label": "Context returned in timed read",
+      "value": 43,
+      "unit": "UTF-8 bytes"
+    },
+    {
+      "label": "Model invocations",
+      "value": 0,
+      "unit": "calls"
+    },
+    {
+      "label": "Model-generated tokens",
+      "value": 0,
+      "unit": "tokens"
+    },
+    {
+      "label": "Provider inference charge",
+      "value": 0,
+      "unit": "USD"
+    },
+    {
+      "label": "Memory warm read p50",
+      "value": 0.09433,
+      "unit": "ms"
+    },
+    {
+      "label": "Memory warm read p95",
+      "value": 0.38371,
+      "unit": "ms"
+    },
+    {
+      "label": "Stateless warm read p50",
+      "value": 0.0876,
+      "unit": "ms"
+    },
+    {
+      "label": "Stateless warm read p95",
+      "value": 0.9659,
+      "unit": "ms"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Empty conversation",
+      "input": {
+        "prompt": "What did I just say?",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 100
+      },
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": true
+      }
+    },
+    {
+      "name": "Ordered turn replay",
+      "input": {
+        "prompt": "What did we decide?",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 101
+      },
+      "expected": "user: Choose ferry\nassistant: Booked ferry",
+      "actual": "user: Choose ferry\nassistant: Booked ferry",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": false
+      }
+    },
+    {
+      "name": "Window evicts oldest",
+      "input": {
+        "prompt": "Give my last two turns.",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 101
+      },
+      "expected": "assistant: Booked ferry\nuser: Meet at café",
+      "actual": "assistant: Booked ferry\nuser: Meet at café",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": false
+      }
+    },
+    {
+      "name": "Conversation boundary",
+      "input": {
+        "prompt": "Recall my notes from this thread.",
+        "conversation": "beta",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 101
+      },
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": true
+      }
+    },
+    {
+      "name": "Tenant boundary",
+      "input": {
+        "prompt": "Read the recent context.",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-b",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 101
+      },
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": true
+      }
+    },
+    {
+      "name": "Unicode byte budget",
+      "input": {
+        "prompt": "Fit the newest complete turn.",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 19,
+        "at": 101
+      },
+      "expected": "user: Meet at café",
+      "actual": "user: Meet at café",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": false
+      }
+    },
+    {
+      "name": "Oversize newest turn",
+      "input": {
+        "prompt": "Fit a reply in two bytes.",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 2,
+        "at": 101
+      },
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": true
+      }
+    },
+    {
+      "name": "Worker restart",
+      "input": {
+        "prompt": "Resume the same conversation.",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 101
+      },
+      "expected": "assistant: Booked ferry\nuser: Meet at café",
+      "actual": "assistant: Booked ferry\nuser: Meet at café",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": false
+      }
+    },
+    {
+      "name": "Expiry at deadline",
+      "input": {
+        "prompt": "Recall the previous session after it expired.",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 111
+      },
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": true
+      }
+    },
+    {
+      "name": "Profile erasure",
+      "input": {
+        "prompt": "What did I say before erasing my profile?",
+        "conversation": "alpha",
+        "scope": [
+          "tenant-a",
+          "support",
+          "reader"
+        ],
+        "max_bytes": 4096,
+        "at": 111
+      },
+      "expected": "",
+      "actual": "",
+      "passed": true,
+      "baseline": {
+        "method": "Same read in an empty scoped store with writes disabled",
+        "actual": "",
+        "passed": true
+      }
+    }
+  ]
+}

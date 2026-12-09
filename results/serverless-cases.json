@@ -1,0 +1,433 @@
+{
+  "method": "Thirty days. Each isolated session starts a fresh CPU worker. The model charges one chosen all-in worker-hour rate for startup, active work and the entire idle tail. Separate sessions do not overlap on a worker. Storage, model APIs, traffic and taxes must be entered through the other-cost allowance. Credits are excluded.",
+  "cases": [
+    {
+      "name": "Cold start, warm reuse, four concurrent callers, idle shutdown and restart",
+      "input": {
+        "request": {
+          "op": "generate",
+          "prompt": [
+            "query",
+            "evidence"
+          ],
+          "count": 4
+        },
+        "cycles": 5,
+        "concurrent_callers": 4,
+        "max_workers": 1,
+        "idle_threshold_s": 2,
+        "virtual_eligibility_checks_s": [
+          1.999,
+          2
+        ]
+      },
+      "expected": {
+        "answers_match": true,
+        "starts_at_burst_end": 1,
+        "retained_before_deadline": true,
+        "reclaimed_at_deadline": true,
+        "worker_exited": true,
+        "starts_after_resume": 2
+      },
+      "actual": [
+        {
+          "answers_match": true,
+          "starts_at_burst_end": 1,
+          "retained_before_deadline": true,
+          "reclaimed_at_deadline": true,
+          "worker_exited": true,
+          "starts_after_resume": 2
+        },
+        {
+          "answers_match": true,
+          "starts_at_burst_end": 1,
+          "retained_before_deadline": true,
+          "reclaimed_at_deadline": true,
+          "worker_exited": true,
+          "starts_after_resume": 2
+        },
+        {
+          "answers_match": true,
+          "starts_at_burst_end": 1,
+          "retained_before_deadline": true,
+          "reclaimed_at_deadline": true,
+          "worker_exited": true,
+          "starts_after_resume": 2
+        },
+        {
+          "answers_match": true,
+          "starts_at_burst_end": 1,
+          "retained_before_deadline": true,
+          "reclaimed_at_deadline": true,
+          "worker_exited": true,
+          "starts_after_resume": 2
+        },
+        {
+          "answers_match": true,
+          "starts_at_burst_end": 1,
+          "retained_before_deadline": true,
+          "reclaimed_at_deadline": true,
+          "worker_exited": true,
+          "starts_after_resume": 2
+        }
+      ],
+      "passed": true,
+      "detail": {
+        "local_elapsed_ms": {
+          "initial_cold": {
+            "n": 5,
+            "median": 53.597,
+            "p95_nearest_rank": 64.348
+          },
+          "warm": {
+            "n": 5,
+            "median": 0.229,
+            "p95_nearest_rank": 0.365
+          },
+          "burst_wall": {
+            "n": 5,
+            "median": 3.063,
+            "p95_nearest_rank": 3.774
+          },
+          "burst_requests": {
+            "n": 20,
+            "median": 0.514,
+            "p95_nearest_rank": 1.299
+          },
+          "shutdown": {
+            "n": 5,
+            "median": 8.81,
+            "p95_nearest_rank": 15.723
+          },
+          "cold_after_idle": {
+            "n": 5,
+            "median": 50.163,
+            "p95_nearest_rank": 74.909
+          }
+        },
+        "timing_scope": "Full call at the local client; four callers serialize on one CPU cell. Shutdown time measures real child exit after a virtual idle deadline."
+      }
+    },
+    {
+      "name": "Idle month, scale to zero",
+      "input": {
+        "days": 30,
+        "sessions": 0,
+        "active_seconds_each": 0,
+        "startup_seconds_each": 1,
+        "idle_tail_seconds_each": 2,
+        "assumed_worker_hour_usd": "0.20",
+        "other_monthly_usd": "0",
+        "monthly_budget_usd": "20"
+      },
+      "expected": {
+        "monthly_total_usd": "0.00",
+        "within_budget": true,
+        "affordable_planned_sessions": 0
+      },
+      "actual": {
+        "monthly_total_usd": "0.00",
+        "within_budget": true,
+        "affordable_planned_sessions": 0
+      },
+      "passed": true,
+      "detail": {
+        "worker_seconds": 0,
+        "monthly_compute_usd": "0.00",
+        "monthly_total_usd": "0.00",
+        "within_budget": true,
+        "affordable_planned_sessions": 0,
+        "unfunded_sessions": 0,
+        "other_costs_alone_exceed_budget": false
+      }
+    },
+    {
+      "name": "One active hour each day",
+      "input": {
+        "days": 30,
+        "sessions": 30,
+        "active_seconds_each": 3600,
+        "startup_seconds_each": 1,
+        "idle_tail_seconds_each": 2,
+        "assumed_worker_hour_usd": "0.20",
+        "other_monthly_usd": "0",
+        "monthly_budget_usd": "20"
+      },
+      "expected": {
+        "monthly_total_usd": "6.01",
+        "within_budget": true,
+        "affordable_planned_sessions": 30
+      },
+      "actual": {
+        "monthly_total_usd": "6.01",
+        "within_budget": true,
+        "affordable_planned_sessions": 30
+      },
+      "passed": true,
+      "detail": {
+        "worker_seconds": 108090,
+        "monthly_compute_usd": "6.01",
+        "monthly_total_usd": "6.01",
+        "within_budget": true,
+        "affordable_planned_sessions": 30,
+        "unfunded_sessions": 0,
+        "other_costs_alone_exceed_budget": false
+      }
+    },
+    {
+      "name": "Ten apps, one isolated active hour each day",
+      "input": {
+        "days": 30,
+        "sessions": 300,
+        "active_seconds_each": 3600,
+        "startup_seconds_each": 1,
+        "idle_tail_seconds_each": 2,
+        "assumed_worker_hour_usd": "0.20",
+        "other_monthly_usd": "0",
+        "monthly_budget_usd": "20"
+      },
+      "expected": {
+        "monthly_total_usd": "60.05",
+        "within_budget": false,
+        "affordable_planned_sessions": 99
+      },
+      "actual": {
+        "monthly_total_usd": "60.05",
+        "within_budget": false,
+        "affordable_planned_sessions": 99
+      },
+      "passed": true,
+      "detail": {
+        "worker_seconds": 1080900,
+        "monthly_compute_usd": "60.05",
+        "monthly_total_usd": "60.05",
+        "within_budget": false,
+        "affordable_planned_sessions": 99,
+        "unfunded_sessions": 201,
+        "other_costs_alone_exceed_budget": false
+      }
+    },
+    {
+      "name": "One worker kept warm for the month",
+      "input": {
+        "days": 30,
+        "sessions": 1,
+        "active_seconds_each": 2592000,
+        "startup_seconds_each": 0,
+        "idle_tail_seconds_each": 0,
+        "assumed_worker_hour_usd": "0.20",
+        "other_monthly_usd": "0",
+        "monthly_budget_usd": "20"
+      },
+      "expected": {
+        "monthly_total_usd": "144.00",
+        "within_budget": false,
+        "affordable_planned_sessions": 0
+      },
+      "actual": {
+        "monthly_total_usd": "144.00",
+        "within_budget": false,
+        "affordable_planned_sessions": 0
+      },
+      "passed": true,
+      "detail": {
+        "worker_seconds": 2592000,
+        "monthly_compute_usd": "144.00",
+        "monthly_total_usd": "144.00",
+        "within_budget": false,
+        "affordable_planned_sessions": 0,
+        "unfunded_sessions": 1,
+        "other_costs_alone_exceed_budget": false
+      }
+    },
+    {
+      "name": "Daily hour with fifteen dollars reserved for other costs",
+      "input": {
+        "days": 30,
+        "sessions": 30,
+        "active_seconds_each": 3600,
+        "startup_seconds_each": 1,
+        "idle_tail_seconds_each": 2,
+        "assumed_worker_hour_usd": "0.20",
+        "other_monthly_usd": "15",
+        "monthly_budget_usd": "20"
+      },
+      "expected": {
+        "monthly_total_usd": "21.01",
+        "within_budget": false,
+        "affordable_planned_sessions": 24
+      },
+      "actual": {
+        "monthly_total_usd": "21.01",
+        "within_budget": false,
+        "affordable_planned_sessions": 24
+      },
+      "passed": true,
+      "detail": {
+        "worker_seconds": 108090,
+        "monthly_compute_usd": "6.01",
+        "monthly_total_usd": "21.01",
+        "within_budget": false,
+        "affordable_planned_sessions": 24,
+        "unfunded_sessions": 6,
+        "other_costs_alone_exceed_budget": false
+      }
+    }
+  ],
+  "local_timings_ms": {
+    "initial_cold": {
+      "n": 5,
+      "median": 53.597,
+      "p95_nearest_rank": 64.348
+    },
+    "warm": {
+      "n": 5,
+      "median": 0.229,
+      "p95_nearest_rank": 0.365
+    },
+    "burst_wall": {
+      "n": 5,
+      "median": 3.063,
+      "p95_nearest_rank": 3.774
+    },
+    "burst_requests": {
+      "n": 20,
+      "median": 0.514,
+      "p95_nearest_rank": 1.299
+    },
+    "shutdown": {
+      "n": 5,
+      "median": 8.81,
+      "p95_nearest_rank": 15.723
+    },
+    "cold_after_idle": {
+      "n": 5,
+      "median": 50.163,
+      "p95_nearest_rank": 74.909
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "system": "Linux",
+    "arch": "x86_64"
+  },
+  "trials": [
+    {
+      "outcomes": {
+        "answers_match": true,
+        "starts_at_burst_end": 1,
+        "retained_before_deadline": true,
+        "reclaimed_at_deadline": true,
+        "worker_exited": true,
+        "starts_after_resume": 2
+      },
+      "timings_ms": {
+        "initial_cold": 64.34843300303328,
+        "warm": 0.20113400023547,
+        "burst_wall": 3.0632130001322366,
+        "burst_requests": [
+          0.47522100066998973,
+          1.2985960020159837,
+          0.6893400022818241,
+          0.25628600269556046
+        ],
+        "shutdown": 15.716175999841653,
+        "cold_after_idle": 45.886236999649554
+      }
+    },
+    {
+      "outcomes": {
+        "answers_match": true,
+        "starts_at_burst_end": 1,
+        "retained_before_deadline": true,
+        "reclaimed_at_deadline": true,
+        "worker_exited": true,
+        "starts_after_resume": 2
+      },
+      "timings_ms": {
+        "initial_cold": 51.09577499752049,
+        "warm": 0.3645699980552308,
+        "burst_wall": 3.7744559995189775,
+        "burst_requests": [
+          1.1808149974967819,
+          2.277273000800051,
+          0.9747849981067702,
+          0.8718699973542243
+        ],
+        "shutdown": 8.810227001958992,
+        "cold_after_idle": 66.39352000274812
+      }
+    },
+    {
+      "outcomes": {
+        "answers_match": true,
+        "starts_at_burst_end": 1,
+        "retained_before_deadline": true,
+        "reclaimed_at_deadline": true,
+        "worker_exited": true,
+        "starts_after_resume": 2
+      },
+      "timings_ms": {
+        "initial_cold": 45.28530000243336,
+        "warm": 0.16188399968086742,
+        "burst_wall": 1.5913440001895651,
+        "burst_requests": [
+          0.3121010013273917,
+          0.5520829981833231,
+          0.4601969994837418,
+          0.315332999889506
+        ],
+        "shutdown": 7.643127999472199,
+        "cold_after_idle": 74.90923200020916
+      }
+    },
+    {
+      "outcomes": {
+        "answers_match": true,
+        "starts_at_burst_end": 1,
+        "retained_before_deadline": true,
+        "reclaimed_at_deadline": true,
+        "worker_exited": true,
+        "starts_after_resume": 2
+      },
+      "timings_ms": {
+        "initial_cold": 53.596769997966476,
+        "warm": 0.2289200019731652,
+        "burst_wall": 2.420023000013316,
+        "burst_requests": [
+          0.4205660006846301,
+          0.5973030019958969,
+          0.4659180012822617,
+          0.2590080002846662
+        ],
+        "shutdown": 7.343761000811355,
+        "cold_after_idle": 38.83975999997347
+      }
+    },
+    {
+      "outcomes": {
+        "answers_match": true,
+        "starts_at_burst_end": 1,
+        "retained_before_deadline": true,
+        "reclaimed_at_deadline": true,
+        "worker_exited": true,
+        "starts_after_resume": 2
+      },
+      "timings_ms": {
+        "initial_cold": 57.00818200057256,
+        "warm": 0.2394580005784519,
+        "burst_wall": 3.7433290017361287,
+        "burst_requests": [
+          0.6488610015367158,
+          0.4451179993338883,
+          1.1131720020784996,
+          0.3253419999964535
+        ],
+        "shutdown": 15.723443000752013,
+        "cold_after_idle": 50.16302500007441
+      }
+    }
+  ],
+  "provider_measurements": null,
+  "limits": "Local CPU process starts exclude network, image pulls and cloud scheduling. A two-second virtual idle threshold models the policy; it does not measure a provider's reclaim time. All price coefficients are illustrative. There is no provider charge observation or account spending control."
+}

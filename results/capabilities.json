@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-09T23:26:06.132503+00:00",
+  "generated_at": "2026-12-09T23:42:04.576555+00:00",
   "suite_ms": {
-    "control": 1506.256,
-    "interaction": 549.284,
-    "knowledge": 813.106,
-    "compute": 355.282,
-    "assurance": 500.6
+    "control": 1783.074,
+    "interaction": 494.928,
+    "knowledge": 658.032,
+    "compute": 291.197,
+    "assurance": 466.046
   },
   "scope": "Local pilot implementations on synthetic fixtures. No cloud resource creation.",
   "reports": [
@@ -67,7 +67,7 @@
             "us"
           ],
           "passed": true,
-          "duration_ms": 2.1936,
+          "duration_ms": 4.3604,
           "baseline": {
             "actual": [
               "us",
@@ -94,7 +94,7 @@
               "us"
             ],
             "passed": false,
-            "duration_ms": 0.0053,
+            "duration_ms": 0.0067,
             "method": "Register the same 22 records in an app-name-only map and repeat the lookups."
           }
         },
@@ -111,7 +111,7 @@
             "error": "LookupError"
           },
           "passed": true,
-          "duration_ms": 0.1137
+          "duration_ms": 0.544
         }
       ],
       "title": "App and tenant registry",
@@ -136,14 +136,14 @@
             "Correct the scoped record"
           ],
           "passed": true,
-          "duration_ms": 6.6298,
+          "duration_ms": 10.4697,
           "baseline": {
             "actual": [
               "waiting",
               null
             ],
             "passed": false,
-            "duration_ms": 0.1201,
+            "duration_ms": 0.1374,
             "method": "Create the same case in a separate record and omit the review/resolution transitions."
           }
         },
@@ -161,7 +161,7 @@
             "error": "LookupError"
           },
           "passed": true,
-          "duration_ms": 0.3229
+          "duration_ms": 1.7442
         }
       ],
       "title": "Business records and operator cases",
@@ -194,7 +194,7 @@
             ]
           ],
           "passed": true,
-          "duration_ms": 9.2627
+          "duration_ms": 17.4863
         },
         {
           "name": "Unrecognized scope field",
@@ -213,7 +213,7 @@
             []
           ],
           "passed": true,
-          "duration_ms": 0.0476
+          "duration_ms": 0.2512
         },
         {
           "name": "Insecure remote SDK origin",
@@ -225,7 +225,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.0478
+          "duration_ms": 0.1729
         },
         {
           "name": "Schema rejection versus JSON parsing",
@@ -236,11 +236,11 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "duration_ms": 0.0187,
+          "duration_ms": 0.1429,
           "baseline": {
             "actual": true,
             "passed": false,
-            "duration_ms": 0.0051,
+            "duration_ms": 0.0459,
             "method": "Parse the same bytes as JSON and check only that the prompt is a string."
           }
         }
@@ -276,7 +276,7 @@
             "version": "v1"
           },
           "passed": true,
-          "duration_ms": 0.2309
+          "duration_ms": 0.5499
         },
         {
           "name": "Retired digest",
@@ -290,7 +290,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.1951,
+          "duration_ms": 1.2845,
           "baseline": {
             "actual": {
               "version": "retired",
@@ -299,7 +299,7 @@
               }
             },
             "passed": false,
-            "duration_ms": 0.0016,
+            "duration_ms": 0.0236,
             "method": "Keep the release in an ordinary digest-to-manifest map with no lifecycle state."
           }
         },
@@ -319,7 +319,7 @@
             "error": "LookupError"
           },
           "passed": true,
-          "duration_ms": 0.1717
+          "duration_ms": 0.5117
         }
       ],
       "title": "Service and artifact catalog",
@@ -363,7 +363,7 @@
             ]
           ],
           "passed": true,
-          "duration_ms": 29.1107,
+          "duration_ms": 29.037,
           "baseline": {
             "actual": [
               [
@@ -380,7 +380,7 @@
               ]
             ],
             "passed": false,
-            "duration_ms": 12.3684,
+            "duration_ms": 20.2672,
             "method": "Run all four requests with the fixed default retrieval configuration."
           }
         },
@@ -394,7 +394,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.1724
+          "duration_ms": 0.271
         }
       ],
       "title": "Tenant release and configuration management",
@@ -427,7 +427,7 @@
             "refunded"
           ],
           "passed": true,
-          "duration_ms": 6.1725
+          "duration_ms": 11.3817
         },
         {
           "name": "Reject price mismatch",
@@ -439,7 +439,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.1302
+          "duration_ms": 0.1206
         },
         {
           "name": "Expiry boundary",
@@ -447,11 +447,11 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "duration_ms": 1.9991,
+          "duration_ms": 2.0526,
           "baseline": {
             "actual": true,
             "passed": false,
-            "duration_ms": 0.0035,
+            "duration_ms": 0.0033,
             "method": "Track the purchase in a permanent paid-member set and query the same buyer."
           }
         }
@@ -490,7 +490,7 @@
             ]
           ],
           "passed": true,
-          "duration_ms": 9.051
+          "duration_ms": 13.4603
         },
         {
           "name": "Reject destructive downgrade",
@@ -502,7 +502,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.3534
+          "duration_ms": 0.323
         },
         {
           "name": "Fail midway through DDL",
@@ -547,11 +547,11 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "duration_ms": 5.8365,
+          "duration_ms": 5.4119,
           "baseline": {
             "actual": false,
             "passed": false,
-            "duration_ms": 5.5278,
+            "duration_ms": 5.0832,
             "method": "Ask the same question with the evidence-verification pass disabled."
           }
         },
@@ -564,7 +564,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "duration_ms": 2.3927
+          "duration_ms": 2.9995
         }
       ],
       "title": "Bounded reasoning and action loop",
@@ -707,7 +707,7 @@
           "expected": [],
           "actual": [],
           "passed": true,
-          "duration_ms": 1.5401
+          "duration_ms": 1.6638
         },
         {
           "name": "At due time",
@@ -722,7 +722,7 @@
             "previewed"
           ],
           "passed": true,
-          "duration_ms": 3.3629
+          "duration_ms": 4.0295
         },
         {
           "name": "Already delivered",
@@ -733,7 +733,7 @@
           "expected": [],
           "actual": [],
           "passed": true,
-          "duration_ms": 1.3538
+          "duration_ms": 1.725
         },
         {
           "name": "Scheduled versus immediate delivery",
@@ -785,7 +785,7 @@
             "tamsin"
           ],
           "passed": true,
-          "duration_ms": 15.156,
+          "duration_ms": 14.8729,
           "baseline": {
             "actual": [
               "atlas",
@@ -793,7 +793,7 @@
               "tamsin"
             ],
             "passed": true,
-            "duration_ms": 10.8244,
+            "duration_ms": 5.3334,
             "method": "Execute the same three tasks and evidence join serially with the identical task-count budget."
           }
         },
@@ -817,7 +817,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.0072
+          "duration_ms": 0.0061
         },
         {
           "name": "Cycle stops dispatch",
@@ -836,7 +836,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.0159
+          "duration_ms": 0.0126
         }
       ],
       "title": "Parallel workers and agent teams",
@@ -859,7 +859,7 @@
             "error": "PermissionError"
           },
           "passed": true,
-          "duration_ms": 0.2054
+          "duration_ms": 0.1824
         },
         {
           "name": "Approved resumption",
@@ -867,7 +867,7 @@
           "expected": "resolved",
           "actual": "resolved",
           "passed": true,
-          "duration_ms": 4.3506
+          "duration_ms": 4.0942
         },
         {
           "name": "Expired handoff",
@@ -879,11 +879,11 @@
             "error": "ValueError"
           },
           "passed": true,
-          "duration_ms": 0.1797,
+          "duration_ms": 0.1735,
           "baseline": {
             "actual": "approved",
             "passed": false,
-            "duration_ms": 1.9976,
+            "duration_ms": 1.9357,
             "method": "Assign the same case at the same time with a 60-second review window instead of ten."
           }
         }
@@ -914,7 +914,7 @@
             2
           ],
           "passed": true,
-          "duration_ms": 4.8555
+          "duration_ms": 5.2387
         },
         {
           "name": "Budget exhausted",
@@ -932,7 +932,7 @@
             1
           ],
           "passed": true,
-          "duration_ms": 2.3654
+          "duration_ms": 2.6034
         },
         {
           "name": "Unknown service",
@@ -950,14 +950,14 @@
             1
           ],
           "passed": true,
-          "duration_ms": 3.6957,
+          "duration_ms": 4.9164,
           "baseline": {
             "actual": [
               "complete",
               2
             ],
             "passed": false,
-            "duration_ms": 3.8369,
+            "duration_ms": 4.8461,
             "method": "Issue both subgoal prompts and check only for a nonempty answer, without evaluating evidence."
           }
         }
@@ -997,11 +997,11 @@
             }
           ],
           "passed": true,
-          "elapsed_ms": 0.55868,
+          "elapsed_ms": 0.63124,
           "baseline": {
             "actual": [],
             "passed": false,
-            "elapsed_ms": 13.05482,
+            "elapsed_ms": 14.95922,
             "method": "Restart on fresh ephemeral storage and request the same cursor."
           }
         },
@@ -1030,7 +1030,7 @@
             }
           ],
           "passed": true,
-          "elapsed_ms": 0.36511
+          "elapsed_ms": 0.25185
         },
         {
           "name": "caught up",
@@ -1040,7 +1040,7 @@
           "expected": [],
           "actual": [],
           "passed": true,
-          "elapsed_ms": 0.42111
+          "elapsed_ms": 0.2775
         },
         {
           "name": "page boundary",
@@ -1055,7 +1055,7 @@
             1
           ],
           "passed": true,
-          "elapsed_ms": 0.36794
+          "elapsed_ms": 0.20143
         }
       ],
       "title": "Mobile state and event delivery",
@@ -1076,7 +1076,7 @@
           "expected": -32600,
           "actual": -32600,
           "passed": true,
-          "elapsed_ms": 0.13879
+          "elapsed_ms": 0.03426
         },
         {
           "name": "read public policy",
@@ -1086,11 +1086,11 @@
           "expected": "P1 incidents require on-call triage.",
           "actual": "P1 incidents require on-call triage.",
           "passed": true,
-          "elapsed_ms": 0.00702,
+          "elapsed_ms": 0.09935,
           "baseline": {
             "actual": -32601,
             "passed": false,
-            "elapsed_ms": 0.00558,
+            "elapsed_ms": 0.00632,
             "method": "Negotiate the same MCP version with the tools-only session and request the same resource URI."
           }
         },
@@ -1102,7 +1102,7 @@
           "expected": -32602,
           "actual": -32602,
           "passed": true,
-          "elapsed_ms": 0.00399
+          "elapsed_ms": 0.00337
         },
         {
           "name": "render prompt",
@@ -1115,7 +1115,7 @@
           "expected": "Summarize ticket: P1-42",
           "actual": "Summarize ticket: P1-42",
           "passed": true,
-          "elapsed_ms": 0.00847
+          "elapsed_ms": 0.00587
         }
       ],
       "title": "Tool, resource and prompt adapters",
@@ -1136,11 +1136,11 @@
           "expected": "P1 draft. Page the on-call engineer and open the incident channel.",
           "actual": "P1 draft. Page the on-call engineer and open the incident channel.",
           "passed": true,
-          "elapsed_ms": 0.04644,
+          "elapsed_ms": 0.03683,
           "baseline": {
             "actual": "P1 draft. Page the on-call engineer and open the incident channel.",
             "passed": true,
-            "elapsed_ms": 0.00482,
+            "elapsed_ms": 0.00372,
             "method": "Send the same severity directly to the in-process specialist, omitting the JSON-RPC adapter."
           }
         },
@@ -1152,7 +1152,7 @@
           "expected": -32602,
           "actual": -32602,
           "passed": true,
-          "elapsed_ms": 0.01663
+          "elapsed_ms": 0.01298
         },
         {
           "name": "invalid message ID",
@@ -1162,7 +1162,7 @@
           "expected": -32602,
           "actual": -32602,
           "passed": true,
-          "elapsed_ms": 0.00414
+          "elapsed_ms": 0.00379
         }
       ],
       "title": "Agent-to-agent delegation",
@@ -1189,7 +1189,7 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "elapsed_ms": 0.08745
+          "elapsed_ms": 0.04802
         },
         {
           "name": "reject changed contents",
@@ -1199,7 +1199,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "elapsed_ms": 0.03096
+          "elapsed_ms": 0.01554
         },
         {
           "name": "reject different audience",
@@ -1209,7 +1209,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "elapsed_ms": 0.04169
+          "elapsed_ms": 0.02569
         },
         {
           "name": "reject at expiry",
@@ -1219,7 +1219,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "elapsed_ms": 0.01443
+          "elapsed_ms": 0.00851
         },
         {
           "name": "revoked issuer",
@@ -1230,11 +1230,11 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "elapsed_ms": 0.00141,
+          "elapsed_ms": 0.00096,
           "baseline": {
             "actual": true,
             "passed": false,
-            "elapsed_ms": 0.01623,
+            "elapsed_ms": 0.00888,
             "method": "Verify against a snapshot of the same registry taken immediately before issuer revocation."
           }
         }
@@ -1261,11 +1261,11 @@
           "expected": "<article><h2>A &amp; B</h2><ul><li>&lt;review&gt;</li></ul></article>",
           "actual": "<article><h2>A &amp; B</h2><ul><li>&lt;review&gt;</li></ul></article>",
           "passed": true,
-          "elapsed_ms": 0.01504,
+          "elapsed_ms": 0.00992,
           "baseline": {
             "actual": "A &amp; B\n&lt;review&gt;",
             "passed": false,
-            "elapsed_ms": 0.00263,
+            "elapsed_ms": 0.00188,
             "method": "Render the same strings as escaped plain text with no article, heading, or list markup."
           }
         },
@@ -1285,7 +1285,7 @@
             "error": "unsupported card"
           },
           "passed": true,
-          "elapsed_ms": 0.006
+          "elapsed_ms": 0.00419
         },
         {
           "name": "oversized item list",
@@ -1299,7 +1299,7 @@
             "error": "invalid card content"
           },
           "passed": true,
-          "elapsed_ms": 0.00497
+          "elapsed_ms": 0.0037
         }
       ],
       "title": "Rendered agent interfaces",
@@ -1324,7 +1324,7 @@
             "error": "recording consent required"
           },
           "passed": true,
-          "elapsed_ms": 0.00463
+          "elapsed_ms": 0.00284
         },
         {
           "name": "measure PCM and advance cursor",
@@ -1347,7 +1347,7 @@
             "next_sequence": 1
           },
           "passed": true,
-          "elapsed_ms": 0.05464
+          "elapsed_ms": 0.03032
         },
         {
           "name": "duplicate sequence",
@@ -1361,7 +1361,7 @@
             "error": "stale or out-of-order frame"
           },
           "passed": true,
-          "elapsed_ms": 0.00342,
+          "elapsed_ms": 0.00222,
           "baseline": {
             "actual": {
               "milliseconds": 20,
@@ -1369,7 +1369,7 @@
               "next_sequence": 1
             },
             "passed": false,
-            "elapsed_ms": 0.03432,
+            "elapsed_ms": 0.02,
             "method": "Receive each consented synthetic frame as its own recording with a fresh sequence cursor."
           }
         },
@@ -1385,7 +1385,7 @@
             "error": "session inactive"
           },
           "passed": true,
-          "elapsed_ms": 0.00227
+          "elapsed_ms": 0.00132
         },
         {
           "name": "prior epoch rejected",
@@ -1400,7 +1400,7 @@
             "error": "stale or out-of-order frame"
           },
           "passed": true,
-          "elapsed_ms": 0.00201
+          "elapsed_ms": 0.00116
         }
       ],
       "title": "Realtime voice and media sessions",
@@ -1421,11 +1421,11 @@
           "expected": "billing",
           "actual": "billing",
           "passed": true,
-          "elapsed_ms": 0.4249,
+          "elapsed_ms": 0.31029,
           "baseline": {
             "actual": "abstain",
             "passed": false,
-            "elapsed_ms": 0.01109,
+            "elapsed_ms": 0.00729,
             "method": "Route the same ticket with the offline exact-label keyword classifier."
           }
         },
@@ -1450,7 +1450,7 @@
             "version": 1
           },
           "passed": true,
-          "elapsed_ms": 3.10949
+          "elapsed_ms": 4.26029
         },
         {
           "name": "stale edit conflict",
@@ -1467,7 +1467,7 @@
             "version": 1
           },
           "passed": true,
-          "elapsed_ms": 0.67743
+          "elapsed_ms": 0.96787
         },
         {
           "name": "independent tenant version",
@@ -1488,7 +1488,7 @@
             "version": 1
           },
           "passed": true,
-          "elapsed_ms": 4.89177
+          "elapsed_ms": 3.59924
         }
       ],
       "title": "Edge inference and offline changes",
@@ -1510,11 +1510,11 @@
           "expected": "USD 0.30",
           "actual": "USD 0.30",
           "passed": true,
-          "elapsed_ms": 0.28782,
+          "elapsed_ms": 0.28957,
           "baseline": {
             "actual": "USD 0.30",
             "passed": true,
-            "elapsed_ms": 0.03794,
+            "elapsed_ms": 0.01191,
             "method": "Call the same bounded decimal estimator directly without constructing or dispatching a JSON-RPC request."
           }
         },
@@ -1527,7 +1527,7 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "elapsed_ms": 0.01188
+          "elapsed_ms": 0.01197
         },
         {
           "name": "unexpected input",
@@ -1539,7 +1539,7 @@
           "expected": -32602,
           "actual": -32602,
           "passed": true,
-          "elapsed_ms": 0.00568
+          "elapsed_ms": 0.00443
         }
       ],
       "title": "Typed and constrained tool interface",
@@ -1561,7 +1561,7 @@
           "expected": "credential_unavailable",
           "actual": "credential_unavailable",
           "passed": true,
-          "elapsed_ms": 3.06446
+          "elapsed_ms": 2.48012
         },
         {
           "name": "accepted credential",
@@ -1572,7 +1572,7 @@
           "expected": "previewed",
           "actual": "previewed",
           "passed": true,
-          "elapsed_ms": 6.55023
+          "elapsed_ms": 4.42061
         },
         {
           "name": "revoked before dispatch",
@@ -1583,11 +1583,11 @@
           "expected": "denied",
           "actual": "denied",
           "passed": true,
-          "elapsed_ms": 5.7719,
+          "elapsed_ms": 5.08483,
           "baseline": {
             "actual": "previewed",
             "passed": false,
-            "elapsed_ms": 7.4262,
+            "elapsed_ms": 4.38171,
             "method": "Drain an equivalent local preview queue whose replica did not receive the revocation."
           }
         }
@@ -1620,7 +1620,7 @@
           "expected": 20,
           "actual": 20,
           "passed": true,
-          "elapsed_ms": 0.01157
+          "elapsed_ms": 0.013
         },
         {
           "name": "step limit",
@@ -1645,11 +1645,11 @@
             "error": "instruction budget exceeded"
           },
           "passed": true,
-          "elapsed_ms": 0.00569,
+          "elapsed_ms": 0.00492,
           "baseline": {
             "actual": 20,
             "passed": false,
-            "elapsed_ms": 0.006,
+            "elapsed_ms": 0.0039,
             "method": "Run the identical finite multiplication in the same interpreter with a budget of three steps."
           }
         },
@@ -1667,7 +1667,7 @@
             "error": "invalid opcode or stack"
           },
           "passed": true,
-          "elapsed_ms": 0.00296
+          "elapsed_ms": 0.00238
         },
         {
           "name": "magnitude limit",
@@ -1691,7 +1691,7 @@
             "error": "invalid result"
           },
           "passed": true,
-          "elapsed_ms": 0.00766
+          "elapsed_ms": 0.00534
         }
       ],
       "title": "Untrusted code and computer-use sandbox",
@@ -1721,11 +1721,11 @@
           "expected": "rollback_plan",
           "actual": "rollback_plan",
           "passed": true,
-          "elapsed_ms": 0.10626,
+          "elapsed_ms": 0.09343,
           "baseline": {
             "actual": "rollback_plan",
             "passed": true,
-            "elapsed_ms": 0.04304,
+            "elapsed_ms": 0.01391,
             "method": "Invoke the same built-in dry-run skill directly without loading a package manifest."
           }
         },
@@ -1742,7 +1742,7 @@
             "error": "package changed"
           },
           "passed": true,
-          "elapsed_ms": 0.01927
+          "elapsed_ms": 0.01973
         },
         {
           "name": "reviewed digest still needs allowed rights",
@@ -1758,7 +1758,7 @@
             "error": "package exceeds policy"
           },
           "passed": true,
-          "elapsed_ms": 0.09996
+          "elapsed_ms": 0.02046
         }
       ],
       "title": "Reusable skill packaging and distribution",
@@ -1780,7 +1780,7 @@
           "expected": "denied",
           "actual": "denied",
           "passed": true,
-          "elapsed_ms": 0.54192
+          "elapsed_ms": 0.24207
         },
         {
           "name": "wrong tenant",
@@ -1794,7 +1794,7 @@
           "expected": "denied",
           "actual": "denied",
           "passed": true,
-          "elapsed_ms": 0.57543
+          "elapsed_ms": 0.16395
         },
         {
           "name": "changed amount",
@@ -1804,7 +1804,7 @@
           "expected": "denied",
           "actual": "denied",
           "passed": true,
-          "elapsed_ms": 0.47521
+          "elapsed_ms": 0.18941
         },
         {
           "name": "approved terms",
@@ -1816,7 +1816,7 @@
           "expected": "simulated_receipt",
           "actual": "simulated_receipt",
           "passed": true,
-          "elapsed_ms": 5.0
+          "elapsed_ms": 2.02362
         },
         {
           "name": "same intent after reopening",
@@ -1826,11 +1826,11 @@
           "expected": "already_recorded",
           "actual": "already_recorded",
           "passed": true,
-          "elapsed_ms": 0.54161,
+          "elapsed_ms": 0.48635,
           "baseline": {
             "actual": "simulated_receipt",
             "passed": false,
-            "elapsed_ms": 10.48109,
+            "elapsed_ms": 6.93932,
             "method": "Retry the same approved synthetic order after reopening but generate a new nonce for its approval."
           }
         },
@@ -1843,7 +1843,7 @@
           "expected": "expired",
           "actual": "expired",
           "passed": true,
-          "elapsed_ms": 0.44368
+          "elapsed_ms": 0.30022
         }
       ],
       "title": "Agent purchases and payment authorization",
@@ -2196,11 +2196,193 @@
           "name": "Rank query 10",
           "input": "How do I reclaim an overpayment?",
           "expected": "refund",
-          "actual": null,
-          "passed": false,
+          "actual": "refund",
+          "passed": true,
           "baseline": {
             "actual": null,
             "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 11",
+          "input": "I paid twice. Can I get the extra payment returned?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": "proof",
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 12",
+          "input": "How do we recover funds paid in excess?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 13",
+          "input": "I was overcharged. Can I get the difference back?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": "noise",
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 14",
+          "input": "Can somebody reimburse my accidental overpayment?",
+          "expected": "refund",
+          "actual": "refund",
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": false,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 15",
+          "input": "Which handbook does the duty engineer follow?",
+          "expected": "duty",
+          "actual": "duty",
+          "passed": true,
+          "baseline": {
+            "actual": "duty",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 16",
+          "input": "I need proof of purchase for my order.",
+          "expected": "proof",
+          "actual": "proof",
+          "passed": true,
+          "baseline": {
+            "actual": "proof",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 17",
+          "input": "Where does a money order go?",
+          "expected": "noise",
+          "actual": "noise",
+          "passed": true,
+          "baseline": {
+            "actual": "noise",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 18",
+          "input": "Does Indigo prescribe anything specific?",
+          "expected": "duty",
+          "actual": "duty",
+          "passed": true,
+          "baseline": {
+            "actual": "duty",
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 19",
+          "input": "Overpayments?",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 20",
+          "input": "Recover what exactly?",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 21",
+          "input": "How can I prevent an overpayment?",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 22",
+          "input": "Can I reclaim a missing suitcase?",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 23",
+          "input": "Which paint should I choose?",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
+            "method": "Lexical only"
+          },
+          "gate": false
+        },
+        {
+          "name": "Rank query 24",
+          "input": "Why are pulsars periodic?",
+          "expected": null,
+          "actual": null,
+          "passed": true,
+          "baseline": {
+            "actual": null,
+            "passed": true,
             "method": "Lexical only"
           },
           "gate": false
@@ -3302,7 +3484,7 @@
         {
           "name": "Same-runtime price sensitivity",
           "input": {
-            "seconds": 0.017218705001141643,
+            "seconds": 0.007603093999932753,
             "CPU_rate_USD_per_hour": 0.05,
             "hypothetical_GPU_rate_USD_per_hour": 0.8,
             "assumption": "identical elapsed time"
@@ -3311,9 +3493,9 @@
           "actual": 16.0,
           "passed": true,
           "measurements": {
-            "actual_host_wall_ms": 17.218705001141643,
-            "CPU_scenario_USD": 2.391486805714117e-07,
-            "hypothetical_GPU_scenario_USD": 3.826378889142587e-06
+            "actual_host_wall_ms": 7.603093999932753,
+            "CPU_scenario_USD": 1.0559852777684378e-07,
+            "hypothetical_GPU_scenario_USD": 1.6895764444295005e-06
           }
         },
         {
@@ -4175,7 +4357,7 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "latency_ms": 0.3526
+          "latency_ms": 0.3186
         },
         {
           "name": "Scope mismatch",
@@ -4183,11 +4365,11 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.244,
+          "latency_ms": 0.2522,
           "baseline": {
             "actual": true,
             "passed": false,
-            "duration_ms": 0.2598,
+            "duration_ms": 0.2699,
             "method": "Workspace membership alone grants access to every resource."
           }
         },
@@ -4197,7 +4379,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.2559
+          "latency_ms": 0.2293
         },
         {
           "name": "Expired grant",
@@ -4205,7 +4387,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.2162
+          "latency_ms": 0.2205
         },
         {
           "name": "Tenant collision",
@@ -4213,7 +4395,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.2136
+          "latency_ms": 0.2817
         }
       ],
       "method": "Mint a scoped capability, then check target, principal, time and audience against current membership.",
@@ -4238,7 +4420,7 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "latency_ms": 0.0305
+          "latency_ms": 0.0351
         },
         {
           "name": "Modified policy",
@@ -4246,11 +4428,11 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.0178,
+          "latency_ms": 0.021,
           "baseline": {
             "actual": true,
             "passed": false,
-            "duration_ms": 0.0031,
+            "duration_ms": 0.0024,
             "method": "Compare artifact names alone, without checking their contents."
           }
         },
@@ -4260,7 +4442,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.0128
+          "latency_ms": 0.0156
         },
         {
           "name": "Dropped model",
@@ -4268,7 +4450,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.0133
+          "latency_ms": 0.0151
         }
       ],
       "method": "Verify a tenant-bound HMAC of a versioned artifact inventory and content digests.",
@@ -4297,14 +4479,14 @@
             "assignee": "lee"
           },
           "passed": true,
-          "latency_ms": 3.3044,
+          "latency_ms": 2.4033,
           "baseline": {
             "actual": {
               "priority": "review",
               "assignee": "lee"
             },
             "passed": false,
-            "duration_ms": 0.0025,
+            "duration_ms": 0.0017,
             "method": "Route by likelihood alone, ignoring asset impact."
           }
         },
@@ -4323,7 +4505,7 @@
             "assignee": "lee"
           },
           "passed": true,
-          "latency_ms": 2.9806
+          "latency_ms": 2.7132
         },
         {
           "name": "Unknown asset",
@@ -4335,7 +4517,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.3308
+          "latency_ms": 0.3554
         },
         {
           "name": "Non-assignee resolution",
@@ -4343,7 +4525,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.2553
+          "latency_ms": 0.2589
         },
         {
           "name": "Assignee resolution",
@@ -4351,7 +4533,7 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "latency_ms": 7.4602
+          "latency_ms": 5.0741
         }
       ],
       "method": "Use the local asset inventory to route risk by impact × likelihood and enforce the assigned responder at resolution.",
@@ -4374,7 +4556,7 @@
           "expected": 60,
           "actual": 60,
           "passed": true,
-          "latency_ms": 3.1088
+          "latency_ms": 2.9577
         },
         {
           "name": "Linked decision cost",
@@ -4387,7 +4569,7 @@
           "expected": 21,
           "actual": 21,
           "passed": true,
-          "latency_ms": 2.5684
+          "latency_ms": 2.4514
         },
         {
           "name": "Idempotent decision replay",
@@ -4395,11 +4577,11 @@
           "expected": 81,
           "actual": 81,
           "passed": true,
-          "latency_ms": 0.9025,
+          "latency_ms": 0.773,
           "baseline": {
             "actual": 102,
             "passed": false,
-            "duration_ms": 0.0048,
+            "duration_ms": 0.0049,
             "method": "Sum all three events without deduplicating retry IDs."
           }
         },
@@ -4413,7 +4595,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.2462
+          "latency_ms": 0.3783
         },
         {
           "name": "Missing trace parent",
@@ -4425,7 +4607,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.2085
+          "latency_ms": 0.2487
         }
       ],
       "method": "Record typed usage events and parent trace IDs, then charge the supplied integer micro-USD tariffs exactly once.",
@@ -4444,7 +4626,7 @@
           "expected": true,
           "actual": true,
           "passed": true,
-          "latency_ms": 2.0449
+          "latency_ms": 2.0394
         },
         {
           "name": "Incorrect external digest",
@@ -4452,7 +4634,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 1.1377
+          "latency_ms": 1.6012
         },
         {
           "name": "Quiesced paired recovery",
@@ -4468,7 +4650,7 @@
             "Leeds"
           ],
           "passed": true,
-          "latency_ms": 19.8728,
+          "latency_ms": 20.9896,
           "baseline": {
             "actual": [
               0,
@@ -4476,7 +4658,7 @@
               "Leeds"
             ],
             "passed": false,
-            "duration_ms": 0.686,
+            "duration_ms": 1.0418,
             "method": "Read the application snapshot without replaying later tombstones."
           }
         },
@@ -4490,7 +4672,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.1274
+          "latency_ms": 0.1052
         }
       ],
       "method": "Back up the actual app DB, journal an erasure and exercise a paired governance/data restoration to a fresh file.",
@@ -4509,7 +4691,7 @@
           "expected": "open",
           "actual": "open",
           "passed": true,
-          "latency_ms": 3.6657
+          "latency_ms": 4.2509
         },
         {
           "name": "Independent review authority",
@@ -4521,7 +4703,7 @@
             "error": "PermissionError"
           },
           "passed": true,
-          "latency_ms": 0.2527
+          "latency_ms": 0.2904
         },
         {
           "name": "Human resolution receipt",
@@ -4537,7 +4719,7 @@
             64
           ],
           "passed": true,
-          "latency_ms": 4.7994,
+          "latency_ms": 2.9839,
           "baseline": {
             "actual": [
               "open",
@@ -4545,7 +4727,7 @@
               0
             ],
             "passed": false,
-            "duration_ms": 0.2211,
+            "duration_ms": 0.3096,
             "method": "Read the same appeal immediately before review, with no correction applied."
           }
         },
@@ -4559,7 +4741,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.2281
+          "latency_ms": 0.2626
         }
       ],
       "method": "Submit an appeal, exercise reviewer authorization, and read a stable, machine-readable resolution receipt.",
@@ -4584,14 +4766,14 @@
             "admitted": false
           },
           "passed": true,
-          "latency_ms": 9.507,
+          "latency_ms": 9.5889,
           "baseline": {
             "actual": {
               "memory": "Riga",
               "admitted": true
             },
             "passed": false,
-            "duration_ms": 4.1795,
+            "duration_ms": 2.5951,
             "method": "Read and admit the same subject immediately before closure."
           }
         },
@@ -4607,7 +4789,7 @@
             "admitted": false
           },
           "passed": true,
-          "latency_ms": 1.5721
+          "latency_ms": 1.4154
         },
         {
           "name": "Erased appeal",
@@ -4619,7 +4801,7 @@
             "error": "KeyError"
           },
           "passed": true,
-          "latency_ms": 0.1925
+          "latency_ms": 0.2158
         },
         {
           "name": "Prevent reuse",
@@ -4631,7 +4813,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.2345
+          "latency_ms": 0.2314
         },
         {
           "name": "Neighbor retained",
@@ -4639,7 +4821,7 @@
           "expected": "Leeds",
           "actual": "Leeds",
           "passed": true,
-          "latency_ms": 0.279
+          "latency_ms": 0.3437
         }
       ],
       "method": "Retire an identity in the lab ledger, delete its scoped appeal and propagate erasure through the existing governance and store.",
@@ -4662,7 +4844,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.2448
+          "latency_ms": 0.3856
         },
         {
           "name": "Transfer active ownership",
@@ -4670,7 +4852,7 @@
           "expected": 2,
           "actual": 2,
           "passed": true,
-          "latency_ms": 2.9422
+          "latency_ms": 3.1099
         },
         {
           "name": "Former owner",
@@ -4682,7 +4864,7 @@
             "error": "PermissionError"
           },
           "passed": true,
-          "latency_ms": 0.3304
+          "latency_ms": 0.2674
         },
         {
           "name": "Prior delegation invalidated",
@@ -4690,7 +4872,7 @@
           "expected": false,
           "actual": false,
           "passed": true,
-          "latency_ms": 0.3495
+          "latency_ms": 0.1977
         },
         {
           "name": "Current owner survives reopen",
@@ -4698,7 +4880,7 @@
           "expected": "lee",
           "actual": "lee",
           "passed": true,
-          "latency_ms": 0.7752,
+          "latency_ms": 0.6651,
           "baseline": {
             "actual": "alice",
             "passed": false,
@@ -4729,7 +4911,7 @@
             null
           ],
           "passed": true,
-          "latency_ms": 109.0928
+          "latency_ms": 108.3193
         },
         {
           "name": "Corrupt digest",
@@ -4741,7 +4923,7 @@
             "error": "ValueError"
           },
           "passed": true,
-          "latency_ms": 0.1629
+          "latency_ms": 0.2162
         },
         {
           "name": "No remaining dependents",
@@ -4757,7 +4939,7 @@
           "expected": "ready_for_owner_review",
           "actual": "ready_for_owner_review",
           "passed": true,
-          "latency_ms": 0.0484
+          "latency_ms": 0.0591
         },
         {
           "name": "Live routes remain",
@@ -4777,7 +4959,7 @@
             "active_routes"
           ],
           "passed": true,
-          "latency_ms": 0.0184,
+          "latency_ms": 0.0196,
           "baseline": {
             "actual": [],
             "passed": false,
@@ -4812,7 +4994,7 @@
             "ticket"
           ],
           "passed": true,
-          "latency_ms": 0.3342,
+          "latency_ms": 0.2972,
           "baseline": {
             "actual": [
               "disputed",
@@ -4823,7 +5005,7 @@
               "ticket"
             ],
             "passed": false,
-            "duration_ms": 0.3411,
+            "duration_ms": 0.2901,
             "method": "Render the default operator view for every audience."
           }
         },
@@ -4847,7 +5029,7 @@
             "ticket"
           ],
           "passed": true,
-          "latency_ms": 0.2053
+          "latency_ms": 0.2139
         },
         {
           "name": "Unrelated member",
@@ -4859,7 +5041,7 @@
             "error": "KeyError"
           },
           "passed": true,
-          "latency_ms": 0.2006
+          "latency_ms": 0.2099
         },
         {
           "name": "Cross-tenant collision",
@@ -4871,7 +5053,7 @@
             "error": "KeyError"
           },
           "passed": true,
-          "latency_ms": 0.2301
+          "latency_ms": 0.2267
         }
       ],
       "method": "Render fixed, audience-specific field projections from the same resolution row; compare exact keys and denied reads.",
@@ -4890,7 +5072,7 @@
         {
           "name": "Power sensitivity",
           "input": {
-            "measured_wall_seconds": 0.017218705001141643,
+            "measured_wall_seconds": 0.007603093999932753,
             "accepted_sequences": 120,
             "assumed_watts": [
               15,
@@ -4903,8 +5085,8 @@
           "actual": 2.0,
           "passed": true,
           "measurements": {
-            "modeled_g_per_accepted": 2.152338125142705e-07,
-            "modeled_kWh": 8.609352500570821e-08
+            "modeled_g_per_accepted": 9.503867499915942e-08,
+            "modeled_kWh": 3.8015469999663765e-08
           }
         },
         {

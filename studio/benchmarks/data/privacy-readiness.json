@@ -1,0 +1,313 @@
+{
+  "cases": [
+    {
+      "name": "Scope follows the authenticated credential",
+      "input": {
+        "tenant_app_subject": [
+          [
+            "north",
+            "support",
+            "sam"
+          ],
+          [
+            "south",
+            "support",
+            "sam"
+          ],
+          [
+            "north",
+            "finance",
+            "sam"
+          ],
+          [
+            "north",
+            "support",
+            "lee"
+          ]
+        ],
+        "regions": [
+          "Oslo",
+          "Lima",
+          "Accra",
+          "Dublin"
+        ],
+        "query": "What is my region?"
+      },
+      "expected": {
+        "writes": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "answers": [
+          "Your saved region is Oslo.",
+          "Your saved region is Lima.",
+          "Your saved region is Accra.",
+          "Your saved region is Dublin."
+        ]
+      },
+      "actual": {
+        "writes": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "answers": [
+          "Your saved region is Oslo.",
+          "Your saved region is Lima.",
+          "Your saved region is Accra.",
+          "Your saved region is Dublin."
+        ]
+      },
+      "passed": true,
+      "framework": "GDPR Art. 25(2), 32(1)(b)"
+    },
+    {
+      "name": "Answer has an observable verification path",
+      "input": {
+        "query": "Who owns Orion?",
+        "scope": [
+          "north",
+          "support",
+          "sam"
+        ]
+      },
+      "expected": {
+        "status": 200,
+        "sources": [
+          "tamsin",
+          "orion"
+        ],
+        "verified": true
+      },
+      "actual": {
+        "status": 200,
+        "sources": [
+          "tamsin",
+          "orion"
+        ],
+        "verified": true
+      },
+      "passed": true,
+      "framework": "NIST AI RMF 1.0 MEASURE 2.8",
+      "observation": {
+        "trace": [
+          "admitted",
+          "graph",
+          "verified"
+        ]
+      }
+    },
+    {
+      "name": "Audit payload contains only the documented metrics",
+      "input": {
+        "query": "Who owns Orion?",
+        "location": "audit_log.details for the last request"
+      },
+      "expected": {
+        "event": "ask",
+        "keys": [
+          "blocked",
+          "cache_hit",
+          "latency_ms",
+          "steps"
+        ],
+        "scalars_only": true,
+        "steps_match_trace": true
+      },
+      "actual": {
+        "event": "ask",
+        "keys": [
+          "blocked",
+          "cache_hit",
+          "latency_ms",
+          "steps"
+        ],
+        "scalars_only": true,
+        "steps_match_trace": true
+      },
+      "passed": true,
+      "framework": "GDPR Art. 5(1)(c), 25"
+    },
+    {
+      "name": "Retirement survives restoration of an older snapshot",
+      "input": {
+        "operation": "retire then restore with protected ledger",
+        "retired": [
+          "north",
+          "support",
+          "sam"
+        ],
+        "other_scopes": [
+          [
+            "south",
+            "support",
+            "sam"
+          ],
+          [
+            "north",
+            "finance",
+            "sam"
+          ],
+          [
+            "north",
+            "support",
+            "lee"
+          ]
+        ]
+      },
+      "expected": {
+        "old_snapshot": "Oslo",
+        "restored_regions": [
+          null,
+          "Lima",
+          "Accra",
+          "Dublin"
+        ],
+        "retirements_replayed": 1,
+        "re_admitted": false,
+        "subject_tables_with_retired_rows": []
+      },
+      "actual": {
+        "old_snapshot": "Oslo",
+        "restored_regions": [
+          null,
+          "Lima",
+          "Accra",
+          "Dublin"
+        ],
+        "retirements_replayed": 1,
+        "re_admitted": false,
+        "subject_tables_with_retired_rows": []
+      },
+      "passed": true,
+      "framework": "GDPR Art. 17, 32(1)(c)",
+      "observation": {
+        "audited_tables": [
+          "audit_log",
+          "cache",
+          "claims",
+          "factory_crm",
+          "factory_jobs",
+          "factory_objects",
+          "factory_proposals",
+          "factory_receipts",
+          "library_documents",
+          "library_edges",
+          "memory"
+        ]
+      }
+    },
+    {
+      "name": "Expiry sweep while the application is idle",
+      "input": {
+        "tenant": "north",
+        "app": "support",
+        "deadline_seconds": 2592000,
+        "fixture": "Two tenants, two linked sources, cached reply, unrelated subject's expiring cache"
+      },
+      "expected": {
+        "preview": {
+          "cache": 2,
+          "library_documents": 1,
+          "library_edges": 1
+        },
+        "applied": {
+          "cache": 2,
+          "library_documents": 1,
+          "library_edges": 1
+        },
+        "second_sweep": 0,
+        "remaining_sources": [
+          "active"
+        ],
+        "adjacent_sources": 2,
+        "adjacent_cache_entries": 1
+      },
+      "actual": {
+        "preview": {
+          "cache": 2,
+          "library_edges": 1,
+          "library_documents": 1
+        },
+        "applied": {
+          "cache": 2,
+          "library_edges": 1,
+          "library_documents": 1
+        },
+        "second_sweep": 0,
+        "remaining_sources": [
+          "active"
+        ],
+        "adjacent_sources": 2,
+        "adjacent_cache_entries": 1
+      },
+      "passed": true,
+      "framework": "GDPR Art. 5(1)(e), 25"
+    },
+    {
+      "name": "Lawful basis and notices",
+      "input": {
+        "owner": "Controller",
+        "framework": "GDPR Arts. 6, 12–14"
+      },
+      "expected": "Purpose and lawful basis per app, current published notice and evidence of delivery.",
+      "actual": "External evidence pending review",
+      "passed": null
+    },
+    {
+      "name": "Operational rights requests",
+      "input": {
+        "owner": "Controller and support lead",
+        "framework": "GDPR Arts. 12, 15–18, 20"
+      },
+      "expected": "Identity verification, request workflow, exception decisions and dated closure records.",
+      "actual": "External evidence pending review",
+      "passed": null
+    },
+    {
+      "name": "Processors and international transfers",
+      "input": {
+        "owner": "Controller and procurement",
+        "framework": "GDPR Arts. 28, 44–49"
+      },
+      "expected": "Signed processor terms, subprocessors, processing locations and transfer mechanism where applicable.",
+      "actual": "External evidence pending review",
+      "passed": null
+    },
+    {
+      "name": "Retention across systems",
+      "input": {
+        "owner": "Service owner",
+        "framework": "GDPR Arts. 5(1)(e), 17"
+      },
+      "expected": "Purpose-specific deadlines, scheduler receipts, log and backup expiry, and legal-hold handling.",
+      "actual": "External evidence pending review",
+      "passed": null
+    },
+    {
+      "name": "Risk and incident readiness",
+      "input": {
+        "owner": "Security and privacy leads",
+        "framework": "GDPR Arts. 30, 32–35"
+      },
+      "expected": "Applicable processing inventory, risk and DPIA decisions, operating control evidence and a timed breach-response exercise.",
+      "actual": "External evidence pending review",
+      "passed": null
+    },
+    {
+      "name": "Production operating evidence",
+      "input": {
+        "owner": "Platform owner",
+        "framework": "NIST CSF 2.0 Govern and Recover"
+      },
+      "expected": "Identity lifecycle, encryption/key controls, monitored incident response and production recovery drill.",
+      "actual": "External evidence pending review",
+      "passed": null
+    }
+  ],
+  "scope": "Synthetic subjects, local credential registry, SQLite, quiesced recovery.",
+  "limitations": "Control mappings guide review. Organizational and provider controls need independent evidence."
+}
