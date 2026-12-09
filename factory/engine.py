@@ -54,6 +54,19 @@ def _extract(question, hits, catalog):
     if not hits:
         return None
     hit = hits[0]
+    # A primary contact or an unconditional rule is insufficient evidence for
+    # a substitute, exception or conditional policy. Preserve abstention even
+    # when the retriever found the right entity or a graph neighbor.
+    text = hit["text"].casefold()
+    words = set(re.findall(r"\w+", text))
+    qualifiers = {"deputy", "substitute", "alternate", "backup", "secondary", "replacement"}
+    if (set(re.findall(r"\w+", question.casefold())) & qualifiers) - words:
+        return None
+    condition = re.search(r"\S\s+\b(?:when|if|unless|while|during|except)\s+(.+)", question, re.I)
+    if condition:
+        conditions = set(re.findall(r"\w+", condition[1].casefold())) - _IGNORE
+        if conditions - words:
+            return None
     if hit["method"] == "graph":
         if hit.get("via") not in {x["id"] for x in hits}:
             return None
@@ -149,7 +162,7 @@ class Engine:
         overlay = self.library.snapshot(*scope) if features.rag else {"documents": [], "edges": [], "revision": "off"}
         docs = self.docs + overlay["documents"]
         records = {doc["id"]: doc for doc in docs}
-        material = ["extractive-v1", self.revision, overlay["revision"], asdict(features), prompt.casefold()]
+        material = ["extractive-v2", self.revision, overlay["revision"], asdict(features), prompt.casefold()]
         key = sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()
         cached = self.store.get_cache(*scope, key) if features.cache else None
         if cached is not None:

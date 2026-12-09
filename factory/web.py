@@ -72,10 +72,17 @@ def read_registry(path):
 class Service:
     def __init__(self, db_path, token, tenant, app_id):
         registry = os.getenv("FACTORY_PRINCIPALS_FILE")
+        identity_file = os.getenv("FACTORY_IDENTITY_FILE")
+        self.identity = None
+        if identity_file is not None:
+            if not identity_file or registry is not None or token or os.getenv("FACTORY_API_TOKEN"):
+                raise ValueError("JWT identity requires one identity file and no legacy credentials.")
+            from .identity import IdentityVerifier
+            self.identity = IdentityVerifier(identity_file)
         self.registry = Path(registry) if registry else None
         if self.registry:
             read_registry(self.registry)
-        elif not isinstance(token, str) or not re.fullmatch(r"[!-~]{16,512}", token):
+        elif self.identity is None and (not isinstance(token, str) or not re.fullmatch(r"[!-~]{16,512}", token)):
             raise ValueError("Set FACTORY_API_TOKEN to a random secret of 16–512 printable ASCII characters.")
         from .engine import Engine, Features, from_manifest
         from .governance import Governance
@@ -85,7 +92,7 @@ class Service:
         self.features = from_manifest(manifest) if manifest else Features()
         self.engine = Engine(db_path)
         self.governance = Governance(str(db_path) + ".governance.sqlite")
-        self.auth = ("Bearer " + token).encode() if self.registry is None else b""
+        self.auth = ("Bearer " + token).encode() if self.registry is None and self.identity is None else b""
         self.operator = Principal(tenant, app_id, "operator", "operator")
         self.jobs = threading.BoundedSemaphore(4)
         self.ui = Path(__file__).with_name("ui.html").read_bytes()
@@ -105,6 +112,9 @@ class Service:
         if len(credentials) != 1:
             return None
         supplied = credentials[0]
+        if self.identity is not None:
+            mapped = self.identity.resolve(supplied)
+            return Principal(**mapped) if mapped is not None else None
         if self.registry is None:
             return self.operator if hmac.compare_digest(supplied, self.auth) else None
         if not re.fullmatch(rb"Bearer [!-~]{16,512}", supplied):

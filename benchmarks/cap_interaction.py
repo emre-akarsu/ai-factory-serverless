@@ -11,6 +11,7 @@ from uuid import UUID
 from unittest.mock import patch
 import os
 
+from benchmarks.profile_meter import finish_panel
 from connector_worker import Worker
 from factory.actions import _estimate, delegate, invoke, mcp_rpc
 from factory.decisions import Ticket, literal_baseline
@@ -37,6 +38,8 @@ def _observe(call):
 def run():
     panels=[]
     def panel(i,method,lim,impl):
+        if panels:
+            finish_panel(panels[-1]["id"])
         doc={"id":i,"method":method,"limitations":lim,"implementation":impl,"cases":[]}
         panels.append(doc)
         def check(name, inputs, expected, call, *, baseline=None, method=None):
@@ -259,4 +262,5 @@ def run():
            method="Retry the same approved synthetic order after reopening but generate a new nonce for its approval.")
         second=db.approve_purchase(A,"n2","Paper Co",100,30)
         ck("expired intent",{"expiry":30,"now":30},"expired",lambda:db.purchase(A,second,"Paper Co",100,30))
+        finish_panel(panels[-1]["id"])
     return panels

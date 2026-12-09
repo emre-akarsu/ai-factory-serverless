@@ -1,0 +1,73 @@
+{
+  "method": "Predictions from the source snapshot taken when the second corpus was frozen; the exact source hashes identify this pre-follow-up baseline.",
+  "implementation_sha256": {
+    "factory/actions.py": "c9fd78a01da9ea86f101dc3cb7151c3805934830e5899fa9ccfc0e23ddc77a29",
+    "factory/library.py": "e1168c87a338a493baddf39a6b5243993e84625718ad66afced53ad54e0d3ce1"
+  },
+  "registration_sha256": {
+    "policy": "689eaa5a13801e6c437d82f54a7b487c88e91177494dd1938dcb5b51458d1ce3",
+    "retrieval": "72cfcf27acf6e344427e4915f3ac3adb8fe0698c85301a2f62cd49aff312c9ec"
+  },
+  "documents": [
+    {
+      "id": "refund",
+      "text": "Reimbursement takes seven business days."
+    },
+    {
+      "id": "retention",
+      "text": "Retention is limited to thirty days."
+    },
+    {
+      "id": "duty",
+      "text": "The duty engineer follows the Indigo handbook."
+    },
+    {
+      "id": "proof",
+      "text": "Payment confirmation is issued at checkout."
+    },
+    {
+      "id": "erase",
+      "text": "Erasure requires approval from the subject."
+    },
+    {
+      "id": "availability",
+      "text": "An outage triggers the Magenta procedure."
+    },
+    {
+      "id": "noise",
+      "text": "A money order can be sent in the mail; back offices print customer notices."
+    }
+  ],
+  "policy": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "retrieval": [
+    "refund",
+    "refund",
+    "duty",
+    null,
+    "erase",
+    "availability",
+    "noise",
+    null,
+    "proof",
+    "noise",
+    null,
+    null
+  ]
+}

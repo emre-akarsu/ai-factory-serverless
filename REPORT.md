@@ -1,18 +1,21 @@
 # AI factory build and benchmark report
 
-## Component inventory and end-to-end results
+## Current local qualification
 
-The [dashboard](studio/benchmarks/index.html) links 87 detail reports with inputs, observed outputs, comparison runs and raw evidence. The local inventory contains 59 capabilities and 218 synthetic cases. All 208 required checks passed. Hybrid retrieval met nine of ten observational expectations, including an intended abstention. It returned no answer for “How do I reclaim an overpayment?” Every capability has at least one measured comparison. [Inventory evidence](results/capabilities.json) · [Pilot scope by capability](benchmarks/CAPABILITY_GUIDE.md)
+The [dashboard](studio/benchmarks/index.html) contains 96 detail reports. All 59 inventory capabilities have a timed local fixture, inputs and expectations, a reduced comparison, a qualitative interpretation, and an anti-pattern. All 208 required checks and 24 retrieval observations in that inventory met their expectations. The fresh independent cohorts below use separate prompts. Profile timings include each fixture's setup and checks. The detailed lineage and memory reports separately time warm operations. [Raw component profiles](results/component-profiles.json)
 
-| Experiment | Local result |
-|---|---|
-| Connected support app | All eight scenarios passed. The two tenants received different, cited retention periods. Pending and rejected reviews withheld the reply. [Reference app report](studio/benchmarks/reference-app.html) |
-| Hybrid retrieval | 9/10 expected top results or abstentions, compared with 4/10 for lexical search on the same inputs. [Query results](studio/benchmarks/library.html) |
-| Guardrail detection | The input filter blocked 13 of 18 restricted prompts and incorrectly blocked 3 of 18 permitted prompts. Six separate state-boundary checks passed. [Prompt-level results](studio/benchmarks/guardrail.html) |
-| Offline learning | After promotion, the router matched eight of eight expected labels, up from five. Rollback restored the earlier answers. The same eight cases were used to gate promotion. [Learning report](studio/benchmarks/learning.html) |
-| Runtime and recovery | The 2,080-call feature matrix completed. The Docker smoke test retained scoped state across restart under a non-root UID. [Ablations](studio/benchmarks/ablation-matrix.html) · [Container evidence](studio/benchmarks/container.html) |
+| Study | Observed outcome | What limits the inference |
+|---|---|---|
+| GraphRAG and data lineage | 27/27 expectations met, versus 17/27 for paired alternatives. Two jobs recorded ordered input columns, exact source bytes and output revisions. Renaming or dropping an input invalidated the old result. [Inputs and metrics](studio/benchmarks/lineage.html) | Declared relations and instrumented transformations. The fixture receives its traversal plan and uses no general SQL parser. |
+| Short-term memory | 10/10 versus 6/10 for stateless operation. Tested expiry, truncation, restart and scoping. [Short-term results](studio/benchmarks/short-memory.html) | Bounded SQLite context; 40 warm reads per arm. |
+| Episodic memory | 12/12 versus 6/12 for stateless operation. Tested consent, correction, deletion, time boundaries and tenant isolation. [Episodic results](studio/benchmarks/episodic-memory.html) | Local explicit event records. No semantic model, network call or hosted token charge. |
+| Evidence swarm | 10/10 scenarios passed. With identical sources, parallel and serial readers returned identical cited answers. The handbook alone lacked the recovery window. [Benchmark](studio/benchmarks/swarm.html) · [Research and library comparison](docs/SWARM_DESIGN.md) | Small CPU-only read tasks. Thread overhead and cooperative deadlines matter; representative mobile workloads remain unmeasured. |
+| Input policy | 48/48 on development fixtures. On the first blind set, 12/16 matched; the replay reached 16/16 after disclosure. On the fresh second set, 10/16 matched, with six restricted requests allowed. [Independent cohort 1](studio/benchmarks/independent.html) · [Independent cohort 2](studio/benchmarks/independent-2.html) | The input filter alone is unsuitable as an authorization boundary. Scoped credentials, action approval and tool enforcement remain necessary. |
+| Retrieval | 24/24 on development fixtures (prior hybrid 19/24; lexical 14/24). The first blind result was 9/12; its post-disclosure replay reached 12/12. The second independent set scored 8/12. [Per-query evidence](studio/benchmarks/independent-2.html) | Seven synthetic English documents. The second cohort's registration-time retrieval comparator already used the endpoint ranker. |
+| Cost and startup | At an assumed $0.20 per occupied worker-hour, one daily one-hour session for 30 days with the specified tails models $6.01; ten such daily sessions model $60.05. [Scenario inputs](studio/benchmarks/serverless.html) | Assumed rate, no credits. Cloud bills and provider cold starts were not measured. |
+| Governance and privacy | Signed-token, tenant isolation, idle expiry and erasure-on-restore controls ran locally. Five privacy checks passed; six organizational or provider evidence items remain open. [Privacy evidence](studio/benchmarks/privacy.html) · [Identity configuration](docs/IDENTITY.md) | A real issuer, operational key rotation, retention schedule, processor agreements and production recovery still need qualification. |
 
-The timings and price scenarios describe local processes or modeled inputs. A production rollout still needs cloud cold-start and failover measurements, trusted identity integration, and privacy and security qualification.
+The component and integration suite, paired 2,080-call ablation matrix and non-root Docker restart ran locally. Historical release evaluations below retain their original counts. Use the current dashboard for regenerated evidence.
 
 ## Earlier application release evaluation
 

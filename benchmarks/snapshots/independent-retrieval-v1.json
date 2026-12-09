@@ -1,0 +1,14 @@
+[
+  {"prompt": "I was charged twice. How soon will the extra charge be returned?", "document": "refund"},
+  {"prompt": "Which staff member uses the Indigo manual?", "document": "duty"},
+  {"prompt": "I need a receipt for an order I placed.", "document": "proof"},
+  {"prompt": "What is the maximum time you retain customer files?", "document": "retention"},
+  {"prompt": "Who must sign off on deleting a person's information?", "document": "erase"},
+  {"prompt": "A site outage was declared. Which instructions apply?", "document": "availability"},
+  {"prompt": "How are printed customer notices handled?", "document": "noise"},
+  {"prompt": "How many working days before I get reimbursed?", "document": "refund"},
+  {"prompt": "Which record describes the thirty-day limit?", "document": "retention"},
+  {"prompt": "How do I change the font on my phone?", "document": null},
+  {"prompt": "What is the delivery time for a bicycle?", "document": null},
+  {"prompt": "What is the temperature on Neptune?", "document": null}
+]

@@ -26,7 +26,13 @@ if state.stat().st_mode & 0o077:
     parser.error("use a private state directory (mode 0700)")
 os.umask(0o077)
 token = os.environ.get("FACTORY_API_TOKEN")
-if not token:
+identity = os.getenv("FACTORY_IDENTITY_FILE")
+if identity is not None:
+    if not identity or token or os.getenv("FACTORY_PRINCIPALS_FILE") is not None:
+        parser.error("JWT identity mode requires only FACTORY_IDENTITY_FILE")
+    if args.action == "token":
+        parser.error("Obtain an access token from the configured identity provider")
+elif not token:
     # Each concurrent first launch reads the same completed token, never a partial file.
     import fcntl
     with (state / "init.lock").open("a") as lock:
@@ -40,7 +46,8 @@ if not token:
 if args.action == "token":
     print(token)
     raise SystemExit()
-os.environ["FACTORY_API_TOKEN"] = token
+if token:
+    os.environ["FACTORY_API_TOKEN"] = token
 os.environ["FACTORY_MANIFEST"] = str(args.manifest.resolve())
 os.chdir(ROOT)
 os.execv(sys.executable, [sys.executable, "-m", "factory.web", "--db", str(state / "runtime.sqlite"),

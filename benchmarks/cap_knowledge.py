@@ -8,6 +8,7 @@ from dataops import initialize, sync
 from factory.engine import Engine, Features
 from factory.library import Library, hybrid_search
 from factory.store import Store
+from benchmarks.profile_meter import finish_panel
 from lab_knowledge import (
     Fact, IndexReleases, VisualLibrary, experiment_arm, historical_neighbors,
     parse_passages, select_retrieval_policy,
@@ -28,6 +29,7 @@ def case(name, inputs, expected, actual, **more):
 
 
 def panel(capability, implementation, method, limitations, cases):
+    finish_panel(capability)
     return {"id": capability, "implementation": implementation, "method": method,
             "limitations": limitations, "cases": list(cases)}
 

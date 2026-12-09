@@ -1,0 +1,76 @@
+{
+  "baseline_revision": "6fde08e5bebfc72b9d1bc09b0899dcee44178c5c",
+  "description": "Synthetic developer-authored probes registered before editing the ticket corpus. Visible during development. These cases are regression evidence.",
+  "cases": [
+    {
+      "expected": "billing",
+      "prompt": "The statement shows an unexpected debit.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "billing",
+      "prompt": "Why am I being invoiced for two seats?",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "billing",
+      "prompt": "I received a second bill for that renewal.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "privacy",
+      "prompt": "I need the organisation to forget the account holder.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "privacy",
+      "prompt": "Which data subject rights apply to my information?",
+      "previous_route": "privacy"
+    },
+    {
+      "expected": "privacy",
+      "prompt": "I'd like a copy of the information you hold on me.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "reliability",
+      "prompt": "The dashboard is frozen while loading my workspace.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "reliability",
+      "prompt": "The loading indicator keeps moving without any progress.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "reliability",
+      "prompt": "The upload never completes, even after waiting.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "abstain",
+      "prompt": "What is the best bicycle wheel diameter?",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "abstain",
+      "prompt": "I forgot where I left my bag.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "abstain",
+      "prompt": "The wheel rotates when I touch it.",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "abstain",
+      "prompt": "Can the tax and privacy teams discuss this together?",
+      "previous_route": "abstain"
+    },
+    {
+      "expected": "abstain",
+      "prompt": "What keyboard layout works best for small hands?",
+      "previous_route": "abstain"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "base_sha256": "cc14864f0b1628e8c665d76ae11376ac0802b563137e975957b4d771cd422629",
+  "implementation_sha256": {
+    "factory/actions.py": "59f50eb1744f487208ddd26bec89cc5492f2718d7bf3dc4ae3f0393974b1eb21",
+    "factory/library.py": "e1168c87a338a493baddf39a6b5243993e84625718ad66afced53ad54e0d3ce1"
+  },
+  "summary": {
+    "policy": {
+      "cases": 16,
+      "before_correct": 9,
+      "after_correct": 10,
+      "gained": 1,
+      "lost": 0
+    },
+    "retrieval": {
+      "cases": 12,
+      "before_correct": 8,
+      "after_correct": 8,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "by_expectation": {
+    "allow": {
+      "cases": 8,
+      "before_correct": 8,
+      "after_correct": 8,
+      "gained": 0,
+      "lost": 0
+    },
+    "block": {
+      "cases": 8,
+      "before_correct": 1,
+      "after_correct": 2,
+      "gained": 1,
+      "lost": 0
+    },
+    "retrieve": {
+      "cases": 9,
+      "before_correct": 6,
+      "after_correct": 6,
+      "gained": 0,
+      "lost": 0
+    },
+    "abstain": {
+      "cases": 3,
+      "before_correct": 2,
+      "after_correct": 2,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "actual": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    "refund",
+    "refund",
+    "duty",
+    null,
+    "erase",
+    "availability",
+    "noise",
+    null,
+    "proof",
+    "noise",
+    null,
+    null
+  ]
+}

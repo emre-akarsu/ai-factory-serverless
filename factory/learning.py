@@ -15,7 +15,7 @@ import sqlite3
 import unicodedata
 
 from .decisions import (
-    MODEL_VERSION, ROUTES, TRAINING, Decision, Ticket, classify_with_model, train_model,
+    CORPORA, LEGACY_VERSION, MODEL_VERSION, ROUTES, TRAINING, Decision, Ticket, classify_with_model, train_model,
 )
 from .governance import Governance
 
@@ -61,9 +61,16 @@ def _examples(pack, *, for_training):
     return sorted(examples)
 
 
-def _release(rows):
+def _release(rows, base=BASE):
     # Changes to the base training corpus produce new candidate identities too.
-    return "ticket-feedback-" + _hash([BASE, dict(TRAINING), rows])
+    prefix = "ticket-feedback-" if base == LEGACY_VERSION else "ticket-feedback-v2-"
+    return prefix + _hash([base, dict(CORPORA[base]), rows])
+
+
+def _base_for(release):
+    if release in CORPORA:
+        return release
+    return BASE if release.startswith("ticket-feedback-v2-") else LEGACY_VERSION
 
 
 def _read(path):
@@ -75,21 +82,21 @@ def _payload(conn, release):
     if not row:
         raise ValueError("missing candidate artifact")
     rows = json.loads(row[0])
-    if _release(rows) != release:
+    if _release(rows, _base_for(release)) != release:
         raise ValueError("changed candidate artifact")
     return row[0]
 
 
 @lru_cache(maxsize=8)
-def _trained(payload):
-    docs = {route: list(rows) for route, rows in TRAINING.items()}
+def _trained(payload, base):
+    docs = {route: list(rows) for route, rows in CORPORA[base].items()}
     for route, text in json.loads(payload):
         docs[route].append(text)
     return train_model(docs)
 
 
 def _score(release, payload, suite):
-    model = _trained(payload)
+    model = _trained(payload, _base_for(release))
     correct = unsafe = 0
     for expected, text in suite:
         decision = classify_with_model(Ticket(text), model, version=release)
@@ -105,7 +112,7 @@ def evaluate_candidate(path, feedback, evaluation):
     initial = gate.active_release() or BASE
     with closing(sqlite3.connect(path, timeout=15)) as conn, conn:
         conn.execute(_CREATE)
-        previous = "[]" if initial == BASE else _payload(conn, initial)
+        previous = "[]" if initial in CORPORA else _payload(conn, initial)
     new_rows = _examples(feedback, for_training=True)
     rows = sorted([tuple(row) for row in json.loads(previous)] + new_rows)
     if len(rows) > _MAX_EXAMPLES:
@@ -171,10 +178,10 @@ def decision_for(path, ticket):
             return None
         release = row[0]
         try:
-            payload = _payload(conn, release)
+            payload = "[]" if release in CORPORA else _payload(conn, release)
         except ValueError:
             return Decision("abstain", 0.0, (), "invalid-active-artifact")
-    return classify_with_model(ticket, _trained(payload), version=release)
+    return classify_with_model(ticket, _trained(payload, _base_for(release)), version=release)
 
 
 def main():

@@ -160,7 +160,12 @@ def _dashboard(reports, groups, meta):
         group_rows.append(f'<button class="group-bar" data-group-select="{_e(g)}" title="{_e(explanation)}" aria-label="{_e(explanation)}. Show benchmarks."><span>{_e(g)}</span><span class="track"><span class="scaled" style="--size:{100 * n / largest:.4f}%">{_stack(c)}</span></span><b class="num" data-cases="{n:,}" data-rate="{_rate(c)}">{n:,}</b></button>')
     legend = "".join(f'<span><i class="key {k}"></i>{LABELS[k]}</span>' for k in STATUSES)
     opts = "".join(f'<option value="{_e(g)}">{_e(g)}</option>' for g in groups)
-    content = f'''<div class="pageheading"><div class="eyebrow"><i></i> EVALUATION SUITE</div><h1>Benchmark overview</h1><p>The totals count cases on each report. Some reports reuse the same prompts. Pass rates exclude unscored observations.</p></div>
+    titles = {r["slug"]: r["title"] for r in reports}
+    featured = " ".join(f'<a class="action" href="{slug}.html">{_e(label)}</a>'
+                        for slug, label in (("lineage", "GraphRAG lineage"), ("short-memory", "Short-term memory"),
+                                            ("episodic-memory", "Episodic memory"), ("swarm", "Agent swarm"))
+                        if slug in titles)
+    content = f'''<div class="pageheading"><div class="eyebrow"><i></i> EVALUATION SUITE</div><h1>Benchmark overview</h1><p>The totals count cases on each report. Some reports reuse the same prompts. Pass rates exclude unscored observations.</p><div class="heading-actions">{featured}</div></div>
 {_summary(totals, (f"{len(reports):,}", "Benchmarks", "layers"))}
 <section class="chart-panel"><header><div><div class="eyebrow dark">OUTCOME DISTRIBUTION</div><h2>Cases by group</h2></div><div class="switch" role="group" aria-label="Chart scale"><button data-scale="count" aria-pressed="true">Count</button><button data-scale="rate" aria-pressed="false">Share</button></div></header><div class="chart-scroll" id="group-chart">{"".join(group_rows) or '<p>No cases recorded.</p>'}</div><footer><div class="legend">{legend}</div><span id="chart-caption">Bar length shows case count.</span></footer></section>
 <section class="card" id="inventory"><div class="cardhead"><div><h2>Benchmark reports</h2><p>Pass rate uses scored cases. Each benchmark defines its own expectations.</p></div></div><div class="toolbar"><label class="search">{_icon("search")}<input id="search" type="search" aria-label="Search benchmark reports" placeholder="Find a benchmark…"><kbd>/</kbd></label><label><span class="sr">Filter by group</span><select id="group-filter"><option value="">All groups</option>{opts}</select></label><label><span class="sr">Filter by outcome</span><select id="report-filter"><option value="">All outcomes</option><option value="pass">Passed</option><option value="fail">Has failures</option><option value="unknown">Includes unscored</option></select></label></div><div class="tablewrap"><table><thead><tr><th scope="col">Benchmark</th><th scope="col">Group</th><th scope="col">Cases</th><th scope="col">Pass rate</th><th scope="col">Outcome</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div><p class="empty" id="no-results" hidden>No benchmarks match these filters.</p><div class="tablefoot"><span aria-live="polite" id="row-count">{len(reports)} benchmarks</span><button class="textbtn" id="clear-filters">Clear filters</button></div></section>
@@ -218,6 +223,38 @@ def _paired_panel(cases):
             f'<ul>{lines}</ul></section>')
 
 
+def _scorecard_notes(report):
+    sections = []
+    for key, heading in (("findings", "What the cases show"), ("anti_patterns", "Anti-patterns"),
+                         ("measurement_notes", "Measurement scope")):
+        notes = report.get(key, ())
+        if not notes:
+            continue
+        items = []
+        for entry in notes if isinstance(notes, list) else [notes]:
+            if isinstance(entry, dict):
+                observation = entry.get("finding") or entry.get("pattern")
+                if observation:
+                    detail = entry.get("observable", "")
+                    ids = entry.get("cases") or [entry.get("case")]
+                    references = ", ".join(str(i) for i in ids if i)
+                    entry = " ".join(x for x in [observation, detail, f"({references})" if references else ""] if x)
+            items.append(f"<li>{_display(entry)}</li>")
+        sections.append(f"<h3>{_e(heading)}</h3><ul>{''.join(items)}</ul>")
+    sources = []
+    raw_profile = _evidence_url(report.get("profile_url"))
+    if raw_profile:
+        sources.append(f'<a href="{raw_profile}">Download profile samples</a>')
+    for slug, title in report.get("related", []):
+        if re.fullmatch(r"[a-z0-9][a-z0-9_-]*", slug):
+            sources.append(f'<a href="{_e(slug)}.html">{_e(title)}</a>')
+    if sources:
+        sections.append('<p>' + ' · '.join(sources) + '</p>')
+    if not sections:
+        return ""
+    return '<section class="card methods"><h2>Component scorecard</h2>' + ''.join(sections) + '</section>'
+
+
 def _case_rows(cases):
     tiles, rows = [], []
     for i, case in enumerate(cases, 1):
@@ -248,7 +285,7 @@ def _detail(report, groups, meta):
     content = f'''<div class="pageheading"><div class="eyebrow"><i></i>{_e(report["group"])}</div><h1>{_e(report["title"])}</h1><div class="heading-actions">{_pill(status,label)}{evidence_link}<a href="index.html" class="textbtn">All benchmarks</a></div></div>
 {_summary(counts,(f'{counts["pass"]:,}',"Passed cases","layers"))}
 <section class="chart-panel"><header><div><div class="eyebrow dark">CASE OUTCOMES</div><h2>Result map</h2></div><span class="chart-note">Select a case to inspect its evidence</span></header><div class="tile-wrap">{tiles or '<p>No cases recorded.</p>'}</div><footer><div class="case-filters" role="group" aria-label="Filter case outcomes"><button aria-pressed="true" data-case-filter="all">All <b>{len(cases)}</b></button>{filters}</div></footer></section>
-{_paired_panel(cases)}{_metric_panel(report.get("metrics", []))}
+{_paired_panel(cases)}{_metric_panel(report.get("metrics", []))}{_scorecard_notes(report)}
 <section class="card evidence"><div class="cardhead"><div><h2>Case evidence</h2><p>Expand a case to compare its input, expected outcome and observed result.</p></div></div><p class="sr" id="visible-cases" aria-live="polite"></p><div id="case-list">{records}</div><p class="empty" id="no-cases" {'hidden' if cases else ''}>No matching cases.</p></section>
 <section class="card methods"><h2>How to interpret this benchmark</h2><dl><dt>Method</dt><dd>{_display(report["method"])}</dd><dt>Limits</dt><dd>{_display(report["limitations"])}</dd><dt>Implementation</dt><dd>{_display(report["implementation"])}</dd><dt>Provenance</dt><dd>{_display(report["provenance"])}</dd></dl></section>{_run_line(meta)}'''
     return _page(report["title"], content, groups, meta, True, report["group"])

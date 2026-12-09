@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from benchmarks.library_cases import evaluate
+from factory.engine import Engine
 from factory.library import Library, hybrid_search
 from factory.store import Store
 
@@ -105,12 +106,54 @@ class LibraryTests(unittest.TestCase):
             self.assertFalse(self.command("Add document two: Second")["ok"])
             self.assertTrue(self.command("Add document one: Updated")["ok"])
 
-    def test_paraphrase_retrieval_and_missed_out_of_dictionary_case(self):
+    def test_paraphrase_retrieval_reports_frozen_incumbent(self):
         report = evaluate()
         self.assertGreater(report["scores"]["hybrid"], report["scores"]["lexical"])
-        rows = report["cases"]
-        self.assertEqual((rows[0]["lexical"], rows[0]["hybrid"]), ("noise", "refund"))
-        self.assertNotEqual(rows[-1]["hybrid"], rows[-1]["expected"])
+        original = [row for row in report["cases"] if row["cohort"] == "original"]
+        self.assertEqual((original[0]["lexical"], original[0]["hybrid"]), ("noise", "refund"))
+        self.assertEqual((original[-1]["previous_hybrid"], original[-1]["hybrid"]), (None, "refund"))
+        self.assertEqual(report["cohorts"]["followup"]["total"], 14)
+        self.assertEqual(report["cohorts"]["followup"]["scores"]["previous_hybrid"], 10)
+
+    def test_reimbursement_search_requires_evidence_in_active_scope(self):
+        query = "Can we reclaim the duplicate charge?"
+        self.command("Add document handbook: Reimbursement takes one day.")
+        own_docs = self.snapshot()["documents"]
+        self.assertEqual(hybrid_search(query, own_docs, ())[0]["id"], "private:handbook")
+        other_scope = ("other", self.scope[1], self.scope[2])
+        other = self.library.snapshot(*other_scope)["documents"]
+        self.assertEqual(hybrid_search(query, other, ()), [])
+        self.library.forget(*self.scope)
+        self.assertEqual(hybrid_search(query, self.snapshot()["documents"], ()), [])
+
+    def test_overpayment_answer_through_assistant(self):
+        engine = Engine(":memory:")
+        self.addCleanup(engine.close)
+        engine.ask("Add document wicker: Reimbursement takes seven business days.")
+        query = "How do I reclaim an overpayment?"
+        recovered = engine.ask(query)
+        self.assertEqual(recovered["citations"], ["private:wicker"])
+        self.assertIn("seven business days", recovered["answer"])
+        self.assertNotIn("private:wicker", engine.ask(query, tenant="neighbor")["citations"])
+
+    def test_excess_charge_by_itself_or_unrelated_return_is_not_refund_evidence(self):
+        docs = [{"id": "policy", "text": "Reimbursement takes seven days."}]
+        for prompt in ("Can I prevent overpayments?", "I overpaid, can I recover my camera?",
+                       "Can I return my equipment?"):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(hybrid_search(prompt, docs, ()), [])
+
+    def test_contextual_actions_require_matching_subject_matter(self):
+        docs = [{"id": "accounting", "text": "Reimbursement within a week."},
+                {"id": "privacy", "text": "Erasure needs review."},
+                {"id": "duration", "text": "Retention lasts a month."}]
+        for query, expected in [("When do you delete learner records?", "privacy"),
+                                ("How many days do you retain billing files?", "duration"),
+                                ("When will my duplicate charge be returned?", "accounting"),
+                                ("Should I retain a lawyer?", None), ("Can I delete a bookmark?", None)]:
+            with self.subTest(query=query):
+                hits = hybrid_search(query, docs, (), graph=False)
+                self.assertEqual(hits[0]["id"] if hits else None, expected)
 
     def test_retrieval_toggles_and_graph_priority(self):
         docs = [{"id": "quill", "text": "Quill refund project"}, {"id": "sue", "text": "Sue is lead."}]

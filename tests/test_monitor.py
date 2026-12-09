@@ -107,6 +107,19 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(current["reference_n"], 52)
         self.assertEqual(current["status"], "alert")
 
+    def test_complaint_labels_hold_population_alert(self):
+        data = labels(20, 70)
+        counts = data["components"]["rag"]
+        counts.update(labeled=100, correct=30, sampling="complaints")
+        def quality():
+            return next(r for r in observations(self.live, 10, 20, 10, data) if r["metric"] == "rag.error")
+        self.assertEqual(quality()["status"], "insufficient")
+        counts["sampling"] = "representative"
+        self.assertEqual(quality()["status"], "alert")
+        counts["sampling"] = "free text"
+        with self.assertRaises(ValueError):
+            quality()
+
     def test_bounds_and_retirement(self):
         self.assertEqual(indicator("quality",(10,10),.2),{"metric":"quality","threshold":.2,"status":"insufficient"})
         self.assertEqual(indicator("quality",(22,100),.2)["status"],"uncertain")

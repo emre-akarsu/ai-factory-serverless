@@ -1,0 +1,30 @@
+{
+  "source_revision": "6fde08e5bebfc72b9d1bc09b0899dcee44178c5c",
+  "followup_sha256": "b86870565319ecf478587eb2e7a8d67716aedae29fb83997f4bf8a53eccced54",
+  "top_1": {
+    "When can I get my money back?": "refund",
+    "How long are logs kept?": "retention",
+    "Who to page after midnight?": "duty",
+    "Need a proof of purchase": "proof",
+    "How do I remove permanently?": "erase",
+    "Which playbook if offline?": "availability",
+    "Where can I obtain a reimbursement?": "refund",
+    "What does the Indigo handbook cover?": "duty",
+    "Quasars emit radiation.": null,
+    "How do I reclaim an overpayment?": null,
+    "I paid twice. Can I get the extra payment returned?": "proof",
+    "How do we recover funds paid in excess?": null,
+    "I was overcharged. Can I get the difference back?": "noise",
+    "Can somebody reimburse my accidental overpayment?": null,
+    "Which handbook does the duty engineer follow?": "duty",
+    "I need proof of purchase for my order.": "proof",
+    "Where does a money order go?": "noise",
+    "Does Indigo prescribe anything specific?": "duty",
+    "Overpayments?": null,
+    "Recover what exactly?": null,
+    "How can I prevent an overpayment?": null,
+    "Can I reclaim a missing suitcase?": null,
+    "Which paint should I choose?": null,
+    "Why are pulsars periodic?": null
+  }
+}

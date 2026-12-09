@@ -65,7 +65,7 @@ def evaluate():
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "model": MODEL_VERSION,
-        "method": "Exact-label paired comparison on held-out hand-authored examples; scores are uncalibrated.",
+        "method": "Exact-label comparison on a fixed synthetic regression set. Prior failures informed the revised training corpus. Scores are uncalibrated.",
         "train_count": len(training), "trained": metrics(rows, "trained"),
         "literal": metrics(rows, "literal"), "cases": rows,
     }

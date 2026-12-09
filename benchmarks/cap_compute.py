@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import time
 
+from benchmarks.profile_meter import finish_panel, record_local_tokens
 from lab_compute import (Cell, FairQueue, Router, VOCAB, VERSION, account, generate,
                          placement, select_backend, verify_draft, accelerator_available, run_backend)
 
@@ -26,6 +27,7 @@ def error_type(callback):
 
 
 def panel(number, method, limitations, cases):
+    finish_panel(number)
     return dict(id=number, implementation="lab_compute.py", method=method, limitations=limitations, cases=cases)
 
 
@@ -44,6 +46,7 @@ def run():
         where, output = router.call("A", request)
         where_b, output_b = router.call("B", request)
         denial = error_type(lambda: router.call("unknown", request))
+        record_local_tokens(36, "Two routed requests", 2 * len(request["prompt"]), len(output) + len(output_b))
         results.append(panel(36, "Route the same prompt for two principals with different placement grants. Exercise fail-closed admission.",
             "Private local IPC runs one model version. No external provider or credential federation was used.", [
             case("Preferred eligible cell", {"tenant":"A",**request}, ["cell-a",["evidence","check","reply"]], [where,output]),
@@ -55,6 +58,7 @@ def run():
         remote = first.call("A",generator(["evidence","check"],4))
         has_gpu = accelerator_available()
         backend_observation = (run_backend(["evidence","check"],4,"accelerator") if has_gpu else remote)
+        record_local_tokens(37, "Matched CPU reference and worker", 2 * len(["evidence", "check"]), len(host) + len(remote))
         parity = case("CPU backend parity",{"prompt":["evidence","check"],"tokens":4},host,backend_observation,
                       baseline=host, baseline_label="Direct Python CPU inference")
         parity["measurements"] = {"matched_backend": "CuPy/CUDA" if has_gpu else "Python CPU subprocess",
@@ -81,6 +85,7 @@ def run():
         start=time.perf_counter()
         batches=[generate([VOCAB[i%len(VOCAB)]],8)[0] for i in range(loops)]
         seconds=time.perf_counter()-start
+        record_local_tokens(39, "Single-token prompts in timed batch", len(batches), sum(map(len, batches)))
         accepted_total=sum(len(batch)==8 for batch in batches)
         cpu_usd=account(seconds,accepted_total,watts=15,pue=1.2,grid_g_kwh=300,usd_hour=.05)["usd"]
         gpu_usd=account(seconds,accepted_total,watts=150,pue=1.2,grid_g_kwh=300,usd_hour=.8)["usd"]
@@ -97,6 +102,7 @@ def run():
         prompt=["query","evidence","check"]
         cached,ncached=generate(prompt,12,True)
         rebuilt,nrebuilt=generate(prompt,12,False)
+        record_local_tokens(40, "Cached and full-prefix comparison", 2 * len(prompt), len(cached) + len(rebuilt))
         correct = verify_draft(prompt,cached[:4])
         mismatch=verify_draft(prompt,[cached[0],next(t for t in VOCAB if t!=cached[1]),cached[2]])
         results.append(panel(40,"Compare greedy decoding with serial cached K/V projections against rebuilding all prefix projections at each token. Verify matched and deliberately diverging draft blocks.",
@@ -118,6 +124,7 @@ def run():
             return [first,second][assignment[i]].call("A",generator(["query"],count))
         with ThreadPoolExecutor(max_workers=2) as executor:
             received=list(executor.map(invoke,enumerate(costs)))
+        record_local_tokens(41, "Split decode and four scheduled one-token prompts", len(prompt) + len(received), len(split) + sum(map(len, received)))
         results.append(panel(41,"Serialize prefill K/V on one worker and decode on another. Run four jobs on two CPU workers with longest-first placement and compare outputs against direct inference.",
             "The processes are independent but share one physical host. Load units are estimated output tokens. No cross-node network or accelerator fabric was measured.",[
             case("Cross-process prefill/decode parity",{"prefill":"cell-a","decode":"cell-b","wire_bytes":len(json.dumps(wire).encode())},cached,split,
@@ -139,6 +146,7 @@ def run():
         zero=second.process is None and first.process is None
         starts=second.starts
         reactivated=router.call("A",request)
+        record_local_tokens(42, "Successful failover and reactivation requests", 2 * len(request["prompt"]), len(failover[1]) + len(reactivated[1]))
         results.append(panel(42,"Kill a running local worker and submit an immutable request through the router. Reclaim its replacement at the idle threshold and wake it with another request.",
             "The kill, failover, shutdown and new process are real. The idle clock is injected and both cells share one host and failure domain. Multi-region failover and provider costs remain untested.",[
             case("Replay following worker crash",{"terminate":"cell-a","request":request},["cell-b",output],list(failover),

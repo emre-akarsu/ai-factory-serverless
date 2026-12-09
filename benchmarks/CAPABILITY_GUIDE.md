@@ -2,6 +2,10 @@
 
 Use this guide to choose a component, call its local API and identify the next test your deployment needs. The numbered rows match the component pages on the [benchmark dashboard](../studio/benchmarks/index.html). A row describes the part that ran. Several rows share one runtime or database, so the inventory is also usable on one development machine.
 
+## Focused component studies
+
+The [GraphRAG lineage benchmark](../studio/benchmarks/lineage.html) follows typed relationships back to scoped, versioned evidence. The [short-term](../studio/benchmarks/short-memory.html) and [episodic](../studio/benchmarks/episodic-memory.html) memory reports measure separate persistence and retrieval contracts. The [swarm study](../studio/benchmarks/swarm.html) compares serial and parallel readers with the same sources and a reader with restricted evidence access. [Framework research and architecture](../docs/SWARM_DESIGN.md)
+
 ## Run the inventory
 
 From the application root (the directory containing `lab_control.py`), use Python 3.11 or later. The inventory uses temporary databases, synthetic identities and local child processes. Five worker processes can execute the five suites concurrently. Use `--jobs 1` on a memory-constrained host.

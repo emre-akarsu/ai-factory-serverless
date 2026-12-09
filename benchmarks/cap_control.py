@@ -15,6 +15,7 @@ from connector_worker import Worker
 import dataops
 from factory.engine import Engine, Features
 from factory.web import Service
+from benchmarks.profile_meter import finish_panel
 from lab_control import ControlPlane, run_team
 
 
@@ -35,6 +36,7 @@ def _case(name, given, expected, action, *, baseline=None, comparison=None):
 
 
 def _panel(identifier, implementation, method, limits, *cases):
+    finish_panel(identifier)
     return dict(id=identifier, implementation=implementation, method=method, limitations=limits, cases=list(cases))
 
 

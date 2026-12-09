@@ -14,6 +14,22 @@ Open the [interactive dashboard](studio/benchmarks/index.html) after cloning the
 
 Python 3.12 and Docker with Compose are sufficient for the full local run. The component experiments use synthetic inputs. The [component guide](benchmarks/CAPABILITY_GUIDE.md) describes the public APIs and what each implementation demonstrates.
 
+## Build a swarm
+
+Select **Swarm** in the Studio wizard, choose the read-only evidence sources, then export the configuration. Run the exported file locally with `python3 factory_swarm.py --config swarm.json --tenant north`. The verifier can withhold the answer on conflicting evidence or an insufficient task budget. The tenant comes from the trusted CLI caller. [Design patterns and library comparison](docs/SWARM_DESIGN.md) · [Swarm benchmark](studio/benchmarks/swarm.html)
+
+## Inspect component trade-offs
+
+| Question | Evidence |
+|---|---|
+| Can a GraphRAG answer identify the upstream source and verify its exact cited bytes? | [Data lineage, source revisions and conflicting evidence](studio/benchmarks/lineage.html) |
+| How much context survives eviction, expiry, restart, correction and erasure? | [Short-term conversation memory](studio/benchmarks/short-memory.html) · [Opt-in episodic memory](studio/benchmarks/episodic-memory.html) |
+| How do query wording and policy intent generalize? | [First blinded cohort and post-disclosure replay](studio/benchmarks/independent.html) · [Fresh second cohort](studio/benchmarks/independent-2.html) |
+| What happens while workers idle or a burst arrives? | [Local startup measurements and $20/month scenarios](studio/benchmarks/serverless.html) |
+| Which enterprise controls have been exercised? | [Privacy readiness](studio/benchmarks/privacy.html) · [Signed access-token setup](docs/IDENTITY.md) |
+
+Each inventory page includes fixture performance, the number of checked cases, a reduced comparison and a component-specific anti-pattern. Hosted tokens and charges are zero for the offline suites. Local model work, local CPU time and cost scenarios are labeled separately. Use `python3 -m benchmarks.component_profiles --output results --host-usd-per-hour 0.20` to evaluate a different assumed host rate. The optional signed-token tests require `requirements-identity.txt`.
+
 ## Run the multi-agent reference app
 
 From the repository root, run `python3 factory_pilot.py --review approve`. Two local agents retrieve a tenant-specific retention policy, verify its source bytes and return a cited answer after the simulated reviewer approves it. Try `--tenant south` to use a second tenant's handbook, omit `--review approve` to hold the reply, or use `--budget-micro-usd 1` to test admission. The JSON output includes the decision, citation, event history and modeled cost. Each run starts with disposable local state.

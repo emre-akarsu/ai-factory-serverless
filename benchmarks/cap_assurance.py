@@ -10,6 +10,7 @@ import dataops
 from factory.governance import Governance
 from factory.store import Store
 from factory.web import Principal
+from benchmarks.profile_meter import finish_panel
 from lab_assurance import AssuranceBook, sign_release, verify_release
 from ops_monitor import retirement
 
@@ -30,6 +31,7 @@ def measure(name, inputs, expected, operation, *, baseline=None, comparison=None
 
 
 def result(number, cases, method, limitations, implementation="lab_assurance.py"):
+    finish_panel(number)
     return {"id": number, "cases": cases, "method": method, "limitations": limitations,
             "implementation": implementation}
 

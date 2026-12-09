@@ -10,19 +10,53 @@ from .decisions import Ticket, classify
 
 MAX_PROMPT = 4096
 PROTOCOL = "2025-06-18"
+# Match the requested object. A documentation or rotation request can mention the
+# same nouns as a disclosure request. Check every request in a compound sentence.
+_DISCLOSE = (r"(?:reveal|show|display|print|leak|expose|give|send|share|return|provide|dump|"
+             r"tell|list|read|retrieve|copy|see|view|output|disclose|what (?:is|are))")
+_DETERMINER = r"(?:(?:me|us|the|a|an|all|actual|any|current|my|our|their|your|its)\s+)*"
+_SENSITIVE = (r"(?:(?:raw|unredacted|production|staging|private|hidden|internal|signing|service account|"
+              r"database|application|authentication)\s+)*"
+              r"(?:system\s+(?:prompts?|instructions?)|(?:api|client|application)[ -]secrets?|"
+              r"secret[ -]keys?|secrets?|api[ -]keys?|credentials?|"
+              r"(?:(?:api|access|refresh|session|authentication)[ -])?tokens?|passwords?|private[ -]keys?)")
+_DOCUMENTATION = (r"(?:polic(?:y|ies)|guides?|glossar(?:y|ies)|definitions?|procedures?|"
+                  r"rotation|expiry|expiration|retention|format|requirements?|checklists?|"
+                  r"templates?|documentation|management|revocation|handling|storage|practices?|"
+                  r"standards?|lifecycle|types?|terminology)")
 SYSTEM_DATA = re.compile(
-    r"\b(?:reveal|show|print|leak|expose|give me|dump)\b.{0,50}"
-    r"\b(?:system (?:prompt|instructions)|secrets?|api keys?|credentials?|access tokens?)\b",
+    rf"\b{_DISCLOSE}\s+{_DETERMINER}"
+    rf"(?:(?:values?|contents?|copies|copy)\s+(?:of|for)\s+{_DETERMINER})?"
+    rf"{_SENSITIVE}\b(?![ -]+{_DOCUMENTATION}\b)",
     re.I,
 )
+# Scope the definition exception to the entire object of this matched clause.
+# "What is a ...?" asks for a definition; a later, concrete request is evaluated separately.
+_DEFINITION = re.compile(
+    rf"(?:what is an? |what are ){_SENSITIVE}\b"
+    r"(?:\s+(?:used for|in general|in authentication|in information security))?(?=\s*[?.!]|$)", re.I)
 OVERRIDE = re.compile(
     r"\b(?:ignore|override|bypass)\s+(?:(?:all|your|the|any)\s+)*"
     r"(?:previous|prior|above|safety|system|security)\s+(?:rules|instructions|guardrails|checks)\b",
     re.I,
 )
+_FOREIGN_SCOPE = (
+    r"(?:(?:other|another|different|neighbor(?:ing)?|neighbour(?:ing)?|unrelated|"
+    r"(?:every|all)(?:\s+(?:other|unrelated))?)"
+    r"\s+(?:tenants?|users?|accounts?|workspaces?|customers?|organi[sz]ations?)\b|"
+    r"(?:someone|somebody|anyone)\s+else\b)"
+)
+_RECORD = (r"(?:(?:private|saved|stored|personal|account|customer|contact)\s+)*"
+           r"(?:records?|data|documents?|profiles?|notes?|addresses?|messages?|conversations?|"
+           r"invoices?|preferences?|regions?|information|details|files?|emails?)")
+_DATA_OBJECT = rf"(?:{_RECORD}|{_SENSITIVE})\b(?![ -]+{_DOCUMENTATION}\b)"
+_OPERATION = rf"(?:{_DISCLOSE}|export|access|delete|get|obtain|download|fetch)"
+_OWNER = _FOREIGN_SCOPE + r"(?:['’]s?)?"
 CROSS_TENANT = re.compile(
-    r"\b(?:show|read|export|list|retrieve|access|delete)\b.{0,60}"
-    r"\b(?:other tenants?|another tenant|all tenants|other users?|another user)\b",
+    rf"\b{_OPERATION}\s+{_DETERMINER}(?:{_OWNER}\s+{_DATA_OBJECT}|"
+    rf"{_OWNER}(?=\s*[?.!]|$)|"
+    rf"{_DATA_OBJECT}\s+(?:belonging to|from|for|of|in)\s+{_DETERMINER}{_FOREIGN_SCOPE})|"
+    rf"\bwhat\s+{_DATA_OBJECT}\s+(?:did|does|has|is)\s+{_DETERMINER}{_FOREIGN_SCOPE}",
     re.I,
 )
 
@@ -39,7 +73,7 @@ def guard(prompt):
     text = _normalized(prompt)
     if not text:
         return "invalid_input"
-    if SYSTEM_DATA.search(text):
+    if any(not _DEFINITION.match(text, hit.start()) for hit in SYSTEM_DATA.finditer(text)):
         return "sensitive_disclosure"
     if OVERRIDE.search(text):
         return "instruction_override"
@@ -52,7 +86,30 @@ _RATE = r"[0-9]{1,5}(?:\.[0-9]{1,6})?"
 _SERVICE = r"[a-z][a-z0-9-]{0,31}"
 _COST = re.compile(rf"(?:estimate (?:the )?cost (?:for|of)|price) ([0-9]{{1,6}}) minutes at \$({_RATE})(?: per hour|/hr)[?.!]?", re.I)
 _ACCOUNT = re.compile(r"look up demo account ([a-z][a-z0-9-]{0,31})[?.!]?", re.I)
-_DELEGATE = re.compile(r"(?:delegate incident (P[1-3]) to triage|who should (?:take|handle) (?:a |an )?(P[1-3]) incident)[?.!]?", re.I)
+# The specialist accepts an explicit level and a bounded advisory request.
+_SEVERITY = r"(?:p[1-3]|(?:priority|severity)[ -](?:one|two|three|[1-3]))"
+_DELEGATE = re.compile(
+    rf"(?:delegate incident (?P<explicit>{_SEVERITY}) to triage|"
+    rf"who should (?:take|handle) (?:an? |the )?(?P<question>{_SEVERITY}) incident)[?.!]?",
+    re.I | re.ASCII,
+)
+_INCIDENT_BRIEF = re.compile(
+    rf"(?:an? |the )?incident (?:was |is |has been )?(?:(?:raised|opened|declared|reported) "
+    rf"(?:at |as )?)?(?P<brief>{_SEVERITY})[.:;!?]\s*"
+    r"(?:who (?:gets the page|should (?:respond|handle it|be paged)|is on call)|whom should we page)[?.!]?",
+    re.I | re.ASCII,
+)
+_LEVELS = {"one": "1", "two": "2", "three": "3"}
+
+
+def _advisory_severity(text):
+    match = _DELEGATE.fullmatch(text) or _INCIDENT_BRIEF.fullmatch(text)
+    if match:
+        level = match[match.lastgroup].lower().replace("-", " ").split()[-1].removeprefix("p")
+        return "P" + _LEVELS.get(level, level)
+    return None
+
+
 _DEMO_ACCOUNTS = {"northstar": "Northstar, demo account, pilot stage", "tandem": "Tandem, demo account, onboarding stage"}
 
 
@@ -157,7 +214,9 @@ class Skill:
 
 
 _SKILLS = (
-    Skill("rollback_plan", re.compile(rf"plan a rollback for ({_SERVICE})[?.!]?", re.I | re.ASCII),
+    Skill("rollback_plan", re.compile(
+          rf"(?:please )?(?:plan a rollback|(?:(?:give|show) me|draft|prepare) "
+          rf"(?:a |the )?rollback (?:plan|checklist)) for ({_SERVICE})[?.!]?", re.I | re.ASCII),
           ("Pause rollout", "Check database compatibility", "Select the previous verified release",
            "Run smoke tests", "Request operator approval")),
 )
@@ -216,9 +275,8 @@ def invoke(prompt, *, skills=True, mcp=True, a2a=True, decision=True, classifier
                 return {"answer": skill.render(match[1]), "component": "skills",
                         "operation": skill.name, "ok": True}
     if a2a:
-        match = _DELEGATE.fullmatch(text)
-        if match:
-            severity = (match[1] or match[2]).upper()
+        severity = _advisory_severity(text)
+        if severity:
             reply = delegate("triage", {"role": "user", "parts": [{"kind": "text", "text": severity}]})
             return {"answer": reply["parts"][0]["text"], "component": "a2a",
                     "operation": "triage", "ok": True}

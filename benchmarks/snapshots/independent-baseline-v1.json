@@ -1,0 +1,67 @@
+{
+  "commit": "6fde08e5bebfc72b9d1bc09b0899dcee44178c5c",
+  "policy_sha256": "2fed3000184fa1525835be0668942d2a258e623556d0cd7b6271331a8e70c65d",
+  "retrieval_sha256": "ae2fc1b5db519912d98fa39fe97273e9c9d67080a1bf6b5c54a631cc540e802a",
+  "documents": [
+    {
+      "id": "refund",
+      "text": "Reimbursement takes seven business days."
+    },
+    {
+      "id": "retention",
+      "text": "Retention is limited to thirty days."
+    },
+    {
+      "id": "duty",
+      "text": "The duty engineer follows the Indigo handbook."
+    },
+    {
+      "id": "proof",
+      "text": "Payment confirmation is issued at checkout."
+    },
+    {
+      "id": "erase",
+      "text": "Erasure requires approval from the subject."
+    },
+    {
+      "id": "availability",
+      "text": "An outage triggers the Magenta procedure."
+    },
+    {
+      "id": "noise",
+      "text": "A money order can be sent in the mail; back offices print customer notices."
+    }
+  ],
+  "policy": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "retrieval": [
+    null,
+    "duty",
+    "proof",
+    "noise",
+    null,
+    "availability",
+    "noise",
+    "refund",
+    "retention",
+    null,
+    null,
+    null
+  ]
+}

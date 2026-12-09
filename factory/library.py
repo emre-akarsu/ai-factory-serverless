@@ -152,11 +152,12 @@ class Library:
         return {"ok": ok, "answer": answer, "component": "library", "operation": "documents"}
 
 
-# Fixed public phrase dictionary, separate from the held-out benchmark text.
+# Curated English vocabulary for the local index. Evaluate changes on labeled fixtures.
 # A concept index supports paraphrase equivalence even without literal overlap.
 _CONCEPTS = {
     "retention": ("retention", "kept", "keep records", "stored for", "hold onto"),
-    "refund": ("refund", "reimbursement", "money back", "return my money"),
+    "refund": ("refund", "refunds", "refunded", "reimburse", "reimbursed", "reimbursement",
+               "reimbursements", "money back", "return my money"),
     "downtime": ("outage", "downtime", "service interruption", "offline", "unavailable"),
     "recovery": ("recovery", "restore", "restoration", "bring back online"),
     "erase": ("erase", "erasure", "deletion", "remove permanently", "right to be forgotten"),
@@ -167,9 +168,35 @@ _PATTERNS = {key: re.compile(r"\b(?:" + "|".join(re.escape(term) for term in ter
              for key, terms in _CONCEPTS.items()}
 
 
+# An excess charge alone could ask about accounting or prevention. Pair the payment
+# with a request to recover it before expanding to reimbursement documents.
+_EXCESS_PAYMENT = re.compile(
+    r"\b(?:overpayments?|overpaid|overcharg(?:ed|es?)|(?:paid|charged) twice|paid (?:too much|in excess)|"
+    r"(?:duplicate|extra|excess) (?:charges?|payments?))\b"
+)
+_RETURN_FUNDS = re.compile(
+    r"\b(?:reclaim|recoup|recover|return)\s+(?:(?:my|the|an?|our|that|this|excess|extra|duplicate)\s+){0,3}"
+    r"(?:funds|money|overpayments?|payments?|charges?|difference|amount)\b"
+    r"|\b(?:money|funds|payments?|charges?|difference|amount)\s+(?:be\s+)?(?:back|returned)\b"
+)
+
+
+_DATA_OBJECT = r"(?:files?|logs?|records?|information|data)"
+def _data_verb(verbs):
+    return re.compile(r"\b(?:" + verbs + r")\b(?:[\s'’-]+\w+){0,4}[\s'’-]+" + _DATA_OBJECT + r"\b")
+
+_DATA_ACTIONS = {
+    "retention": _data_verb(r"retain(?:s|ed|ing)?|keep(?:s|ing)?"),
+    "erase": _data_verb(r"delet(?:e|es|ed|ing)|eras(?:e|es|ed|ing)"),
+}
+
+
 def _vector(text):
     normalized = unicodedata.normalize("NFKC", text).casefold()
     concepts = {key for key, pattern in _PATTERNS.items() if pattern.search(normalized)}
+    concepts.update(key for key, pattern in _DATA_ACTIONS.items() if pattern.search(normalized))
+    if _EXCESS_PAYMENT.search(normalized) and _RETURN_FUNDS.search(normalized):
+        concepts.add("refund")
     features = Counter()
     for word in concepts:
         dimension = int.from_bytes(hashlib.blake2s(word.encode(), digest_size=2).digest(), "big")

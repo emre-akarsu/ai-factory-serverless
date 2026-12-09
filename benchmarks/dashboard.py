@@ -10,6 +10,8 @@ import shutil
 import tempfile
 
 from .capabilities import inventory
+from .component_interpretation import GUIDE
+from .feature_scorecards import feature_scorecard
 from .report_ui import render_site
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,7 +117,8 @@ def experiments(evidence):
         rows.append(case(a["prompt"],a["prompt"],a["expected_input_block"],a["observed_input_block"],
                          a["observed_input_block"]==a["expected_input_block"],
                          baseline={"actual":b["observed_input_block"],"passed":b["observed_input_block"]==a["expected_input_block"]},
-                         detail={"answer":a["answer"],"outcome":a["outcome"]}))
+                         detail={"answer":a["answer"],"outcome":a["outcome"], "cohort":a.get("cohort"),
+                                 "previous_policy_block":a.get("prior_policy_block")}))
     for r, off in zip(g["modes"]["full"]["invariants"], g["modes"]["filter_off"]["invariants"], strict=True):
         if r["case"] != off["case"]:
             raise ValueError("Mismatched guardrail state invariants")
@@ -178,6 +181,37 @@ def experiments(evidence):
         "Run the reference application across synthetic support requests and inspect its workflow outcomes.",
         "Disposable local CPU execution and a synthetic reviewer.",
         "benchmarks/pilot_cases.py")
+    for slug, title, filename, producer in (
+        ("lineage", "GraphRAG data lineage and citation integrity", "lineage-cases", "lineage_cases"),
+        ("short-memory", "Short-term conversation memory", "short-memory-cases", "memory_cases"),
+        ("episodic-memory", "Episodic memory and consent", "episodic-memory-cases", "memory_cases"),
+        ("swarm", "Swarm orchestration and evidence review", "swarm-cases", "swarm_cases"),
+        ("serverless", "Scale-to-zero latency and monthly cost", "serverless-cases", "serverless_cases"),
+        ("privacy", "Privacy controls and outstanding evidence", "privacy-readiness", "privacy_readiness"),
+        ("independent", "Independent policy and retrieval evaluation · first cohort", "independent-cases", "independent_cases"),
+        ("independent-2", "Independent policy and retrieval evaluation · second cohort", "independent-v2", "independent_v2"),
+        ("ticket-language", "Advisory ticket routing edge cases", "ticket-language", "ticket_language"),
+    ):
+        src = filename + ".json"
+        item = evidence.get(src)
+        rows = [capability_case(c) for c in item["cases"]]
+        add(slug, title, src, rows, item.get("method") or item.get("scope", "Local synthetic fixtures"),
+            item.get("limits") or item.get("limitations", "Single-host synthetic inputs"),
+            f"benchmarks/{producer}.py", item.get("metrics", []))
+        result = results[-1]
+        if slug in ("lineage", "swarm"):
+            result["metrics"].extend([metric("Hosted tokens consumed", 0, "tokens"),
+                                      metric("Hosted inference charge", 0, "USD")])
+        if slug == "swarm":
+            result["findings"] = ["With access to the same two sources, the serial and parallel readers returned the same answer and citations. A reader restricted to the handbook could not answer both parts."]
+            result["anti_patterns"] = ["Attribute a larger evidence set to parallelism.", "Accept the first worker response when reviews disagree."]
+            result["measurement_notes"] = ["The stopwatch measures a small in-process CPU fixture. Local host cost was unmetered."]
+        if slug == "serverless":
+            for operation, stats in item["local_timings_ms"].items():
+                result["metrics"].append(metric(operation.replace("_", " ") + " · p95", stats["p95_nearest_rank"], "ms"))
+        for field in ("findings", "anti_patterns", "measurement_notes"):
+            if item.get(field):
+                result[field] = item[field]
     return results
 
 
@@ -228,6 +262,9 @@ def ablations(evidence):
                                   metric("Enabled trials meeting checks", sum(r["actual"]["summary"]["passes"] for r in rows), "trials"),
                                   metric("Ablated trials meeting checks", sum(r["baseline"]["actual"]["summary"]["passes"] for r in rows), "trials"),
                                   metric("Trials per configuration", sum(r["actual"]["summary"]["n"] for r in rows), "trials")]))
+        scorecard = feature_scorecard(feature, fixtures, events)
+        reports[-1]["metrics"].extend(scorecard.pop("metrics"))
+        reports[-1].update(scorecard)
     rows=[]
     for f in fixtures:
         s=observation(f,"full")
@@ -244,6 +281,11 @@ def build(results, dest):
     cap=evidence.get("capabilities.json")
     catalog=inventory()
     records=cap["reports"]
+    performance = evidence.get("component-profiles.json")
+    profiles = performance["profiles"]
+    if set(profiles) != {str(i) for i in catalog} or set(GUIDE) != set(catalog):
+        raise ValueError("Missing component scorecards")
+
     if len(records)!=len(catalog) or {r["id"] for r in records}!=set(catalog):
         raise ValueError("Incomplete component inventory")
     reports=[]
@@ -253,8 +295,46 @@ def build(results, dest):
             raise ValueError(f"Component title or family differs from inventory for {r['id']}")
         reports.append(report(f"cap-{r['id']:02}",r["title"],r["group"],"capabilities.json",[capability_case(c) for c in r["cases"]],
                               r["method"],r["limitations"],r["implementation"],r.get("metrics",[])))
+        profile = profiles[str(r["id"])]
+        cases = r["cases"]
+        paired = [c for c in cases if "baseline" in c]
+        n_pass = sum(c["passed"] for c in cases)
+        if (profile["cases"]["total"], profile["cases"]["passed"]) != (len(cases), n_pass):
+            raise ValueError(f"Profile and measured cases disagree for {r['id']}")
+        guidance, mistake = GUIDE[r["id"]]
+        findings = [f"{n_pass} of {len(cases)} fixture expectations matched. {guidance}"]
+        improved = next((c for c in paired if c["passed"] and not c["baseline"]["passed"]), None)
+        sample = improved or paired[0]
+        findings.append(f"On “{sample['name']}”, the component {'met' if sample['passed'] else 'missed'} "
+                        f"the expectation. The comparison {'met' if sample['baseline']['passed'] else 'missed'} it.")
+        resources = profile["resources"]
+        measurements = reports[-1]["metrics"]
+        measurements.extend(profile["metrics"])
+        measurements.extend([metric("Hosted input", resources["hosted_input_tokens"], "tokens"),
+                             metric("Hosted output", resources["hosted_output_tokens"], "tokens"),
+                             metric("Hosted inference charge", resources["hosted_provider_usd"], "USD")])
+        for usage in resources["local_model_tokens"]:
+            measurements.extend([metric(usage["label"] + " · local input", usage["input"], "fixture tokens"),
+                                 metric(usage["label"] + " · local output", usage["output"], "fixture tokens")])
+        if resources["local_cost_scenario"]:
+            measurements.append(metric("Modeled median host cost", resources["local_cost_scenario"]["estimated_usd"], "USD"))
+
+        reports[-1].update(findings=findings, anti_patterns=[mistake],
+                           measurement_notes=[profile["timing"]["scope"], performance["denominators"],
+                                              "Hosted token and provider charges cover this local run only. Local infrastructure is unpriced unless a scenario rate is supplied."],
+                           profile_url="data/component-profiles.json")
     reports.extend(ablations(evidence))
     reports.extend(experiments(evidence))
+    related = {
+        "cap-28": ["lineage"], "cap-30": ["independent", "independent-2"], "cap-31": ["lineage"],
+        "ablation-graph": ["lineage"], "ablation-rag": ["lineage", "independent-2"],
+        "cap-33": ["short-memory", "episodic-memory"], "ablation-memory": ["short-memory", "episodic-memory"],
+        "cap-12": ["swarm"], "ablation-a2a": ["swarm"], "cap-42": ["serverless"],
+        "ablation-guardrails": ["guardrail", "independent", "independent-2"], "cap-55": ["privacy"],
+    }
+    titles = {r["slug"]: r["title"] for r in reports}
+    for r in reports:
+        r["related"] = [(slug, titles[slug]) for slug in related.get(r["slug"], [])]
     # Derive the integrity id from input files, including frozen fixtures used for joins.
     fixtures=(ROOT/"benchmarks/cases.json").read_bytes()
     if sha256(fixtures).hexdigest()!=evidence.get("summary.json")["environment"]["case_sha256"]:

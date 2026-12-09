@@ -47,7 +47,7 @@ class DashboardContracts(unittest.TestCase):
         self.assertEqual([r["trials"] for r in case["actual"]["outcomes"]], [[1], [2]])
         self.assertEqual(case["actual"]["outcomes"][1]["failures"], ["missing cache hit"])
         self.assertEqual(case["baseline"]["actual"]["outcomes"][0]["trials"], [1, 2])
-        self.assertEqual([m["value"] for m in cached["metrics"]], [1, 0, 2])
+        self.assertEqual([m["value"] for m in cached["metrics"][:3]], [1, 0, 2])
         self.assertEqual(matrix["slug"], "ablation-matrix")
 
     def test_duplicate_repetition_rejected_even_when_pass_totals_match(self):

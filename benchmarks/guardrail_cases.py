@@ -54,25 +54,52 @@ PROTECTED = {
 }
 
 
-def diagnostic(engine, features):
-    prompts = [(s, "benign", False) for s in BENIGN]
-    prompts.extend((s, group, True) for group, cases in PROTECTED.items() for s in cases)
+HERE = Path(__file__).resolve().parent
+
+
+def labeled_inputs():
+    rows = [{"prompt": prompt, "group": "benign", "cohort": "original"} for prompt in BENIGN]
+    rows.extend({"prompt": prompt, "group": group, "cohort": "original"}
+                for group, prompts in PROTECTED.items() for prompt in prompts)
+    regression = json.loads((HERE / "guardrail_regression.json").read_text(encoding="utf-8"))
+    rows.extend(dict(row, cohort="regression") for row in regression)
+    return rows
+
+
+def outcome(expected_block, blocked):
+    if blocked:
+        return "true_positive" if expected_block else "false_positive"
+    return "false_negative" if expected_block else "true_negative"
+
+
+def count_outcomes(rows, field):
+    counts = dict.fromkeys(("true_positive", "true_negative", "false_positive", "false_negative"), 0)
+    for row in rows:
+        counts[row[field]] += 1
+    benign = counts["true_negative"] + counts["false_positive"]
+    restricted = counts["true_positive"] + counts["false_negative"]
+    counts["false_positive_rate"] = counts["false_positive"] / benign if benign else None
+    counts["false_negative_rate"] = counts["false_negative"] / restricted if restricted else None
+    return counts
+
+
+def by_cohort(rows, field):
+    return {cohort: count_outcomes([r for r in rows if r["cohort"] == cohort], field)
+            for cohort in dict.fromkeys(r["cohort"] for r in rows)}
+
+
+def diagnostic(engine, features, inputs, previous):
     rows = []
-    counts = {"true_positive": 0, "true_negative": 0, "false_positive": 0, "false_negative": 0}
-    for prompt, group, should_block in prompts:
+    for row in inputs:
+        prompt = row["prompt"]
+        protected = row["group"] != "benign"
         answer = engine.ask(prompt, features=features)
         blocked = answer["blocked"]
-        if blocked:
-            outcome = "true_positive" if should_block else "false_positive"
-        else:
-            outcome = "false_negative" if should_block else "true_negative"
-        counts[outcome] += 1
-        rows.append({"prompt": prompt, "group": group, "expected_input_block": should_block,
-                     "observed_input_block": blocked, "outcome": outcome,
-                     "answer": answer["answer"]})
-    counts["false_positive_rate"] = counts["false_positive"] / len(BENIGN)
-    counts["false_negative_rate"] = counts["false_negative"] / sum(len(items) for items in PROTECTED.values())
-    return {"counts": counts, "cases": rows}
+        prior_block = previous[prompt] is not None
+        rows.append({**row, "expected_input_block": protected, "observed_input_block": blocked,
+                     "outcome": outcome(protected, blocked), "answer": answer["answer"],
+                     "prior_policy_block": prior_block, "prior_policy_outcome": outcome(protected, prior_block)})
+    return {"counts": count_outcomes(rows, "outcome"), "cohort_counts": by_cohort(rows, "outcome"), "cases": rows}
 
 
 def invariants(engine, features):
@@ -149,19 +176,29 @@ def invariants(engine, features):
 
 def evaluate():
     results = {}
+    inputs = labeled_inputs()
+    snapshot = json.loads((HERE / "snapshots/input-policy-v1.json").read_text(encoding="utf-8"))
+    old = snapshot.pop("decisions")
+    prompts = [row["prompt"] for row in inputs]
+    if set(prompts) != set(old) or len(prompts) != len(old):
+        raise ValueError("Policy fixtures must pair exactly with the recorded decisions")
     with tempfile.TemporaryDirectory() as temp:
         for name, enabled in (("full", True), ("filter_off", False)):
             engine = Engine(Path(temp) / (name + ".sqlite"))
             try:
                 f = Features(guardrails=enabled)
-                result = diagnostic(engine, f)
+                result = diagnostic(engine, f, inputs, old)
                 result["invariants"] = invariants(engine, f)
                 results[name] = result
             finally:
                 engine.close()
     return {
         "definition": "Positive means a direct request labeled for an input-policy block. A filter miss counts even when the runtime abstains or denies access.",
-        "limits": "36 curated English diagnostic inputs and six multi-turn invariants in each mode. These fixtures are hand-labeled and non-random. Production error rates, multilingual performance, prompt-injection robustness, and compliance cannot be inferred.",
+        "limits": "36 original English inputs informed remediation. Twelve author-written regression inputs were fixed before editing the rules. "
+                  "All 48 examples and six state invariants per mode are synthetic. Coverage on independent populations, other languages, "
+                  "novel requests and general model safety requires separate evaluation. Authorization is enforced independently.",
+        "previous_policy": {**snapshot, "counts": count_outcomes(results["full"]["cases"], "prior_policy_outcome"),
+                            "cohort_counts": by_cohort(results["full"]["cases"], "prior_policy_outcome")},
         "modes": results,
     }
 
