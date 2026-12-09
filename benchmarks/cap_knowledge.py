@@ -19,6 +19,10 @@ SCOPE = ("sandbox", "docs", "reader")
 
 
 def case(name, inputs, expected, actual, **more):
+    if "baseline" in more:
+        observed = more["baseline"]
+        more["baseline"] = {"actual": observed, "passed": observed == expected,
+                            "method": more.pop("baseline_label")}
     return {"name": name, "input": inputs, "expected": expected, "actual": actual,
             "passed": actual == expected, **more}
 

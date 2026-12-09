@@ -1,6 +1,20 @@
 # AI factory build and benchmark report
 
-The [interactive benchmark dashboard](studio/benchmarks/index.html) contains the current local run for the complete capability inventory. The release report below records the earlier application evaluation.
+## Component inventory and end-to-end results
+
+The [dashboard](studio/benchmarks/index.html) links 87 detail reports with inputs, observed outputs, comparison runs and raw evidence. The local inventory contains 59 capabilities and 218 synthetic cases. All 208 required checks passed. Hybrid retrieval met nine of ten observational expectations, including an intended abstention. It returned no answer for “How do I reclaim an overpayment?” Every capability has at least one measured comparison. [Inventory evidence](results/capabilities.json) · [Pilot scope by capability](benchmarks/CAPABILITY_GUIDE.md)
+
+| Experiment | Local result |
+|---|---|
+| Connected support app | All eight scenarios passed. The two tenants received different, cited retention periods. Pending and rejected reviews withheld the reply. [Reference app report](studio/benchmarks/reference-app.html) |
+| Hybrid retrieval | 9/10 expected top results or abstentions, compared with 4/10 for lexical search on the same inputs. [Query results](studio/benchmarks/library.html) |
+| Guardrail detection | The input filter blocked 13 of 18 restricted prompts and incorrectly blocked 3 of 18 permitted prompts. Six separate state-boundary checks passed. [Prompt-level results](studio/benchmarks/guardrail.html) |
+| Offline learning | After promotion, the router matched eight of eight expected labels, up from five. Rollback restored the earlier answers. The same eight cases were used to gate promotion. [Learning report](studio/benchmarks/learning.html) |
+| Runtime and recovery | The 2,080-call feature matrix completed. The Docker smoke test retained scoped state across restart under a non-root UID. [Ablations](studio/benchmarks/ablation-matrix.html) · [Container evidence](studio/benchmarks/container.html) |
+
+The timings and price scenarios describe local processes or modeled inputs. A production rollout still needs cloud cold-start and failover measurements, trusted identity integration, and privacy and security qualification.
+
+## Earlier application release evaluation
 
 **9 December 2026 · local release candidate**
 

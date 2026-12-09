@@ -36,9 +36,16 @@ def assemble(suites, catalog):
                 raise ValueError(f"Duplicate or unknown inventory id {key!r}")
             if not row["cases"] or not all(row.get(k) for k in ("method", "limitations", "implementation")):
                 raise ValueError(f"Missing experiment evidence for {key}")
+            if not any("baseline" in case for case in row["cases"]):
+                raise ValueError(f"Missing paired comparison for {key}")
             for case in row["cases"]:
                 if not {"name","input","expected","actual","passed"} <= case.keys() or type(case["passed"]) is not bool:
                     raise ValueError(f"Invalid case in inventory record {key}")
+                if "baseline" in case:
+                    baseline = case["baseline"]
+                    if (not isinstance(baseline, dict) or "actual" not in baseline
+                            or type(baseline.get("passed")) is not bool):
+                        raise ValueError(f"Invalid comparison in inventory record {key}")
             spec = catalog[key]
             records[key] = dict(row, title=spec["capability"], group=spec["family"], suite=suite)
     if records.keys() != catalog.keys():
@@ -64,9 +71,13 @@ def main():
         f.write("\n")
     Path(f.name).replace(args.output/"capabilities.json")
     cases = [c for r in result["reports"] for c in r["cases"]]
-    misses = sum(not c["passed"] for c in cases)
-    print(f"{len(result['reports'])} capabilities, {len(cases)} cases, {misses} failed expectations")
-    return int(any(not c["passed"] and c.get("gate", True) for c in cases))
+    required = [c for c in cases if c.get("gate", True)]
+    observed = [c for c in cases if not c.get("gate", True)]
+    required_pass = sum(c["passed"] for c in required)
+    print(f"{len(result['reports'])} capabilities, {len(cases)} cases; "
+          f"{required_pass}/{len(required)} required checks passed, "
+          f"{sum(c['passed'] for c in observed)}/{len(observed)} observational expectations met")
+    return int(required_pass != len(required))
 
 
 if __name__ == "__main__":

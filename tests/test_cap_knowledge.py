@@ -101,7 +101,7 @@ class KnowledgePrimitives(unittest.TestCase):
         for row in rows:
             self.assertTrue(row["method"] and row["implementation"] and row["limitations"])
             self.assertGreaterEqual(len(row["cases"]), 2)
-            self.assertTrue(any("baseline" in c and c["baseline_label"] for c in row["cases"]))
+            self.assertTrue(any("baseline" in c and c["baseline"]["method"] for c in row["cases"]))
             for case in row["cases"]:
                 with self.subTest(row=row["id"], case=case["name"]):
                     self.assertEqual(case["passed"], case["actual"] == case["expected"])

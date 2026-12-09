@@ -1,6 +1,7 @@
 name: Test and release
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -48,6 +49,7 @@ jobs:
           python3 -m benchmarks.dataops_cases --output results
           python3 -m benchmarks.connector_cases --output results
           python3 -m benchmarks.estimator_cases --output results
+          python3 -m benchmarks.pilot_cases --output results
           python3 -m benchmarks.capabilities --output results
       - name: Build and smoke-test the Docker package
         run: python3 -m benchmarks.container_smoke --output results

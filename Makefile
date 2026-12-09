@@ -1,5 +1,5 @@
 PYTHON ?= python3
-PANELS = run decision_cases platform_cases governance_cases library_cases checkpoint_cases learning_cases guardrail_cases http_cases protocol_cases monitor_cases dataops_cases connector_cases estimator_cases capabilities
+PANELS = run decision_cases platform_cases governance_cases library_cases checkpoint_cases learning_cases guardrail_cases http_cases protocol_cases monitor_cases dataops_cases connector_cases estimator_cases pilot_cases capabilities
 
 .PHONY: test bench container verify serve dashboard
 test:

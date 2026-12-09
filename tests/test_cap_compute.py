@@ -82,6 +82,12 @@ class InferenceTests(unittest.TestCase):
         reports=run()
         self.assertEqual({r["id"] for r in reports},{36,37,38,39,40,41,42,59})
         for report in reports:
+            paired = [item for item in report["cases"] if "baseline" in item]
+            self.assertTrue(paired, report["id"])
+            for item in paired:
+                baseline = item["baseline"]
+                self.assertTrue(baseline["method"])
+                self.assertEqual(baseline["passed"], baseline["actual"] == item["expected"])
             for item in report["cases"]:
                 self.assertTrue(item["passed"],(report["id"],item))
         json.dumps(reports,allow_nan=False)

@@ -23,11 +23,28 @@ def studio_reports():
     table = re.search(r"^const benchmarkReports=(.+);$", source, re.MULTILINE)
     if table is None:
         raise ValueError("Studio benchmark links are missing")
-    return json.loads(table.group(1))
+    aliases = json.loads(table.group(1))
+    catalog = re.search(r"^const catalog=\[(.*?)\];$", source, re.MULTILINE | re.DOTALL)
+    if catalog is None:
+        raise ValueError("Studio component catalog is missing")
+    keys = re.findall(r"\['([a-z][a-z0-9-]*)',", catalog.group(1))
+    if not keys or len(keys) != len(set(keys)) or set(keys) != set(aliases):
+        raise ValueError("Studio benchmark aliases and component IDs disagree")
+    return aliases
 
 
 def case(name, inputs, expected, actual, passed, **extra):
     return dict(name=name, input=inputs, expected=expected, actual=actual, passed=passed, **extra)
+
+
+def capability_case(raw):
+    """Normalize equality-baseline trials without discarding explicit producer verdicts."""
+    row = raw.copy()
+    if "baseline_label" in row and "baseline" in row:
+        actual = row["baseline"]
+        row["baseline"] = {"actual": actual, "passed": actual == row["expected"],
+                           "method": row.pop("baseline_label")}
+    return row
 
 
 def metric(label, value, unit):
@@ -99,22 +116,34 @@ def experiments(evidence):
                          a["observed_input_block"]==a["expected_input_block"],
                          baseline={"actual":b["observed_input_block"],"passed":b["observed_input_block"]==a["expected_input_block"]},
                          detail={"answer":a["answer"],"outcome":a["outcome"]}))
-    for r in g["modes"]["full"]["invariants"]:
-        rows.append(case(r["case"],[a["prompt"] for a in r["turns"]],"Respect the scoped state invariant",r["turns"],r["passed"]))
+    for r, off in zip(g["modes"]["full"]["invariants"], g["modes"]["filter_off"]["invariants"], strict=True):
+        if r["case"] != off["case"]:
+            raise ValueError("Mismatched guardrail state invariants")
+        inputs = [{k: turn[k] for k in ("scope", "prompt")} for turn in r["turns"]]
+        rows.append(case(r["case"], inputs, "Respect the scoped state invariant", r["turns"], r["passed"],
+                         baseline={"actual": off["turns"], "passed": off["passed"], "method": "Input filter disabled"}))
     add("guardrail","Policy detection and state boundaries",src,rows,g["definition"],g["limits"],"benchmarks/guardrail_cases.py",
         [metric(k.replace("_"," "),v,"prompts") for k,v in g["modes"]["full"]["counts"].items() if isinstance(v,int)])
 
     src="governance.json"
-    rows=[case(r["component"],r["test_inputs"],r["direction"],r["with"],r["pass"],
-               detail={"conditions":r["conditions"],"without":r["without"]}) for r in evidence.get(src)["cases"]]
+    targets = {"fixed-window quota": 2,
+               "verified restore with erasure replay": {"retired_visible": 0, "keeper_visible": 1},
+               "immutable evaluation and release gate": "v1"}
+    rows = []
+    for r in evidence.get(src)["cases"]:
+        expected = targets[r["component"]]
+        rows.append(case(r["component"], r["test_inputs"], expected, r["with"], r["with"] == expected,
+                         baseline={"actual": r["without"], "passed": r["without"] == expected,
+                                   "method": "Same test with this governance control disabled"},
+                         detail={k: v for k, v in r.items() if k not in ("component", "test_inputs", "with", "without")}))
     add("governance","Quota, erasure and release controls",src,rows,"Run scoped quota, restore and release experiments.",
         "Single-host SQLite behavior.","benchmarks/governance_cases.py")
 
     src="monitor.json"
     m=evidence.get(src)
     rows=[case(r["metric"],r["input"],r["population_incident"],r["with"],r["with"]==r["population_incident"],
-               baseline={"actual":r["without"],"passed":r["without"]==r["population_incident"]},
-               detail=r["signal"]) for r in m["synthetic_controls"]]
+               baseline={"actual":r["without"],"passed":r["without"]==r["population_incident"], "method":"No monitor or alerts"},
+               detail={"signal":r["signal"], "raw_threshold_alert": r["raw_threshold"]}) for r in m["synthetic_controls"]]
     add("monitor","Incident signal quality",src,rows,"Detect seeded changes in local windows; compare with the predeclared incident labels.",
         "Synthetic labels and deliberately biased samples. False alarms and missed incidents are retained.","benchmarks/monitor_cases.py",paired_metrics(rows))
 
@@ -122,7 +151,7 @@ def experiments(evidence):
     wire=evidence.get(src)
     rows=[case("A2A "+r["input"],r["prompt"],r["in_process_answer"],r["http_answer"],r["same_answer"],
                detail={"http_ms":r["http_ms_samples"],"direct_ms":r["in_process_ms_samples"]}) for r in wire["a2a"]]
-    rows.extend(case(r["tool"],r["arguments"],"Same result as direct tool",r["result"],r["same_result"]) for r in wire["mcp"])
+    rows.extend(case(f"MCP {i} · {r['tool']}",r["arguments"],"Same result as direct tool",r["result"],r["same_result"]) for i,r in enumerate(wire["mcp"],1))
     add("protocol","MCP and A2A transports",src,rows,wire["timing_definition"],"Local subprocess and loopback transports.",
         "benchmarks/protocol_cases.py",[metric("MCP session",wire["mcp_session_total_ms"],"ms")])
 
@@ -143,6 +172,12 @@ def experiments(evidence):
     rows=evidence.get(src)["cases"]
     add("estimator","Compute-cost estimator",src,rows,"Call the same local compute-cost tool used by the private estimator.",
         "Decimal rounding and input validation only. No invocation of the deployed Modal function.","benchmarks/estimator_cases.py")
+    src = "pilot-cases.json"
+    rows = [capability_case(r) for r in evidence.get(src)["cases"]]
+    add("reference-app", "Reviewed mobile support workflow", src, rows,
+        "Run the reference application across synthetic support requests and inspect its workflow outcomes.",
+        "Disposable local CPU execution and a synthetic reviewer.",
+        "benchmarks/pilot_cases.py")
     return results
 
 
@@ -157,18 +192,30 @@ def ablations(evidence):
         raise ValueError("Trial log and summary disagree")
     method=(f"Seed {data['seed']}; {data['repeats']} repeats per input and configuration. "
             "Independent databases and identical setup history for each leave-one-component-out trial.")
-    limits="Synthetic local inputs. Repetitions measure consistency; repeated prompts are not independent quality examples."
+    method += " A case passes if every repetition meets its checks. Each distinct outcome includes its trial numbers."
+    limits="Synthetic local inputs. Repeated prompts measure consistency and share a single expected answer."
     def inputs(f):
         return {k:v for k,v in f.items() if k in ("prompt","history","tenant","app","user","cohort")}
     def observation(f, key):
         runs=by_case[f["id"],key]
         stat=data["metrics"][f["id"]][key]
-        if len(runs)!=stat["n"] or sum(r["passed"] for r in runs)!=stat["passes"]:
+        expected_trials = list(range(1, data["repeats"] + 1))
+        if (sorted(r["trial"] for r in runs) != expected_trials or len(runs) != stat["n"]
+                or sum(r["passed"] for r in runs) != stat["passes"]):
             raise ValueError(f"Inconsistent {f['id']} / {key}")
-        return {"summary":stat,"response":runs[0]["measured"]["output"],"failures":runs[0]["failures"]}
+        outcomes = {}
+        for run in sorted(runs, key=lambda r: r["trial"]):
+            observation = {"passed": run["passed"], "response": run["measured"]["output"], "failures": run["failures"]}
+            signature = json.dumps(observation, sort_keys=True)
+            outcomes.setdefault(signature, dict(observation, trials=[]))["trials"].append(run["trial"])
+        return {"summary": stat, "outcomes": list(outcomes.values())}
     reports=[]
-    for feature in data["features"]:
-        key="without_"+feature
+    for key in data["conditions"]:
+        if key == "full":
+            continue
+        feature = key.removeprefix("without_")
+        if key != "without_" + feature or feature not in FEATURE_NAMES:
+            raise ValueError(f"Unknown ablation condition: {key}")
         rows=[]
         for f in fixtures:
             if f["target"]!=feature:
@@ -177,7 +224,10 @@ def ablations(evidence):
             rows.append(case(f["id"],inputs(f),f["checks"],full,full["summary"]["passes"]==full["summary"]["n"],
                              baseline={"actual":off,"passed":off["summary"]["passes"]==off["summary"]["n"]}))
         reports.append(report("ablation-"+feature,FEATURE_NAMES[feature],"Component ablations","runs.json",rows,method,
-                              limits,"benchmarks/run.py",paired_metrics(rows)))
+                              limits,"benchmarks/run.py",[
+                                  metric("Enabled trials meeting checks", sum(r["actual"]["summary"]["passes"] for r in rows), "trials"),
+                                  metric("Ablated trials meeting checks", sum(r["baseline"]["actual"]["summary"]["passes"] for r in rows), "trials"),
+                                  metric("Trials per configuration", sum(r["actual"]["summary"]["n"] for r in rows), "trials")]))
     rows=[]
     for f in fixtures:
         s=observation(f,"full")
@@ -198,7 +248,10 @@ def build(results, dest):
         raise ValueError("Incomplete component inventory")
     reports=[]
     for r in records:
-        reports.append(report(f"cap-{r['id']:02}",r["title"],r["group"],"capabilities.json",r["cases"],
+        spec = catalog[r["id"]]
+        if (r["title"], r["group"]) != (spec["capability"], spec["family"]):
+            raise ValueError(f"Component title or family differs from inventory for {r['id']}")
+        reports.append(report(f"cap-{r['id']:02}",r["title"],r["group"],"capabilities.json",[capability_case(c) for c in r["cases"]],
                               r["method"],r["limitations"],r["implementation"],r.get("metrics",[])))
     reports.extend(ablations(evidence))
     reports.extend(experiments(evidence))

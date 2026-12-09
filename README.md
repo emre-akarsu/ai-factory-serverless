@@ -14,6 +14,10 @@ Open the [interactive dashboard](studio/benchmarks/index.html) after cloning the
 
 Python 3.12 and Docker with Compose are sufficient for the full local run. The component experiments use synthetic inputs. The [component guide](benchmarks/CAPABILITY_GUIDE.md) describes the public APIs and what each implementation demonstrates.
 
+## Run the multi-agent reference app
+
+From the repository root, run `python3 factory_pilot.py --review approve`. Two local agents retrieve a tenant-specific retention policy, verify its source bytes and return a cited answer after the simulated reviewer approves it. Try `--tenant south` to use a second tenant's handbook, omit `--review approve` to hold the reply, or use `--budget-micro-usd 1` to test admission. The JSON output includes the decision, citation, event history and modeled cost. Each run starts with disposable local state.
+
 ## Run locally
 
 From this directory on Linux or macOS:
