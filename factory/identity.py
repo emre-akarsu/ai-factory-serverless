@@ -125,7 +125,9 @@ class IdentityVerifier:
             claims = jwt.decode(token, keys[header["kid"]], algorithms=["RS256"], issuer=issuer,
                                 audience=audience, options={"strict_aud": True, "require":
                                 ["iss", "aud", "sub", "iat", "exp", "client_id", "jti"]})
-            if (any(type(claims[k]) is not int for k in ("iat", "exp"))
+            # Keep the one-audience contract on hosts with older system JWT packages, too.
+            if (claims["aud"] != audience or claims["iss"] != issuer
+                    or any(type(claims[k]) is not int for k in ("iat", "exp"))
                     or ("nbf" in claims and type(claims["nbf"]) is not int)
                     or not 0 < claims["exp"] - claims["iat"] <= lifetime
                     or not all(bounded_text(claims[k], 256) for k in ("sub", "client_id", "jti"))
