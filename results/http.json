@@ -1,0 +1,260 @@
+{
+  "prompt": "What is the Atlas recovery window?",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "summary": {
+    "ready_ms": {
+      "n": 10,
+      "p50": 149.414,
+      "p95": 199.554
+    },
+    "first_from_launch_ms": {
+      "n": 10,
+      "p50": 157.781,
+      "p95": 209.246
+    },
+    "first_request_ms": {
+      "n": 10,
+      "p50": 9.548,
+      "p95": 13.246
+    },
+    "warm_ms": {
+      "n": 80,
+      "p50": 5.957,
+      "p95": 11.014
+    },
+    "burst_ms": {
+      "n": 40,
+      "p50": 15.345,
+      "p95": 30.837
+    },
+    "four_wall_ms": {
+      "n": 10,
+      "p50": 28.995,
+      "p95": 44.993
+    }
+  },
+  "trials": [
+    {
+      "ready_ms": 162.853,
+      "first_from_launch_ms": 174.163,
+      "first_request_ms": 11.29,
+      "warm_ms": [
+        5.897,
+        6.069,
+        7.512,
+        5.752,
+        8.286,
+        6.999,
+        5.098,
+        5.743
+      ],
+      "burst_ms": [
+        12.62,
+        28.121,
+        20.185,
+        15.887
+      ],
+      "four_wall_ms": 29.487
+    },
+    {
+      "ready_ms": 121.709,
+      "first_from_launch_ms": 133.977,
+      "first_request_ms": 12.253,
+      "warm_ms": [
+        5.969,
+        5.481,
+        5.851,
+        5.077,
+        5.286,
+        5.143,
+        7.869,
+        6.777
+      ],
+      "burst_ms": [
+        27.822,
+        12.651,
+        8.712,
+        17.998
+      ],
+      "four_wall_ms": 28.503
+    },
+    {
+      "ready_ms": 128.277,
+      "first_from_launch_ms": 141.537,
+      "first_request_ms": 13.246,
+      "warm_ms": [
+        6.301,
+        5.959,
+        9.579,
+        5.786,
+        6.526,
+        6.569,
+        6.669,
+        7.946
+      ],
+      "burst_ms": [
+        11.619,
+        16.371,
+        7.602,
+        27.684
+      ],
+      "four_wall_ms": 33.816
+    },
+    {
+      "ready_ms": 166.246,
+      "first_from_launch_ms": 175.923,
+      "first_request_ms": 9.661,
+      "warm_ms": [
+        6.621,
+        5.189,
+        6.045,
+        6.096,
+        5.797,
+        5.18,
+        5.696,
+        6.745
+      ],
+      "burst_ms": [
+        9.023,
+        11.63,
+        15.611,
+        25.453
+      ],
+      "four_wall_ms": 27.302
+    },
+    {
+      "ready_ms": 143.465,
+      "first_from_launch_ms": 152.408,
+      "first_request_ms": 8.927,
+      "warm_ms": [
+        5.205,
+        4.294,
+        6.198,
+        5.513,
+        8.279,
+        5.993,
+        6.267,
+        4.975
+      ],
+      "burst_ms": [
+        8.142,
+        10.518,
+        26.387,
+        14.957
+      ],
+      "four_wall_ms": 27.553
+    },
+    {
+      "ready_ms": 155.363,
+      "first_from_launch_ms": 163.155,
+      "first_request_ms": 7.779,
+      "warm_ms": [
+        5.9,
+        4.889,
+        5.375,
+        4.896,
+        4.695,
+        4.927,
+        5.499,
+        4.286
+      ],
+      "burst_ms": [
+        10.339,
+        13.776,
+        26.384,
+        15.079
+      ],
+      "four_wall_ms": 27.849
+    },
+    {
+      "ready_ms": 126.945,
+      "first_from_launch_ms": 135.597,
+      "first_request_ms": 8.637,
+      "warm_ms": [
+        6.419,
+        5.255,
+        5.009,
+        5.041,
+        5.317,
+        4.788,
+        10.771,
+        6.123
+      ],
+      "burst_ms": [
+        14.837,
+        9.831,
+        27.006,
+        15.938
+      ],
+      "four_wall_ms": 28.339
+    },
+    {
+      "ready_ms": 199.554,
+      "first_from_launch_ms": 209.246,
+      "first_request_ms": 9.678,
+      "warm_ms": [
+        5.458,
+        7.431,
+        5.955,
+        4.278,
+        6.215,
+        5.319,
+        4.996,
+        4.353
+      ],
+      "burst_ms": [
+        9.642,
+        11.594,
+        28.504,
+        14.833
+      ],
+      "four_wall_ms": 30.343
+    },
+    {
+      "ready_ms": 134.126,
+      "first_from_launch_ms": 143.575,
+      "first_request_ms": 9.435,
+      "warm_ms": [
+        11.014,
+        7.78,
+        9.2,
+        12.313,
+        12.536,
+        12.356,
+        11.649,
+        8.39
+      ],
+      "burst_ms": [
+        11.376,
+        16.277,
+        31.136,
+        18.659
+      ],
+      "four_wall_ms": 32.735
+    },
+    {
+      "ready_ms": 160.764,
+      "first_from_launch_ms": 169.964,
+      "first_request_ms": 9.187,
+      "warm_ms": [
+        6.287,
+        5.915,
+        4.753,
+        5.646,
+        6.05,
+        6.534,
+        5.976,
+        8.387
+      ],
+      "burst_ms": [
+        12.572,
+        30.837,
+        24.591,
+        41.705
+      ],
+      "four_wall_ms": 44.993
+    }
+  ],
+  "method": "Ten fresh processes and databases on loopback, one first ask, eight warm sequential repeats and a four-request burst. No Modal allocation, network round trip to a region or image pull."
+}

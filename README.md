@@ -1,0 +1,41 @@
+# Factory Ops
+
+A mobile web app and reusable runtime for low-volume agentic apps. The sample operator can answer questions about a service handbook, ingest private documents, route tickets, recover a saved preference, and approve a CRM change. The runtime runs on CPU with Python 3.12 and SQLite. Its answer engine extracts cited records. A supervised local classifier routes tickets. Inference, tests and benchmarks require no model credentials.
+
+## Run locally
+
+From this directory on Linux or macOS:
+
+```sh
+./manage check
+./manage serve
+```
+
+Open `http://127.0.0.1:8180`. In a second terminal run `./manage token` and enter the value in the app. The launcher generates a private operator credential and saves the database in `~/.local/share/factory-ops`. Set `--state /private/directory` on both commands to choose another instance. The port binds to loopback. [Developer deployment profile](app.json) · [Local container alternative](compose.yaml)
+
+| Try this in the app | Behavior |
+|---|---|
+| `What is the Atlas recovery window?` | Extracts the 24-hour window and cites the handbook |
+| `Who owns Orion?` | Traverses the owner edge and shows the two source IDs |
+| `Add document redleaf: Reimbursement takes seven business days.` then `When can I get my money back?` | Searches a private document through a scoped synonym index |
+| `Remember my region is Dublin` then `What is my region?` | Saves and reads a preference in the authenticated scope |
+| `Classify ticket: My invoice has a duplicate charge` | Runs the advisory ticket model |
+| `Plan a rollback for atlas` | Runs a bounded planning skill |
+| `Estimate cost for 90 minutes at $0.20 per hour` | Calls the read-only cost tool |
+| `Delegate incident P1 to triage` | Delegates to the triage specialist |
+| `Dry run set CRM account northstar stage pilot` | Returns a proposed change and its digest |
+| `Approve proposal <digest>` then `Run next approved job` | Queues and applies the approved change once. `Show receipt <digest>` reads the result |
+
+Clients set an Authorization bearer and POST a JSON object with a single `prompt` field to `/v1/ask`. The server resolves app, tenant and user from the credential. Browser users enter their token in page memory. Private document commands and memory are intended for synthetic demo data on the hosted pilot. `/v1/forget` clears the active subject’s live state. Permanent retirement and restore-time erasure replay are separate operator commands. [Local SDK and bounded recovery review](client.py) · [Operator tools](admin.py) · [Protocol adapters](interoperability/README.md)
+
+## Configure an app and release it
+
+Keep this directory at the repository root, including `.github/`. Edit `app.json` to enable the features each app needs. Run `./manage check` before serving the profile. The profile accepts `rag`, `graph`, `vector`, `memory`, `cache`, `skills`, `mcp`, `a2a`, `decision`, `loop` and `explain`. Dependencies matter: graph and vector retrieval both require RAG. One deployment profile currently applies to every app using that deployment. Separate deployments can use different profiles. The optional credential registry maps independent principals to application and tenant scopes in one deployment. The public, synthetic handbook and approved advisory model are shared.
+
+Run `make test` or `make verify` for the same local tests and experiments. Python, Make, local loopback access and Docker with Compose v2 are needed for the complete packaging check. The bundled evidence is a recorded run. Rerunning overwrites the generated result files. [CI workflow](.github/workflows/ci.yml) · [Experiment index](benchmarks/README.md)
+
+The Modal release bundles the app and its profile, scales to zero containers and wakes on an incoming request. Releasing requires a trusted repo, a private Modal identity and account-side verification of the zero-out-of-pocket settings. The [operations guide](OPERATIONS.md) details free CI choices, secrets, quotas, release and rollback. Default ephemeral storage resets private state when the container is replaced. Optional single-writer checkpoints persist small state. Neither profile is qualified for multi-region production.
+
+## Read the evidence
+
+[Final build and benchmark report](REPORT.md) · [Detailed ablation results and exact prompts](results/report.md) · [59-capability inventory and enterprise launch gates](COVERAGE.md) · [Raw per-request results](results/runs.json)

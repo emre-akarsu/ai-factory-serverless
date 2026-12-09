@@ -1,0 +1,46 @@
+{
+  "workspace": "emreakarsu",
+  "environment": "main",
+  "app": "factory-compute-estimator",
+  "function_id": "fu-iPJwlLfCe85SwGXsonw9Di",
+  "call_ids": [
+    "fc-01M9EG6MVRM80MTFM629CKW7A7",
+    "fc-01M9EG6S3GCE7XD3M7JXX9M0DR",
+    "fc-01M9EG6SPGEB1ZE8CASATH9Y7C",
+    "fc-01M9EG6T3VKNXPEYDD5QHWR7P5"
+  ],
+  "cases": [
+    {
+      "minutes": 90,
+      "usd_per_hour": "0.20",
+      "ok": true,
+      "text": "USD 0.30"
+    },
+    {
+      "minutes": 0,
+      "usd_per_hour": "9.99",
+      "ok": true,
+      "text": "USD 0.00"
+    },
+    {
+      "minutes": 1,
+      "usd_per_hour": "0.30",
+      "ok": true,
+      "text": "USD 0.01"
+    },
+    {
+      "minutes": -1,
+      "usd_per_hour": "0.20",
+      "ok": false,
+      "text": "minutes must be an integer between 0 and 999999"
+    }
+  ],
+  "verified_at": "2026-12-09T22:53:54.588018+00:00",
+  "deployment_url": "https://modal.com/apps/emreakarsu/main/deployed/factory-compute-estimator",
+  "post_validation": {
+    "app_id": "ap-0S7dJjHA1sZHCeSu2yZgBN",
+    "state": "deployed",
+    "active_tasks": 0,
+    "checked_at": "2026-12-09T22:54:38.282220+00:00"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "cases": 4,
+    "enabled_pass": 4,
+    "reduced_pass": 1
+  },
+  "cases": [
+    {
+      "id": "failed-schema-release",
+      "inputs": [
+        "apply schema v1",
+        "ALTER TABLE dataops_streams ADD COLUMN partial_expansion INTEGER",
+        "SELECT * FROM deliberately_missing_relation",
+        "inspect columns and migration history"
+      ],
+      "expected": {
+        "partially_applied": false,
+        "history": 1
+      },
+      "enabled": {
+        "partially_applied": false,
+        "history": 1
+      },
+      "reduced": {
+        "partially_applied": true,
+        "history": 1
+      },
+      "enabled_pass": true,
+      "reduced_pass": false,
+      "reduced_implementation": "Each DDL statement autocommits."
+    },
+    {
+      "id": "incremental-replay-and-deletion",
+      "inputs": [
+        {
+          "seq": 1,
+          "op": "upsert",
+          "id": "doc-7",
+          "text": "Approved fallback is Mercury"
+        },
+        "replay the first event",
+        "same source object at peer tenant",
+        {
+          "seq": 2,
+          "op": "delete",
+          "id": "doc-7"
+        }
+      ],
+      "expected": {
+        "replayed_without_new_version": true,
+        "remaining_here": 0,
+        "remaining_peer": 1
+      },
+      "enabled": {
+        "replayed_without_new_version": true,
+        "remaining_here": 0,
+        "remaining_peer": 1
+      },
+      "reduced": {
+        "replayed_without_new_version": false,
+        "remaining_here": 1,
+        "remaining_peer": 1
+      },
+      "enabled_pass": true,
+      "reduced_pass": false,
+      "reduced_implementation": "Add-only importer upserts even a duplicate event and skips delete events."
+    },
+    {
+      "id": "provider-exit-after-interrupted-erasure",
+      "inputs": [
+        "Remember my region is York",
+        "Peer remembers Oslo",
+        "Record subject retirement then interrupt cleanup",
+        "Export and import offline",
+        "Check retired principal quota and memory"
+      ],
+      "expected": {
+        "retired_subject_admitted": false,
+        "erased_value": null
+      },
+      "enabled": {
+        "retired_subject_admitted": false,
+        "erased_value": null
+      },
+      "reduced": {
+        "retired_subject_admitted": true,
+        "erased_value": "York"
+      },
+      "enabled_pass": true,
+      "reduced_pass": false,
+      "reduced_implementation": "Copy only the application SQLite file and initialize a new governance ledger."
+    },
+    {
+      "id": "portable-memory-negative-control",
+      "inputs": [
+        "Read peer subject's region at destination"
+      ],
+      "expected": "Oslo",
+      "enabled": "Oslo",
+      "reduced": "Oslo",
+      "enabled_pass": true,
+      "reduced_pass": true,
+      "reduced_implementation": "Copy only the application SQLite file."
+    }
+  ]
+}

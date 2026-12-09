@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!app.json
+!factory/
+!factory/*.py
+!factory/*.html
+!factory/*.json
+!interoperability/
+!interoperability/*.py

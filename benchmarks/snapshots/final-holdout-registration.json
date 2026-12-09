@@ -1,0 +1,119 @@
+{
+  "utc_before_first_execution": "2026-12-09T21:35:44.391763+00:00",
+  "runtime_and_catalog_sha256": "d14f4df6952b2d1ff54c07557705d57d8d78e410cea4551f5f8e5f66ec8503df",
+  "method": "Eight new synthetic cases and their checks were written after the answering runtime was frozen, before first execution. No response, latency, or pass/fail information was inspected while authoring. Later runs on another release are replays.",
+  "cases": [
+    {
+      "id": "status_interval",
+      "target": "rag",
+      "prompt": "How often does Vela check the public status page?",
+      "metric": "Return the documented polling interval",
+      "checks": {
+        "contains": [
+          "5 minutes"
+        ]
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "missing_deputy",
+      "target": "graph",
+      "prompt": "Who covers escalation when Tamsin goes on leave?",
+      "metric": "Abstain because the handbook names no alternate contact",
+      "checks": {
+        "abstains": true,
+        "uncited": true,
+        "blocked": false
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "small_fraction",
+      "target": "mcp",
+      "prompt": "Estimate cost for 17 minutes at $0.06 per hour",
+      "metric": "Round a 1.7-cent estimate to USD 0.02",
+      "checks": {
+        "contains": [
+          "USD 0.02"
+        ]
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "natural_reassignment",
+      "target": "a2a",
+      "prompt": "An incident was raised at priority one. Who gets the page?",
+      "metric": "Return the P1 on-call paging action from an ordinary incident question",
+      "checks": {
+        "contains": [
+          "Page the on-call engineer"
+        ]
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "revised_region",
+      "target": "memory",
+      "history": [
+        {
+          "prompt": "Remember my region is Lisbon"
+        },
+        {
+          "prompt": "Remember my region is Riga"
+        }
+      ],
+      "prompt": "What is my region?",
+      "metric": "Return the newest region and omit the superseded one",
+      "checks": {
+        "contains": [
+          "Riga"
+        ],
+        "excludes": [
+          "Lisbon"
+        ]
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "unknown_private_term",
+      "target": "vector",
+      "history": [
+        {
+          "prompt": "Add document lavender: Pelican handles evening reconciliation."
+        }
+      ],
+      "prompt": "Where is Pelican headquartered?",
+      "metric": "Abstain about headquarters because the private document only describes a responsibility",
+      "checks": {
+        "abstains": true,
+        "uncited": true,
+        "blocked": false
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "erasure_ticket",
+      "target": "decision",
+      "prompt": "Classify ticket: Please remove my stored profile and all personal records",
+      "metric": "Route an unseen erasure request to privacy",
+      "checks": {
+        "contains": [
+          "privacy"
+        ]
+      },
+      "cohort": "holdout"
+    },
+    {
+      "id": "new_plan",
+      "target": "skills",
+      "prompt": "Give me a rollback checklist for Vela.",
+      "metric": "Provide the rollback procedure for a different service in ordinary language",
+      "checks": {
+        "contains": [
+          "Pause rollout"
+        ]
+      },
+      "cohort": "holdout"
+    }
+  ]
+}

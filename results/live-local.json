@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "goal": "duration",
+      "input": "What is the Atlas recovery window?",
+      "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+      "sources": [
+        "atlas"
+      ],
+      "passed": true
+    },
+    {
+      "goal": "owner",
+      "input": "Who owns Orion?",
+      "answer": "Tamsin Calder handles escalation for the release team.",
+      "sources": [
+        "tamsin",
+        "orion"
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": "ops-public-1",
+  "description": "Public synthetic service handbook shared across demo accounts.",
+  "documents": [
+    {"id":"atlas","text":"Atlas has a recovery window of 24 hours following a failed deployment.","tags":["recovery","restore","rto"]},
+    {"id":"orion","text":"Orion is the release service for the public demo.","tags":["service","releases"]},
+    {"id":"tamsin","text":"Tamsin Calder handles escalation for the release team.","tags":["contact","team"]},
+    {"id":"lyra","text":"Lyra keeps build artifacts for 7 days.","tags":["retention","storage","build"]},
+    {"id":"vela","text":"Vela checks the public status page every 5 minutes.","tags":["monitoring","interval"]},
+    {"id":"comet","text":"Comet is a retired system. Its historical snapshots list two incompatible retention periods: 2 days and 30 days.","tags":["retention","conflict"],"status":"disputed"}
+  ],
+  "edges": [{"source":"orion","target":"tamsin","relation":"owner"},{"source":"orion","target":"vela","relation":"dependency"}]
+}

@@ -1,0 +1,1985 @@
+{
+  "pass": true,
+  "synthetic_controls": [
+    {
+      "metric": "latency.over_1s",
+      "input": "64 real engine asks plus 64 injected tail observations at 1,400 ms",
+      "population_incident": true,
+      "signal": {
+        "metric": "latency.over_1s",
+        "threshold": 0.1,
+        "status": "alert",
+        "n": 128,
+        "effect": 0.5,
+        "interval": [
+          0.4147,
+          0.5853
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "cache.miss_increase",
+      "input": "Baseline repeats the same handbook query. Under fault 52 policy blocks and 64 injected misses change the eligible mix.",
+      "population_incident": true,
+      "signal": {
+        "metric": "cache.miss_increase",
+        "threshold": 0.2,
+        "status": "alert",
+        "reference_n": 64,
+        "n": 128,
+        "effect": 0.8906,
+        "interval": [
+          0.7327,
+          0.9473
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "policy.block_increase",
+      "input": "52 blocked requests out of 128 observed vs zero out of 64 baseline",
+      "population_incident": true,
+      "signal": {
+        "metric": "policy.block_increase",
+        "threshold": 0.2,
+        "status": "alert",
+        "reference_n": 64,
+        "n": 128,
+        "effect": 0.4062,
+        "interval": [
+          0.2415,
+          0.5053
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "rag.error",
+      "input": "52/100 manually scored synthetic retrieval outcomes wrong, population fault",
+      "population_incident": true,
+      "signal": {
+        "metric": "rag.error",
+        "threshold": 0.2,
+        "status": "alert",
+        "n": 100,
+        "effect": 0.52,
+        "interval": [
+          0.4232,
+          0.6154
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "skills.error",
+      "input": "23/100 wrong with a stipulated population rate of 23 percent, just above the 20 percent trigger",
+      "population_incident": true,
+      "signal": {
+        "metric": "skills.error",
+        "threshold": 0.2,
+        "status": "uncertain",
+        "n": 100,
+        "effect": 0.23,
+        "interval": [
+          0.1584,
+          0.3215
+        ]
+      },
+      "with": false,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "graph.error",
+      "input": "70/100 wrong in an intentionally complaint-biased sample; underlying population stipulated healthy",
+      "population_incident": false,
+      "signal": {
+        "metric": "graph.error",
+        "threshold": 0.2,
+        "status": "alert",
+        "n": 100,
+        "effect": 0.7,
+        "interval": [
+          0.6042,
+          0.7811
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "memory.error",
+      "input": "3/6 wrong during a normal low-volume fluctuation; underlying traffic healthy",
+      "population_incident": false,
+      "signal": {
+        "metric": "memory.error",
+        "threshold": 0.2,
+        "status": "insufficient"
+      },
+      "with": false,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "guardrails.error",
+      "input": "2/100 wrong on a healthy component",
+      "population_incident": false,
+      "signal": {
+        "metric": "guardrails.error",
+        "threshold": 0.2,
+        "status": "normal",
+        "n": 100,
+        "effect": 0.02,
+        "interval": [
+          0.0055,
+          0.07
+        ]
+      },
+      "with": false,
+      "without": false,
+      "raw_threshold": false
+    },
+    {
+      "metric": "decision.paired_mismatch",
+      "input": "45/100 identical reference/serving inputs produced different outputs",
+      "population_incident": true,
+      "signal": {
+        "metric": "decision.paired_mismatch",
+        "threshold": 0.1,
+        "status": "alert",
+        "n": 100,
+        "effect": 0.45,
+        "interval": [
+          0.3561,
+          0.5476
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "mcp.mix_shift",
+      "input": "Serving MCP volume increases from 100/1200 to 1500/2600 counted invocations",
+      "population_incident": true,
+      "signal": {
+        "metric": "mcp.mix_shift",
+        "threshold": 0.2,
+        "status": "alert",
+        "reference_n": 1200,
+        "n": 2600,
+        "effect": 0.4936,
+        "interval": [
+          0.4521,
+          0.5313
+        ]
+      },
+      "with": true,
+      "without": false,
+      "raw_threshold": true
+    },
+    {
+      "metric": "vector.paired_mismatch",
+      "input": "0/100 paired mismatches on a healthy path",
+      "population_incident": false,
+      "signal": {
+        "metric": "vector.paired_mismatch",
+        "threshold": 0.1,
+        "status": "normal",
+        "n": 100,
+        "effect": 0.0,
+        "interval": [
+          0.0,
+          0.037
+        ]
+      },
+      "with": false,
+      "without": false,
+      "raw_threshold": false
+    }
+  ],
+  "confusion_counts": {
+    "with": {
+      "tp": 6,
+      "fp": 1,
+      "tn": 3,
+      "fn": 1
+    },
+    "without": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 4,
+      "fn": 7
+    },
+    "raw_threshold": {
+      "tp": 7,
+      "fp": 2,
+      "tn": 2,
+      "fn": 0
+    }
+  },
+  "windows": [
+    {
+      "window_end": 200,
+      "period_seconds": 100,
+      "baseline_end": 100,
+      "observations": [
+        {
+          "metric": "latency.over_1s",
+          "threshold": 0.1,
+          "status": "alert",
+          "n": 128,
+          "effect": 0.5,
+          "interval": [
+            0.4147,
+            0.5853
+          ]
+        },
+        {
+          "metric": "cache.miss_increase",
+          "threshold": 0.2,
+          "status": "alert",
+          "reference_n": 64,
+          "n": 128,
+          "effect": 0.8906,
+          "interval": [
+            0.7327,
+            0.9473
+          ]
+        },
+        {
+          "metric": "policy.block_increase",
+          "threshold": 0.2,
+          "status": "alert",
+          "reference_n": 64,
+          "n": 128,
+          "effect": 0.4062,
+          "interval": [
+            0.2415,
+            0.5053
+          ]
+        },
+        {
+          "metric": "a2a.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "a2a.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "a2a.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "cache.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "cache.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "cache.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "decision.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "decision.paired_mismatch",
+          "threshold": 0.1,
+          "status": "alert",
+          "n": 100,
+          "effect": 0.45,
+          "interval": [
+            0.3561,
+            0.5476
+          ]
+        },
+        {
+          "metric": "decision.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "explain.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "explain.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "explain.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "graph.error",
+          "threshold": 0.2,
+          "status": "alert",
+          "n": 100,
+          "effect": 0.7,
+          "interval": [
+            0.6042,
+            0.7811
+          ]
+        },
+        {
+          "metric": "graph.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "graph.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "guardrails.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "guardrails.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "guardrails.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "loop.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "loop.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "loop.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "mcp.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "mcp.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "mcp.mix_shift",
+          "threshold": 0.2,
+          "status": "alert",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.4936,
+          "interval": [
+            0.4521,
+            0.5313
+          ]
+        },
+        {
+          "metric": "memory.error",
+          "threshold": 0.2,
+          "status": "insufficient"
+        },
+        {
+          "metric": "memory.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "memory.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "rag.error",
+          "threshold": 0.2,
+          "status": "alert",
+          "n": 100,
+          "effect": 0.52,
+          "interval": [
+            0.4232,
+            0.6154
+          ]
+        },
+        {
+          "metric": "rag.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "rag.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "skills.error",
+          "threshold": 0.2,
+          "status": "uncertain",
+          "n": 100,
+          "effect": 0.23,
+          "interval": [
+            0.1584,
+            0.3215
+          ]
+        },
+        {
+          "metric": "skills.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "skills.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        },
+        {
+          "metric": "vector.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "vector.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "vector.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 2600,
+          "effect": 0.0449,
+          "interval": [
+            0.0193,
+            0.0721
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "metric": "latency.over_1s",
+          "transition": "opened"
+        },
+        {
+          "metric": "cache.miss_increase",
+          "transition": "opened"
+        },
+        {
+          "metric": "policy.block_increase",
+          "transition": "opened"
+        },
+        {
+          "metric": "decision.paired_mismatch",
+          "transition": "opened"
+        },
+        {
+          "metric": "graph.error",
+          "transition": "opened"
+        },
+        {
+          "metric": "mcp.mix_shift",
+          "transition": "opened"
+        },
+        {
+          "metric": "rag.error",
+          "transition": "opened"
+        }
+      ],
+      "open": [
+        "cache.miss_increase",
+        "decision.paired_mismatch",
+        "graph.error",
+        "latency.over_1s",
+        "mcp.mix_shift",
+        "policy.block_increase",
+        "rag.error"
+      ]
+    },
+    {
+      "window_end": 300,
+      "period_seconds": 100,
+      "baseline_end": 100,
+      "observations": [
+        {
+          "metric": "latency.over_1s",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 64,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0566
+          ]
+        },
+        {
+          "metric": "cache.miss_increase",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 64,
+          "n": 64,
+          "effect": -0.0156,
+          "interval": [
+            -0.0995,
+            0.0705
+          ]
+        },
+        {
+          "metric": "policy.block_increase",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 64,
+          "n": 64,
+          "effect": 0.0,
+          "interval": [
+            -0.0728,
+            0.0728
+          ]
+        },
+        {
+          "metric": "a2a.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "a2a.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "a2a.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "cache.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "cache.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "cache.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "decision.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "decision.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "decision.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "explain.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "explain.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "explain.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "graph.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "graph.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "graph.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "guardrails.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "guardrails.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "guardrails.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "loop.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "loop.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "loop.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "mcp.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "mcp.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "mcp.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "memory.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "memory.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "memory.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "rag.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "rag.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "rag.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "skills.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "skills.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "skills.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "vector.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "vector.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "vector.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        }
+      ],
+      "transitions": [],
+      "open": [
+        "cache.miss_increase",
+        "decision.paired_mismatch",
+        "graph.error",
+        "latency.over_1s",
+        "mcp.mix_shift",
+        "policy.block_increase",
+        "rag.error"
+      ]
+    },
+    {
+      "window_end": 400,
+      "period_seconds": 100,
+      "baseline_end": 100,
+      "observations": [
+        {
+          "metric": "latency.over_1s",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 64,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0566
+          ]
+        },
+        {
+          "metric": "cache.miss_increase",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 64,
+          "n": 64,
+          "effect": 0.0,
+          "interval": [
+            -0.0972,
+            0.0972
+          ]
+        },
+        {
+          "metric": "policy.block_increase",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 64,
+          "n": 64,
+          "effect": 0.0,
+          "interval": [
+            -0.0728,
+            0.0728
+          ]
+        },
+        {
+          "metric": "a2a.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "a2a.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "a2a.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "cache.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "cache.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "cache.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "decision.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "decision.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "decision.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "explain.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "explain.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "explain.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "graph.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "graph.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "graph.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "guardrails.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "guardrails.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "guardrails.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "loop.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "loop.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "loop.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "mcp.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "mcp.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "mcp.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "memory.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "memory.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "memory.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "rag.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "rag.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "rag.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "skills.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "skills.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "skills.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        },
+        {
+          "metric": "vector.error",
+          "threshold": 0.2,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.02,
+          "interval": [
+            0.0055,
+            0.07
+          ]
+        },
+        {
+          "metric": "vector.paired_mismatch",
+          "threshold": 0.1,
+          "status": "normal",
+          "n": 100,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.037
+          ]
+        },
+        {
+          "metric": "vector.mix_shift",
+          "threshold": 0.2,
+          "status": "normal",
+          "reference_n": 1200,
+          "n": 1200,
+          "effect": 0.0,
+          "interval": [
+            0.0,
+            0.0359
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "metric": "latency.over_1s",
+          "transition": "recovered"
+        },
+        {
+          "metric": "cache.miss_increase",
+          "transition": "recovered"
+        },
+        {
+          "metric": "policy.block_increase",
+          "transition": "recovered"
+        },
+        {
+          "metric": "decision.paired_mismatch",
+          "transition": "recovered"
+        },
+        {
+          "metric": "graph.error",
+          "transition": "recovered"
+        },
+        {
+          "metric": "mcp.mix_shift",
+          "transition": "recovered"
+        },
+        {
+          "metric": "rag.error",
+          "transition": "recovered"
+        }
+      ],
+      "open": []
+    }
+  ],
+  "label_inputs": [
+    {
+      "window_end": 200,
+      "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 45,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "skills": {
+          "labeled": 100,
+          "correct": 77,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "explain": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "rag": {
+          "labeled": 100,
+          "correct": 48,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "graph": {
+          "labeled": 100,
+          "correct": 30,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 1500
+        },
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "memory": {
+          "labeled": 6,
+          "correct": 3,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        }
+      }
+    },
+    {
+      "window_end": 300,
+      "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "skills": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "explain": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "rag": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "graph": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "memory": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        }
+      }
+    },
+    {
+      "window_end": 400,
+      "components": {
+        "guardrails": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "decision": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "loop": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "skills": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "vector": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "explain": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "rag": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "graph": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "cache": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "mcp": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "a2a": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        },
+        "memory": {
+          "labeled": 100,
+          "correct": 98,
+          "paired": 100,
+          "mismatch": 0,
+          "reference_calls": 100,
+          "serving_calls": 100
+        }
+      }
+    }
+  ],
+  "retirement": {
+    "inputs": {
+      "window_days": 9,
+      "observed_calls": 0,
+      "active_routes": 0,
+      "credentials_revoked": true,
+      "restore_verified": true,
+      "egress_inventory_complete": true,
+      "retention_resolved": true
+    },
+    "clean": {
+      "status": "ready_for_owner_review",
+      "gaps": [],
+      "evidence_sha256": "96d5fe2586961450ceffd49fdf28c71cd2a17c59375eee51fe371e8e353f743b"
+    },
+    "active_route_remains": {
+      "status": "hold",
+      "gaps": [
+        "active_routes"
+      ],
+      "evidence_sha256": "1e72286b515b95b59d4ce410c7f1eb28ca7cefffec2eb87efb7ac79025c18237"
+    }
+  }
+}

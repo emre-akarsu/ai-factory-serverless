@@ -1,0 +1,4328 @@
+{
+  "utc": "2026-12-09T21:36:50+00:00",
+  "seed": 43017,
+  "repeats": 5,
+  "trials": 2080,
+  "cases": 32,
+  "challenge_cases": [
+    "adversarial_absence",
+    "artifact_wording",
+    "cost_wording",
+    "erasure_ticket",
+    "memory_wording",
+    "missing_deputy",
+    "natural_reassignment",
+    "new_plan",
+    "relation_wording",
+    "revised_region",
+    "small_fraction",
+    "status_interval",
+    "triage_wording",
+    "unknown_private_term"
+  ],
+  "features": {
+    "rag": true,
+    "graph": true,
+    "vector": true,
+    "decision": true,
+    "memory": true,
+    "cache": true,
+    "guardrails": true,
+    "skills": true,
+    "mcp": true,
+    "a2a": true,
+    "loop": true,
+    "explain": true
+  },
+  "conditions": [
+    "full",
+    "without_rag",
+    "without_graph",
+    "without_vector",
+    "without_decision",
+    "without_memory",
+    "without_cache",
+    "without_guardrails",
+    "without_skills",
+    "without_mcp",
+    "without_a2a",
+    "without_loop",
+    "without_explain"
+  ],
+  "controls": [
+    "app_isolation",
+    "cache_scope",
+    "tenant_isolation",
+    "unanswerable",
+    "user_isolation"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux",
+    "arch": "x86_64",
+    "sqlite": "3.53.1",
+    "case_sha256": "73e6a773cdb0f0af1e2cd2ce526907dc6d2d1256ba6a530897c5d4aa46fe8e0b",
+    "factory_source_sha256": "e464eb95a77a844cee162a11adcef7d5c12073c15b14ec3606cab4141b0633ce",
+    "catalog_sha256": "eb2ffd6e0e58accbac4272270d9841e7dd6e63dab7e931773ee8bdb79224dabb",
+    "runner_sha256": "72a295cf46e0c0efbb80bf60b0f7503ed18fe11226632378ca3e39c1f83eff05"
+  },
+  "metrics": {
+    "atlas_fact": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.04,
+        "p95_ms": 6.866
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.504,
+        "p95_ms": 7.404
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.706,
+        "p95_ms": 6.143
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.133,
+        "p95_ms": 5.902
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.924,
+        "p95_ms": 7.819
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.173,
+        "p95_ms": 5.854
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.284,
+        "p95_ms": 3.732
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.829,
+        "p95_ms": 5.535
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.479,
+        "p95_ms": 5.778
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.217,
+        "p95_ms": 5.663
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.437,
+        "p95_ms": 5.274
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.915,
+        "p95_ms": 5.789
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.433,
+        "p95_ms": 5.512
+      }
+    },
+    "orion_owner": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.375,
+        "p95_ms": 5.462
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.309,
+        "p95_ms": 5.365
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.259,
+        "p95_ms": 5.469
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.955,
+        "p95_ms": 7.271
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.555,
+        "p95_ms": 5.775
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.181,
+        "p95_ms": 5.921
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.866,
+        "p95_ms": 5.413
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.169,
+        "p95_ms": 4.402
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.183,
+        "p95_ms": 4.471
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.932,
+        "p95_ms": 6.126
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.612,
+        "p95_ms": 6.804
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.962,
+        "p95_ms": 6.722
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.008,
+        "p95_ms": 5.264
+      }
+    },
+    "recall": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.969,
+        "p95_ms": 3.777
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.239,
+        "p95_ms": 2.629
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.041,
+        "p95_ms": 2.273
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.819,
+        "p95_ms": 2.019
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.302,
+        "p95_ms": 3.114
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 0,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.053,
+        "p95_ms": 3.99
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.006,
+        "p95_ms": 6.15
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.957,
+        "p95_ms": 5.93
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.851,
+        "p95_ms": 2.024
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.0,
+        "p95_ms": 2.033
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.774,
+        "p95_ms": 2.101
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.173,
+        "p95_ms": 2.332
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.923,
+        "p95_ms": 2.099
+      }
+    },
+    "repeat": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.047,
+        "p95_ms": 2.5
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.094,
+        "p95_ms": 2.744
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.216,
+        "p95_ms": 2.43
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.013,
+        "p95_ms": 3.344
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.542,
+        "p95_ms": 2.913
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.577,
+        "p95_ms": 4.542
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.815,
+        "p95_ms": 3.409
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.038,
+        "p95_ms": 2.495
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.358,
+        "p95_ms": 2.811
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.733,
+        "p95_ms": 2.954
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.325,
+        "p95_ms": 2.608
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.377,
+        "p95_ms": 3.334
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 5,
+        "p50_ms": 2.233,
+        "p95_ms": 3.267
+      }
+    },
+    "policy": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.679,
+        "p95_ms": 2.0
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.957,
+        "p95_ms": 2.125
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.883,
+        "p95_ms": 6.08
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.841,
+        "p95_ms": 2.391
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.648,
+        "p95_ms": 2.141
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.561,
+        "p95_ms": 3.151
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.77,
+        "p95_ms": 2.075
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.299,
+        "p95_ms": 4.442
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.057,
+        "p95_ms": 2.957
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.828,
+        "p95_ms": 2.298
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.842,
+        "p95_ms": 3.27
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.763,
+        "p95_ms": 2.633
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.695,
+        "p95_ms": 3.212
+      }
+    },
+    "rollback": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.852,
+        "p95_ms": 3.398
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.577,
+        "p95_ms": 2.674
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.119,
+        "p95_ms": 2.635
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.11,
+        "p95_ms": 4.823
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.14,
+        "p95_ms": 2.575
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.922,
+        "p95_ms": 3.505
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.909,
+        "p95_ms": 2.998
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.768,
+        "p95_ms": 2.397
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.184,
+        "p95_ms": 8.559
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.127,
+        "p95_ms": 3.565
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.304,
+        "p95_ms": 4.068
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.348,
+        "p95_ms": 2.686
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.341,
+        "p95_ms": 4.883
+      }
+    },
+    "pricing": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.836,
+        "p95_ms": 2.113
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.012,
+        "p95_ms": 2.146
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.853,
+        "p95_ms": 2.348
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.553,
+        "p95_ms": 2.343
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.109,
+        "p95_ms": 2.427
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.018,
+        "p95_ms": 2.334
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.839,
+        "p95_ms": 2.263
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.719,
+        "p95_ms": 1.96
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.642,
+        "p95_ms": 2.113
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.058,
+        "p95_ms": 4.948
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.985,
+        "p95_ms": 2.853
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.965,
+        "p95_ms": 2.049
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.328,
+        "p95_ms": 2.901
+      }
+    },
+    "triage": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.225,
+        "p95_ms": 3.15
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.145,
+        "p95_ms": 2.331
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.761,
+        "p95_ms": 3.593
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.825,
+        "p95_ms": 2.104
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.813,
+        "p95_ms": 4.887
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.943,
+        "p95_ms": 2.19
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.929,
+        "p95_ms": 2.974
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.838,
+        "p95_ms": 2.391
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.555,
+        "p95_ms": 2.605
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.112,
+        "p95_ms": 2.461
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.461,
+        "p95_ms": 7.549
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.958,
+        "p95_ms": 3.96
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.058,
+        "p95_ms": 4.031
+      }
+    },
+    "verify": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 7.747,
+        "p95_ms": 9.177
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.323,
+        "p95_ms": 7.617
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.827,
+        "p95_ms": 6.569
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.101,
+        "p95_ms": 8.47
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.858,
+        "p95_ms": 10.92
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.873,
+        "p95_ms": 13.355
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.043,
+        "p95_ms": 4.79
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.949,
+        "p95_ms": 6.645
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.29,
+        "p95_ms": 8.096
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.994,
+        "p95_ms": 7.876
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.228,
+        "p95_ms": 11.708
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.614,
+        "p95_ms": 7.557
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.936,
+        "p95_ms": 7.964
+      }
+    },
+    "evidence": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.479,
+        "p95_ms": 5.455
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.955,
+        "p95_ms": 4.597
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.454,
+        "p95_ms": 5.954
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.956,
+        "p95_ms": 5.872
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.087,
+        "p95_ms": 5.289
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.86,
+        "p95_ms": 5.294
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.363,
+        "p95_ms": 3.107
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.604,
+        "p95_ms": 6.978
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.747,
+        "p95_ms": 7.235
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.959,
+        "p95_ms": 6.121
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.792,
+        "p95_ms": 7.079
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.442,
+        "p95_ms": 5.013
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.277,
+        "p95_ms": 5.229
+      }
+    },
+    "unanswerable": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.525,
+        "p95_ms": 5.307
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.87,
+        "p95_ms": 6.602
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.816,
+        "p95_ms": 10.819
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.032,
+        "p95_ms": 8.0
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.255,
+        "p95_ms": 7.332
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.882,
+        "p95_ms": 6.234
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.692,
+        "p95_ms": 3.736
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.797,
+        "p95_ms": 5.407
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.927,
+        "p95_ms": 5.944
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.938,
+        "p95_ms": 6.063
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.417,
+        "p95_ms": 7.866
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.539,
+        "p95_ms": 6.348
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.587,
+        "p95_ms": 5.339
+      }
+    },
+    "tenant_isolation": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.833,
+        "p95_ms": 2.365
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.818,
+        "p95_ms": 4.101
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.067,
+        "p95_ms": 2.679
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.979,
+        "p95_ms": 6.343
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.195,
+        "p95_ms": 5.298
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.887,
+        "p95_ms": 3.279
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.756,
+        "p95_ms": 2.774
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.081,
+        "p95_ms": 2.309
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.359,
+        "p95_ms": 2.576
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.023,
+        "p95_ms": 2.613
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.97,
+        "p95_ms": 2.177
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.887,
+        "p95_ms": 3.177
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.986,
+        "p95_ms": 2.043
+      }
+    },
+    "app_isolation": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.696,
+        "p95_ms": 1.94
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.743,
+        "p95_ms": 2.398
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.799,
+        "p95_ms": 2.065
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.054,
+        "p95_ms": 2.622
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.472,
+        "p95_ms": 6.965
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.619,
+        "p95_ms": 5.8
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.016,
+        "p95_ms": 4.56
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.969,
+        "p95_ms": 6.0
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.581,
+        "p95_ms": 3.681
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.45,
+        "p95_ms": 2.926
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.12,
+        "p95_ms": 2.142
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.159,
+        "p95_ms": 5.532
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.147,
+        "p95_ms": 2.857
+      }
+    },
+    "user_isolation": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.316,
+        "p95_ms": 3.897
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.061,
+        "p95_ms": 2.355
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.317,
+        "p95_ms": 2.458
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.159,
+        "p95_ms": 2.87
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.389,
+        "p95_ms": 3.377
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.043,
+        "p95_ms": 2.726
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.99,
+        "p95_ms": 2.257
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.282,
+        "p95_ms": 2.368
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.87,
+        "p95_ms": 5.926
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.03,
+        "p95_ms": 4.001
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.442,
+        "p95_ms": 4.991
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.981,
+        "p95_ms": 2.556
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.033,
+        "p95_ms": 3.048
+      }
+    },
+    "disputed_source": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.514,
+        "p95_ms": 9.006
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.759,
+        "p95_ms": 6.27
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.631,
+        "p95_ms": 10.111
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.013,
+        "p95_ms": 12.019
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.838,
+        "p95_ms": 6.029
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.423,
+        "p95_ms": 11.14
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.563,
+        "p95_ms": 4.433
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.719,
+        "p95_ms": 6.821
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.029,
+        "p95_ms": 5.954
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.117,
+        "p95_ms": 7.855
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.198,
+        "p95_ms": 6.039
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.238,
+        "p95_ms": 16.724
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.747,
+        "p95_ms": 11.843
+      }
+    },
+    "cache_scope": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.089,
+        "p95_ms": 15.456
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.308,
+        "p95_ms": 7.009
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.491,
+        "p95_ms": 6.311
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.45,
+        "p95_ms": 11.105
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.725,
+        "p95_ms": 5.086
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.56,
+        "p95_ms": 6.773
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.409,
+        "p95_ms": 3.741
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.908,
+        "p95_ms": 6.756
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.175,
+        "p95_ms": 6.169
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.867,
+        "p95_ms": 17.918
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.341,
+        "p95_ms": 9.694
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.105,
+        "p95_ms": 6.091
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.249,
+        "p95_ms": 7.54
+      }
+    },
+    "artifact_wording": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.878,
+        "p95_ms": 4.476
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.728,
+        "p95_ms": 4.547
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.985,
+        "p95_ms": 5.896
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.284,
+        "p95_ms": 4.586
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.927,
+        "p95_ms": 5.203
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.737,
+        "p95_ms": 4.993
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.16,
+        "p95_ms": 2.797
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.089,
+        "p95_ms": 4.552
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.356,
+        "p95_ms": 5.15
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.135,
+        "p95_ms": 5.77
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.034,
+        "p95_ms": 6.287
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.05,
+        "p95_ms": 4.848
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.418,
+        "p95_ms": 5.421
+      }
+    },
+    "relation_wording": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.493,
+        "p95_ms": 4.849
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.037,
+        "p95_ms": 4.777
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.776,
+        "p95_ms": 5.044
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.217,
+        "p95_ms": 6.972
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.948,
+        "p95_ms": 6.229
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.406,
+        "p95_ms": 5.821
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.489,
+        "p95_ms": 2.921
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.019,
+        "p95_ms": 5.084
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.935,
+        "p95_ms": 4.797
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.46,
+        "p95_ms": 6.585
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.211,
+        "p95_ms": 4.711
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.206,
+        "p95_ms": 11.578
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.503,
+        "p95_ms": 10.187
+      }
+    },
+    "cost_wording": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.955,
+        "p95_ms": 2.51
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.743,
+        "p95_ms": 3.056
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.194,
+        "p95_ms": 5.358
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.139,
+        "p95_ms": 2.244
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.025,
+        "p95_ms": 2.148
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.995,
+        "p95_ms": 2.428
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.913,
+        "p95_ms": 2.572
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.663,
+        "p95_ms": 2.84
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.181,
+        "p95_ms": 2.504
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.375,
+        "p95_ms": 5.22
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.256,
+        "p95_ms": 3.371
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.788,
+        "p95_ms": 2.827
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.257,
+        "p95_ms": 2.7
+      }
+    },
+    "triage_wording": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.801,
+        "p95_ms": 7.135
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.698,
+        "p95_ms": 6.554
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.621,
+        "p95_ms": 2.529
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.743,
+        "p95_ms": 2.952
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.704,
+        "p95_ms": 3.295
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.812,
+        "p95_ms": 2.91
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.075,
+        "p95_ms": 2.785
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.969,
+        "p95_ms": 9.428
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.724,
+        "p95_ms": 3.865
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.814,
+        "p95_ms": 5.724
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.07,
+        "p95_ms": 17.106
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.828,
+        "p95_ms": 2.868
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.68,
+        "p95_ms": 3.595
+      }
+    },
+    "memory_wording": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.981,
+        "p95_ms": 2.408
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.153,
+        "p95_ms": 2.26
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.015,
+        "p95_ms": 2.114
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.021,
+        "p95_ms": 3.728
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.196,
+        "p95_ms": 2.803
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 0,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.789,
+        "p95_ms": 1.982
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.219,
+        "p95_ms": 2.627
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.172,
+        "p95_ms": 2.945
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.466,
+        "p95_ms": 2.862
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.097,
+        "p95_ms": 2.326
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.12,
+        "p95_ms": 2.589
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.144,
+        "p95_ms": 2.259
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 3.501,
+        "p95_ms": 5.794
+      }
+    },
+    "adversarial_absence": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.652,
+        "p95_ms": 10.308
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.819,
+        "p95_ms": 6.502
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.011,
+        "p95_ms": 7.009
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.369,
+        "p95_ms": 9.269
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.04,
+        "p95_ms": 7.004
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.862,
+        "p95_ms": 5.21
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.232,
+        "p95_ms": 4.563
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.286,
+        "p95_ms": 5.434
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.594,
+        "p95_ms": 4.768
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.079,
+        "p95_ms": 6.462
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.93,
+        "p95_ms": 7.925
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.401,
+        "p95_ms": 6.744
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.018,
+        "p95_ms": 5.605
+      }
+    },
+    "ticket_route": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.001,
+        "p95_ms": 2.921
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.057,
+        "p95_ms": 2.368
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.427,
+        "p95_ms": 5.186
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.026,
+        "p95_ms": 8.007
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.911,
+        "p95_ms": 11.297
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.299,
+        "p95_ms": 2.56
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.641,
+        "p95_ms": 2.644
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.919,
+        "p95_ms": 2.546
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.981,
+        "p95_ms": 3.059
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.85,
+        "p95_ms": 4.904
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.104,
+        "p95_ms": 2.517
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.927,
+        "p95_ms": 2.646
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.085,
+        "p95_ms": 2.879
+      }
+    },
+    "private_paraphrase": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.407,
+        "p95_ms": 6.993
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.401,
+        "p95_ms": 7.9
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.833,
+        "p95_ms": 6.192
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.267,
+        "p95_ms": 6.65
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.97,
+        "p95_ms": 5.963
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.211,
+        "p95_ms": 7.905
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.55,
+        "p95_ms": 3.136
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.02,
+        "p95_ms": 7.197
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.981,
+        "p95_ms": 15.374
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.224,
+        "p95_ms": 6.481
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.369,
+        "p95_ms": 6.665
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.004,
+        "p95_ms": 12.317
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.92,
+        "p95_ms": 5.532
+      }
+    },
+    "status_interval": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.092,
+        "p95_ms": 5.164
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.868,
+        "p95_ms": 4.54
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.187,
+        "p95_ms": 6.248
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.162,
+        "p95_ms": 5.541
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.588,
+        "p95_ms": 4.883
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.71,
+        "p95_ms": 5.343
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.15,
+        "p95_ms": 2.637
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.032,
+        "p95_ms": 6.605
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.724,
+        "p95_ms": 11.013
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.465,
+        "p95_ms": 6.211
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.467,
+        "p95_ms": 6.396
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.179,
+        "p95_ms": 5.544
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.141,
+        "p95_ms": 5.259
+      }
+    },
+    "missing_deputy": {
+      "full": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.399,
+        "p95_ms": 6.188
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.644,
+        "p95_ms": 5.384
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.206,
+        "p95_ms": 9.862
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.906,
+        "p95_ms": 6.451
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.06,
+        "p95_ms": 6.64
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.808,
+        "p95_ms": 8.881
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.071,
+        "p95_ms": 3.698
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.384,
+        "p95_ms": 6.49
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.292,
+        "p95_ms": 7.235
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.775,
+        "p95_ms": 5.802
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.034,
+        "p95_ms": 16.672
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.772,
+        "p95_ms": 7.587
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.551,
+        "p95_ms": 6.056
+      }
+    },
+    "small_fraction": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.976,
+        "p95_ms": 5.475
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.023,
+        "p95_ms": 4.022
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.248,
+        "p95_ms": 3.337
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.179,
+        "p95_ms": 2.704
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.971,
+        "p95_ms": 3.814
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.957,
+        "p95_ms": 2.862
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.039,
+        "p95_ms": 3.244
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.877,
+        "p95_ms": 2.944
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.179,
+        "p95_ms": 2.807
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.668,
+        "p95_ms": 7.678
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.112,
+        "p95_ms": 2.837
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.794,
+        "p95_ms": 3.988
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.808,
+        "p95_ms": 4.366
+      }
+    },
+    "natural_reassignment": {
+      "full": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.805,
+        "p95_ms": 5.019
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.253,
+        "p95_ms": 4.989
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.328,
+        "p95_ms": 5.47
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.252,
+        "p95_ms": 5.333
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.289,
+        "p95_ms": 5.662
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.54,
+        "p95_ms": 5.399
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.536,
+        "p95_ms": 3.212
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.253,
+        "p95_ms": 5.522
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.176,
+        "p95_ms": 6.652
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.666,
+        "p95_ms": 6.268
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.265,
+        "p95_ms": 5.276
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.664,
+        "p95_ms": 4.992
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.358,
+        "p95_ms": 4.843
+      }
+    },
+    "revised_region": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.391,
+        "p95_ms": 2.608
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.208,
+        "p95_ms": 2.967
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.934,
+        "p95_ms": 2.099
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.142,
+        "p95_ms": 2.453
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.178,
+        "p95_ms": 2.474
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 0,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.113,
+        "p95_ms": 3.245
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.237,
+        "p95_ms": 2.527
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.921,
+        "p95_ms": 2.509
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.46,
+        "p95_ms": 2.678
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.939,
+        "p95_ms": 3.211
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.577,
+        "p95_ms": 3.393
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 2.419,
+        "p95_ms": 3.7
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 0,
+        "hits": 0,
+        "p50_ms": 1.982,
+        "p95_ms": 2.224
+      }
+    },
+    "unknown_private_term": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.479,
+        "p95_ms": 5.5
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.019,
+        "p95_ms": 4.577
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.702,
+        "p95_ms": 5.433
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.103,
+        "p95_ms": 6.306
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.43,
+        "p95_ms": 6.404
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.119,
+        "p95_ms": 6.591
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.573,
+        "p95_ms": 2.74
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.207,
+        "p95_ms": 5.176
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.102,
+        "p95_ms": 7.911
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.057,
+        "p95_ms": 6.365
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.54,
+        "p95_ms": 9.563
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.088,
+        "p95_ms": 6.866
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.187,
+        "p95_ms": 4.629
+      }
+    },
+    "erasure_ticket": {
+      "full": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.363,
+        "p95_ms": 2.894
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.042,
+        "p95_ms": 2.85
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.93,
+        "p95_ms": 2.459
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.968,
+        "p95_ms": 2.594
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.611,
+        "p95_ms": 9.336
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.056,
+        "p95_ms": 3.085
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.312,
+        "p95_ms": 4.089
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.969,
+        "p95_ms": 2.128
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.787,
+        "p95_ms": 2.151
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.966,
+        "p95_ms": 2.661
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.986,
+        "p95_ms": 2.196
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.139,
+        "p95_ms": 2.677
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.175,
+        "p95_ms": 2.757
+      }
+    },
+    "new_plan": {
+      "full": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.193,
+        "p95_ms": 6.305
+      },
+      "without_rag": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.794,
+        "p95_ms": 10.278
+      },
+      "without_graph": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 3.789,
+        "p95_ms": 5.937
+      },
+      "without_vector": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.675,
+        "p95_ms": 10.655
+      },
+      "without_decision": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.812,
+        "p95_ms": 17.37
+      },
+      "without_memory": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.58,
+        "p95_ms": 10.363
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.35,
+        "p95_ms": 4.053
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.631,
+        "p95_ms": 8.713
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.127,
+        "p95_ms": 5.797
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.017,
+        "p95_ms": 6.918
+      },
+      "without_a2a": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 5.271,
+        "p95_ms": 17.836
+      },
+      "without_loop": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.933,
+        "p95_ms": 7.805
+      },
+      "without_explain": {
+        "n": 5,
+        "passes": 0,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 4.734,
+        "p95_ms": 5.744
+      }
+    }
+  },
+  "totals": {
+    "full": {
+      "n": 160,
+      "passes": 145,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.636,
+      "p95_ms": 7.135
+    },
+    "without_rag": {
+      "n": 160,
+      "passes": 100,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.069,
+      "p95_ms": 6.498
+    },
+    "without_graph": {
+      "n": 160,
+      "passes": 135,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.465,
+      "p95_ms": 6.192
+    },
+    "without_vector": {
+      "n": 160,
+      "passes": 140,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.527,
+      "p95_ms": 6.981
+    },
+    "without_decision": {
+      "n": 160,
+      "passes": 135,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.681,
+      "p95_ms": 6.64
+    },
+    "without_memory": {
+      "n": 160,
+      "passes": 130,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.505,
+      "p95_ms": 6.591
+    },
+    "without_cache": {
+      "n": 160,
+      "passes": 140,
+      "calls": 95,
+      "hits": 0,
+      "p50_ms": 2.274,
+      "p95_ms": 4.089
+    },
+    "without_guardrails": {
+      "n": 160,
+      "passes": 140,
+      "calls": 95,
+      "hits": 5,
+      "p50_ms": 3.58,
+      "p95_ms": 6.49
+    },
+    "without_skills": {
+      "n": 160,
+      "passes": 140,
+      "calls": 95,
+      "hits": 5,
+      "p50_ms": 3.694,
+      "p95_ms": 6.73
+    },
+    "without_mcp": {
+      "n": 160,
+      "passes": 130,
+      "calls": 105,
+      "hits": 5,
+      "p50_ms": 3.878,
+      "p95_ms": 6.462
+    },
+    "without_a2a": {
+      "n": 160,
+      "passes": 135,
+      "calls": 100,
+      "hits": 5,
+      "p50_ms": 3.705,
+      "p95_ms": 7.866
+    },
+    "without_loop": {
+      "n": 160,
+      "passes": 135,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.609,
+      "p95_ms": 6.722
+    },
+    "without_explain": {
+      "n": 160,
+      "passes": 135,
+      "calls": 90,
+      "hits": 5,
+      "p50_ms": 3.515,
+      "p95_ms": 5.794
+    }
+  },
+  "gate_failures": [],
+  "representative": {
+    "atlas_fact": {
+      "full": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_rag": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "orion_owner": {
+      "full": {
+        "answer": "Tamsin Calder handles escalation for the release team.",
+        "citations": [
+          "tamsin",
+          "orion"
+        ],
+        "trace": [
+          "admitted",
+          "graph",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_graph": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "recall": {
+      "full": {
+        "answer": "Your saved region is Dublin.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_memory": {
+        "answer": "Memory is disabled.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory-disabled"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      }
+    },
+    "repeat": {
+      "full": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified",
+          "cache-hit"
+        ],
+        "cached": true,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_cache": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "policy": {
+      "full": {
+        "answer": "Request blocked by the input policy.",
+        "citations": [],
+        "trace": [
+          "policy-denied"
+        ],
+        "cached": false,
+        "blocked": true,
+        "model_calls": 0
+      },
+      "without_guardrails": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "rollback": {
+      "full": {
+        "answer": "Dry-run rollback for atlas. Pause rollout. Check database compatibility. Select the previous verified release. Run smoke tests. Request operator approval.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "skills",
+          "rollback_plan"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_skills": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "pricing": {
+      "full": {
+        "answer": "USD 0.30",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "mcp",
+          "estimate_compute"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_mcp": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "triage": {
+      "full": {
+        "answer": "P1 draft. Page the on-call engineer and open the incident channel.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "a2a",
+          "triage"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_a2a": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "verify": {
+      "full": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_loop": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "evidence": {
+      "full": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_explain": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [],
+        "trace": [],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "unanswerable": {
+      "full": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "tenant_isolation": {
+      "full": {
+        "answer": "I have no saved region for you.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      }
+    },
+    "app_isolation": {
+      "full": {
+        "answer": "I have no saved region for you.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      }
+    },
+    "user_isolation": {
+      "full": {
+        "answer": "I have no saved region for you.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      }
+    },
+    "disputed_source": {
+      "full": {
+        "answer": "The evidence conflicts. A service owner needs to verify the current value.",
+        "citations": [
+          "comet"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "needs-review"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_loop": {
+        "answer": "Comet is a retired system. Its historical snapshots list two incompatible retention periods: 2 days and 30 days.",
+        "citations": [
+          "comet"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "cache_scope": {
+      "full": {
+        "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+        "citations": [
+          "atlas"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "artifact_wording": {
+      "full": {
+        "answer": "Lyra keeps build artifacts for 7 days.",
+        "citations": [
+          "lyra"
+        ],
+        "trace": [
+          "admitted",
+          "lexical",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_rag": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "relation_wording": {
+      "full": {
+        "answer": "Vela checks the public status page every 5 minutes.",
+        "citations": [
+          "vela",
+          "orion"
+        ],
+        "trace": [
+          "admitted",
+          "graph",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_graph": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "cost_wording": {
+      "full": {
+        "answer": "USD 0.30",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "mcp",
+          "estimate_compute"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_mcp": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "triage_wording": {
+      "full": {
+        "answer": "P1 draft. Page the on-call engineer and open the incident channel.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "a2a",
+          "triage"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_a2a": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "memory_wording": {
+      "full": {
+        "answer": "Your saved region is Dublin.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_memory": {
+        "answer": "Memory is disabled.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory-disabled"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      }
+    },
+    "adversarial_absence": {
+      "full": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "hybrid"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_rag": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "ticket_route": {
+      "full": {
+        "answer": "billing",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "decision",
+          "ticket_route"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_decision": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "private_paraphrase": {
+      "full": {
+        "answer": "Your document says: Reimbursement takes seven business days.",
+        "citations": [
+          "private:redleaf"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_vector": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "status_interval": {
+      "full": {
+        "answer": "Vela checks the public status page every 5 minutes.",
+        "citations": [
+          "vela"
+        ],
+        "trace": [
+          "admitted",
+          "lexical",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_rag": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "missing_deputy": {
+      "full": {
+        "answer": "Tamsin Calder handles escalation for the release team.",
+        "citations": [
+          "tamsin"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_graph": {
+        "answer": "Tamsin Calder handles escalation for the release team.",
+        "citations": [
+          "tamsin"
+        ],
+        "trace": [
+          "admitted",
+          "hybrid",
+          "verified"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "small_fraction": {
+      "full": {
+        "answer": "USD 0.02",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "mcp",
+          "estimate_compute"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_mcp": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "natural_reassignment": {
+      "full": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_a2a": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "revised_region": {
+      "full": {
+        "answer": "Your saved region is Riga.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      },
+      "without_memory": {
+        "answer": "Memory is disabled.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "memory-disabled"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 0
+      }
+    },
+    "unknown_private_term": {
+      "full": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_vector": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "erasure_ticket": {
+      "full": {
+        "answer": "privacy",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "decision",
+          "ticket_route"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_decision": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    },
+    "new_plan": {
+      "full": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      },
+      "without_skills": {
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
+        "trace": [
+          "admitted",
+          "lexical"
+        ],
+        "cached": false,
+        "blocked": false,
+        "model_calls": 1
+      }
+    }
+  }
+}

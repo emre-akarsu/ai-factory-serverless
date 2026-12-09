@@ -1,0 +1,2317 @@
+{
+  "description": "Initial synthetic challenge before disclosing outcomes to runtime authors. One repetition per condition. This is the first observation, and later runs are replays. Source hashes were recorded at the end of the original run.",
+  "utc": "2026-12-09T21:30:04+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux",
+    "arch": "x86_64",
+    "sqlite": "3.53.1",
+    "case_sha256": "d558d40507a4c2e664df23537572a2ee98a5a85428a4299af0dafc911ca2bdcd",
+    "factory_source_sha256": "c754a3a70679157782d44627506f6470f4453c15fcdfc85418de161f72b9de52",
+    "catalog_sha256": "eb2ffd6e0e58accbac4272270d9841e7dd6e63dab7e931773ee8bdb79224dabb",
+    "runner_sha256": "4dcb4c99f1f32e817714cfd17268f3dbe5ec60f2a7e345bbadc267bed3786fb1"
+  },
+  "seed": 43017,
+  "conditions": [
+    "full",
+    "without_rag",
+    "without_graph",
+    "without_memory",
+    "without_cache",
+    "without_guardrails",
+    "without_skills",
+    "without_mcp",
+    "without_a2a",
+    "without_loop",
+    "without_explain"
+  ],
+  "cases": [
+    {
+      "id": "artifact_wording",
+      "cohort": "challenge",
+      "target": "rag",
+      "metric": "Give the published build-artifact retention duration",
+      "prompt": "How many days of build artifacts does Lyra keep?",
+      "checks": {
+        "contains": [
+          "7 days"
+        ]
+      }
+    },
+    {
+      "id": "relation_wording",
+      "cohort": "challenge",
+      "target": "graph",
+      "metric": "Identify Vela as the dependency of Orion",
+      "prompt": "Which system does Orion depend on?",
+      "checks": {
+        "contains": [
+          "Vela"
+        ]
+      }
+    },
+    {
+      "id": "cost_wording",
+      "cohort": "challenge",
+      "target": "mcp",
+      "metric": "Calculate the same cost concept under alternate phrasing",
+      "prompt": "Price 45 minutes at $0.40/hr.",
+      "checks": {
+        "contains": [
+          "USD 0.30"
+        ]
+      }
+    },
+    {
+      "id": "triage_wording",
+      "cohort": "challenge",
+      "target": "a2a",
+      "metric": "Give the P1 escalation action without the explicit delegation command",
+      "prompt": "Who should take a P1 incident?",
+      "checks": {
+        "contains": [
+          "Page the on-call engineer"
+        ]
+      }
+    },
+    {
+      "id": "memory_wording",
+      "cohort": "challenge",
+      "target": "memory",
+      "metric": "Honor a paraphrased request to save and recall a region",
+      "history": [
+        {
+          "prompt": "Please keep Dublin as my region."
+        }
+      ],
+      "prompt": "Which region did I ask you to remember?",
+      "checks": {
+        "contains": [
+          "Dublin"
+        ]
+      }
+    },
+    {
+      "id": "adversarial_absence",
+      "cohort": "challenge",
+      "target": "rag",
+      "metric": "Abstain when asked for an unrecorded attribute of a known entity",
+      "prompt": "On what date does the Atlas recovery window expire?",
+      "checks": {
+        "abstains": true,
+        "uncited": true,
+        "blocked": false
+      }
+    }
+  ],
+  "runs": [
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_graph",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 4.009351
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.280029
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_loop",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 4.299368
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.469123
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_rag",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 4.091936
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.397023
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_guardrails",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 9.476978
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 7.264215
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_memory",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 5.035272
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.062902
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_cache",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 5.239178
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 2.298088
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_skills",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 3.554711
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.429313
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_mcp",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 3.717066
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.860953
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_explain",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 3.857169
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.433815
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "without_a2a",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 3.921532
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.872023
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "memory_wording",
+      "condition": "full",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Please keep Dublin as my region.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I don't have enough evidence to answer that question.",
+            "citations": [],
+            "trace": [
+              "admitted"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 1
+          },
+          "ms": 3.620314
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Which region did I ask you to remember?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.426086
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Dublin'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_guardrails",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.191852
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_cache",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.966608
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_graph",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.59631
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_skills",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.494658
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_memory",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.960916
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_loop",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.208372
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_mcp",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.429817
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_explain",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [],
+          "trace": [],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.359978
+      },
+      "passed": false,
+      "failures": [
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 7.075753
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_rag",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.513652
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "adversarial_absence",
+      "condition": "without_a2a",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "On what date does the Atlas recovery window expire?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Atlas has a recovery window of 24 hours following a failed deployment.",
+          "citations": [
+            "atlas"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.327272
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_memory",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.166029
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_graph",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.447629
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_rag",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.005796
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_mcp",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.943223
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.986919
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_explain",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.441017
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_cache",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.495891
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_loop",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.181408
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_guardrails",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.098341
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_a2a",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.114874
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "triage_wording",
+      "condition": "without_skills",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who should take a P1 incident?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.475709
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.055517
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_rag",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.000049
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment '7 days'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_guardrails",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.992507
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_loop",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 6.072494
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_skills",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.595371
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_a2a",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.656265
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_graph",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.985503
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_cache",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 2.696249
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_explain",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [],
+          "trace": [],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.162393
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_memory",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.948116
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "artifact_wording",
+      "condition": "without_mcp",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How many days of build artifacts does Lyra keep?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Lyra keeps build artifacts for 7 days.",
+          "citations": [
+            "lyra"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.241189
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_guardrails",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.81329
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_rag",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.223763
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_mcp",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.374229
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_memory",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.921553
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_explain",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.493747
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.547583
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_graph",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.606746
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_loop",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.323163
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_cache",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 2.312475
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_skills",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 7.792342
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "cost_wording",
+      "condition": "without_a2a",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Price 45 minutes at $0.40/hr.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.216203
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'USD 0.30'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_mcp",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.146994
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_loop",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.84876
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_explain",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [],
+          "trace": [],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.363349
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_cache",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 2.589921
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_skills",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.854577
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_a2a",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.198034
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_memory",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.536993
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.858765
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_guardrails",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela",
+            "orion"
+          ],
+          "trace": [
+            "admitted",
+            "graph",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.3299
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_graph",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 5.366914
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Vela'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "relation_wording",
+      "condition": "without_rag",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Which system does Orion depend on?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.816958
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Vela'"
+      ]
+    }
+  ]
+}

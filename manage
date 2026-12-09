@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Manage a local factory instance using only Python 3.11+."""
+import argparse
+import os
+from pathlib import Path
+import secrets
+import sys
+
+ROOT = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("action", choices=("serve", "token", "check"))
+parser.add_argument("--state", type=Path, default=Path(os.getenv("FACTORY_STATE", Path.home() / ".local/share/factory-ops")))
+parser.add_argument("--port", type=int, default=8180)
+parser.add_argument("--manifest", type=Path, default=ROOT / "app.json")
+args = parser.parse_args()
+from factory.engine import from_manifest
+from_manifest(args.manifest)
+if args.action == "check":
+    print("Deployment profile valid.")
+    raise SystemExit()
+if not (1 <= args.port <= 65535):
+    parser.error("port must be between 1 and 65535")
+state = args.state.expanduser().resolve()
+state.mkdir(mode=0o700, parents=True, exist_ok=True)
+if state.stat().st_mode & 0o077:
+    parser.error("use a private state directory (mode 0700)")
+os.umask(0o077)
+token = os.environ.get("FACTORY_API_TOKEN")
+if not token:
+    # Each concurrent first launch reads the same completed token, never a partial file.
+    import fcntl
+    with (state / "init.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        token_path = state / "operator.token"
+        if not token_path.exists():
+            staged = state / ("token-" + secrets.token_hex(8))
+            staged.write_text(secrets.token_urlsafe(32), encoding="ascii")
+            staged.replace(token_path)
+        token = token_path.read_text(encoding="ascii").strip()
+if args.action == "token":
+    print(token)
+    raise SystemExit()
+os.environ["FACTORY_API_TOKEN"] = token
+os.environ["FACTORY_MANIFEST"] = str(args.manifest.resolve())
+os.chdir(ROOT)
+os.execv(sys.executable, [sys.executable, "-m", "factory.web", "--db", str(state / "runtime.sqlite"),
+                         "--host", "127.0.0.1", "--port", str(args.port)])

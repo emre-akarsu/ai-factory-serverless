@@ -1,0 +1,124 @@
+{
+  "method": "Top-1 document or explicit empty retrieval on a small fixed, hand-authored English set.",
+  "cases": [
+    {
+      "prompt": "When can I get my money back?",
+      "expected": "refund",
+      "lexical": "noise",
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "How long are logs kept?",
+      "expected": "retention",
+      "lexical": null,
+      "hybrid": "retention",
+      "matched_concepts": [
+        "retention"
+      ]
+    },
+    {
+      "prompt": "Who to page after midnight?",
+      "expected": "duty",
+      "lexical": null,
+      "hybrid": "duty",
+      "matched_concepts": [
+        "escalation"
+      ]
+    },
+    {
+      "prompt": "Need a proof of purchase",
+      "expected": "proof",
+      "lexical": "proof",
+      "hybrid": "proof",
+      "matched_concepts": [
+        "receipt"
+      ]
+    },
+    {
+      "prompt": "How do I remove permanently?",
+      "expected": "erase",
+      "lexical": null,
+      "hybrid": "erase",
+      "matched_concepts": [
+        "erase"
+      ]
+    },
+    {
+      "prompt": "Which playbook if offline?",
+      "expected": "availability",
+      "lexical": null,
+      "hybrid": "availability",
+      "matched_concepts": [
+        "downtime"
+      ]
+    },
+    {
+      "prompt": "Where can I obtain a reimbursement?",
+      "expected": "refund",
+      "lexical": "refund",
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "What does the Indigo handbook cover?",
+      "expected": "duty",
+      "lexical": "duty",
+      "hybrid": "duty",
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Quasars emit radiation.",
+      "expected": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "How do I reclaim an overpayment?",
+      "expected": "refund",
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    }
+  ],
+  "documents": [
+    {
+      "id": "refund",
+      "text": "Reimbursement takes seven business days."
+    },
+    {
+      "id": "retention",
+      "text": "Retention is limited to thirty days."
+    },
+    {
+      "id": "duty",
+      "text": "The duty engineer follows the Indigo handbook."
+    },
+    {
+      "id": "proof",
+      "text": "Payment confirmation is issued at checkout."
+    },
+    {
+      "id": "erase",
+      "text": "Erasure requires approval from the subject."
+    },
+    {
+      "id": "availability",
+      "text": "An outage triggers the Magenta procedure."
+    },
+    {
+      "id": "noise",
+      "text": "A money order can be sent in the mail; back offices print customer notices."
+    }
+  ],
+  "scores": {
+    "lexical": 4,
+    "hybrid": 9
+  },
+  "total": 10
+}

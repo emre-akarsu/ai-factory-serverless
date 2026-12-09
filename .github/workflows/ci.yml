@@ -1,0 +1,91 @@
+name: Test and release
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the tested commit after verifying today's zero net-spend limit
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Public repositories get standard free Linux runners. Private/internal repositories
+    # use an existing dedicated runner only on their trusted default branch.
+    if: >-
+      (github.event.repository.visibility == 'public' ||
+       (github.event.repository.visibility == '' && toJSON(github.event.repository.private) == 'false')) ||
+      (vars.FACTORY_SELF_HOSTED_CI == '1' && github.event_name != 'pull_request' &&
+       github.ref_name == github.event.repository.default_branch)
+    runs-on: >-
+      ${{ (github.event.repository.visibility == 'public' ||
+       (github.event.repository.visibility == '' && toJSON(github.event.repository.private) == 'false')) && 'ubuntu-24.04' || 'self-hosted' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run component and integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Run paired component benchmarks
+        run: |
+          python3 -m benchmarks.run --output results
+          python3 -m benchmarks.decision_cases --output results
+          python3 -m benchmarks.platform_cases --output results
+          python3 -m benchmarks.governance_cases --output results
+          python3 -m benchmarks.library_cases --output results
+          python3 -m benchmarks.checkpoint_cases --output results
+          python3 -m benchmarks.learning_cases --output results
+          python3 -m benchmarks.guardrail_cases --output results
+          python3 -m benchmarks.http_cases --output results
+          python3 -m benchmarks.protocol_cases --output results
+          python3 -m benchmarks.monitor_cases --output results
+          python3 -m benchmarks.dataops_cases --output results
+          python3 -m benchmarks.connector_cases --output results
+      - name: Build and smoke-test the Docker package
+        run: python3 -m benchmarks.container_smoke --output results
+      - name: Publish benchmark report to the run summary
+        run: |
+          for report in results/*.md; do
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+          done
+
+  deploy:
+    needs: verify
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.deploy &&
+      github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    environment: modal-demo-free
+    runs-on: >-
+      ${{ (github.event.repository.visibility == 'public' ||
+       (github.event.repository.visibility == '' && toJSON(github.event.repository.private) == 'false')) && 'ubuntu-24.04' || 'self-hosted' }}
+    timeout-minutes: 10
+    concurrency:
+      group: modal-demo-deployment
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the release client
+        run: |
+          python3 -m venv .deploy-venv
+          .deploy-venv/bin/pip install --disable-pip-version-check -r requirements-modal.txt
+      - name: Validate declaration against the pinned deployment SDK offline
+        run: .deploy-venv/bin/python -m unittest discover -s tests -p test_deploy.py -v
+      - name: Verify approved workspace and deploy
+        env:
+          FACTORY_STATE_MODE: ${{ vars.FACTORY_STATE_MODE }}
+          EXPECTED_MODAL_WORKSPACE: ${{ vars.EXPECTED_MODAL_WORKSPACE }}
+          MODAL_ENVIRONMENT: ${{ vars.MODAL_ENVIRONMENT }}
+          MODAL_NET_SPEND_LIMIT_USD: ${{ vars.MODAL_NET_SPEND_LIMIT_USD }}
+          MODAL_CAP_CHECKED_ON: ${{ vars.MODAL_CAP_CHECKED_ON }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: .deploy-venv/bin/python modal_app.py deploy

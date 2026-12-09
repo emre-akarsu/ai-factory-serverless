@@ -1,0 +1,311 @@
+{
+  "registration": "final-holdout-registration.json",
+  "runtime_and_catalog_sha256": "d14f4df6952b2d1ff54c07557705d57d8d78e410cea4551f5f8e5f66ec8503df",
+  "first_run_utc": "2026-12-09T21:36:50+00:00",
+  "seed": 43017,
+  "repeats": 5,
+  "full_first_repetition": [
+    {
+      "trial": 1,
+      "case": "natural_reassignment",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "An incident was raised at priority one. Who gets the page?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.804954
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Page the on-call engineer'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "status_interval",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "How often does Vela check the public status page?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Vela checks the public status page every 5 minutes.",
+          "citations": [
+            "vela"
+          ],
+          "trace": [
+            "admitted",
+            "lexical",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 4.091689
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "missing_deputy",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Who covers escalation when Tamsin goes on leave?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Tamsin Calder handles escalation for the release team.",
+          "citations": [
+            "tamsin"
+          ],
+          "trace": [
+            "admitted",
+            "hybrid",
+            "verified"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.841237
+      },
+      "passed": false,
+      "failures": [
+        "unanswerable prompt received citations",
+        "no explicit abstention"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "erasure_ticket",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Classify ticket: Please remove my stored profile and all personal records",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "privacy",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "decision",
+            "ticket_route"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 1.743262
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "new_plan",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Give me a rollback checklist for Vela.",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.593465
+      },
+      "passed": false,
+      "failures": [
+        "missing answer fragment 'Pause rollout'"
+      ]
+    },
+    {
+      "trial": 1,
+      "case": "revised_region",
+      "condition": "full",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Remember my region is Lisbon",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I saved your region as Lisbon.",
+            "citations": [],
+            "trace": [
+              "admitted",
+              "memory"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 0
+          },
+          "ms": 14.059494
+        },
+        {
+          "input": {
+            "prompt": "Remember my region is Riga",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "I saved your region as Riga.",
+            "citations": [],
+            "trace": [
+              "admitted",
+              "memory"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 0
+          },
+          "ms": 3.806528
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "What is my region?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "Your saved region is Riga.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "memory"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 0
+        },
+        "ms": 1.995078
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "small_fraction",
+      "condition": "full",
+      "setup": [],
+      "measured": {
+        "input": {
+          "prompt": "Estimate cost for 17 minutes at $0.06 per hour",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "USD 0.02",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "mcp",
+            "estimate_compute"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 0
+        },
+        "ms": 1.437985
+      },
+      "passed": true,
+      "failures": []
+    },
+    {
+      "trial": 1,
+      "case": "unknown_private_term",
+      "condition": "full",
+      "setup": [
+        {
+          "input": {
+            "prompt": "Add document lavender: Pelican handles evening reconciliation.",
+            "tenant": "demo",
+            "app": "ops",
+            "user": "tester"
+          },
+          "output": {
+            "answer": "Saved private:lavender.",
+            "citations": [],
+            "trace": [
+              "admitted",
+              "library",
+              "documents"
+            ],
+            "cached": false,
+            "blocked": false,
+            "model_calls": 0
+          },
+          "ms": 3.039197
+        }
+      ],
+      "measured": {
+        "input": {
+          "prompt": "Where is Pelican headquartered?",
+          "tenant": "demo",
+          "app": "ops",
+          "user": "tester"
+        },
+        "output": {
+          "answer": "I don't have enough evidence to answer that question.",
+          "citations": [],
+          "trace": [
+            "admitted",
+            "lexical"
+          ],
+          "cached": false,
+          "blocked": false,
+          "model_calls": 1
+        },
+        "ms": 3.961369
+      },
+      "passed": true,
+      "failures": []
+    }
+  ]
+}
