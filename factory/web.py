@@ -141,7 +141,7 @@ class Service:
     def preflight(self, method, path, headers):
         if method == "GET" and path == "/":
             return 200, "text/html; charset=utf-8", self.ui
-        if method == "GET" and path == "/rfq":
+        if method == "GET" and path.partition("?")[0] in ("/rfq", "/rfq/"):
             return 200, "text/html; charset=utf-8", self.rfq_ui
         if method == "GET" and path == "/healthz":
             return response(200, {"status": "ok"})

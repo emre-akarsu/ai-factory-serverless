@@ -84,8 +84,9 @@ class ProcurementTest(unittest.TestCase):
         result=json.loads(session.handle(req)["result"]["content"][0]["text"])
         self.assertEqual(call("/v1/rfq",{"action":"inbox"})["items"][0]["rfq_id"],result["rfq_id"])
         self.assertTrue(result["view"].startswith(origin+"/rfq#"))
-        with urlopen(origin+"/rfq") as response:
-            self.assertIn(b"Procurement workspace",response.read())
+        for page in ("/rfq", "/rfq/", "/rfq?source=mobile", "/rfq/?source=mobile"):
+            with self.subTest(page=page), urlopen(origin+page) as response:
+                self.assertIn(b"Procurement workspace",response.read())
         call("/v1/forget",{})
         self.assertEqual(call("/v1/rfq",{"action":"inbox"})["items"],[])
         self.assertTrue(session.handle(req)["result"]["isError"])

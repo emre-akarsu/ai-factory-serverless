@@ -26,9 +26,13 @@ const money=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).
 let token='', state=null, selected=null, tab='requests', pending=new Map(), quoteRequest=0;
 function tell(text){el('status').textContent=text}
 function elem(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function newWriteKey(){
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
 async function api(action,args={},write=false){
  const body={action,args}, signature=JSON.stringify(body);
- if(write){if(!pending.has(signature))pending.set(signature,crypto.randomUUID());body.key=pending.get(signature)}
+ if(write){if(!pending.has(signature))pending.set(signature,newWriteKey());body.key=pending.get(signature)}
  const response=await fetch('/v1/rfq',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',body:JSON.stringify(body)});
  const result=await response.json();if(!response.ok){if(response.status<500)pending.delete(signature);throw Error(result.error||'Request failed')}
  pending.delete(signature);return result;
@@ -61,8 +65,8 @@ function draw(){
  el('events').replaceChildren(...state.events.map(x=>{const li=elem('li','');li.append(elem('strong',x.action.replaceAll('_',' ')+' · '+x.outcome),document.createElement('br'),elem('small',[new Date(x.at*1000).toLocaleString(),x.actor,x.object_id,x.approval].filter(Boolean).join(' · ')));return li}));
  if(!state.events.length)el('events').append(elem('li','No recorded actions yet.'));
 }
-function safe(fn){return async e=>{e?.preventDefault();const b=e?.submitter||e?.currentTarget;if(b?.tagName==='BUTTON')b.disabled=true;try{await fn()}catch(err){tell(err.message)}finally{if(b?.tagName==='BUTTON')b.disabled=false}}}
-el('login').onsubmit=safe(async()=>{token=el('token').value;await refresh(true);el('token').value='';});
+function safe(fn){return async e=>{e?.preventDefault();const b=e?.submitter||e?.currentTarget;if(b?.tagName==='BUTTON')b.disabled=true;try{await fn()}catch(err){tell(err.message)}finally{if(b?.tagName==='BUTTON')b.disabled=b.id==='revoke'&&!state?.assistant}}}
+el('login').onsubmit=safe(async()=>{token=el('token').value.trim();tell('');await refresh(true);el('token').value='';});
 el('lock').onclick=()=>location.reload();el('refresh').onclick=safe(()=>refresh());window.addEventListener('hashchange',()=>{if(state){tab='requests';refresh(true).catch(e=>tell(e.message))}});
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;el('secret').textContent='';el('grantBox').hidden=true;draw()};
 el('new').onclick=()=>{selected=null;draw();el('supplier').focus()};
