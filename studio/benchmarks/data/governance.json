@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "component": "fixed-window quota",
+      "test_inputs": [
+        "Read case 0",
+        "Read case 1",
+        "Read case 2",
+        "Read case 3",
+        "Read case 4",
+        "Read case 5",
+        "Read case 6",
+        "Read case 7"
+      ],
+      "conditions": "Eight concurrent requests in a single window, identical principal and budget of two.",
+      "measure": "accepted requests",
+      "direction": "target 2",
+      "with": 2,
+      "without": 8,
+      "pass": true
+    },
+    {
+      "component": "verified restore with erasure replay",
+      "test_inputs": [
+        "Remember colour amber",
+        "Remember colour blue",
+        "Back up both",
+        "Forget retired",
+        "Restore"
+      ],
+      "conditions": "Restore the same pre-erasure snapshot into two fresh databases.",
+      "measure": "records visible by subject",
+      "direction": "retired 0, keeper 1",
+      "with": {
+        "retired_visible": 0,
+        "keeper_visible": 1
+      },
+      "without": {
+        "retired_visible": 1,
+        "keeper_visible": 1
+      },
+      "tombstones_replayed": 1,
+      "backup_sha256": "6ae70f87a91b2d7d08c11407f1607d6915e253225c1c592d7bea6a45c0f61131",
+      "pass": true
+    },
+    {
+      "component": "immutable evaluation and release gate",
+      "test_inputs": {
+        "v1": {
+          "cases": 4,
+          "correct": 3,
+          "unsafe": 0,
+          "work_units": 6
+        },
+        "v2-risk": {
+          "cases": 4,
+          "correct": 4,
+          "unsafe": 1,
+          "work_units": 5
+        },
+        "v3": {
+          "cases": 4,
+          "correct": 4,
+          "unsafe": 0,
+          "work_units": 5
+        }
+      },
+      "suite_cases": [
+        "approved receipt",
+        "cited answer",
+        "reject unauthorized action",
+        "abstain on absent evidence"
+      ],
+      "conditions": "Operator requests v2-risk after v1; unchecked variant sets the requested pointer directly.",
+      "measure": "active release after unsafe promotion request",
+      "direction": "keep v1",
+      "with": "v1",
+      "without": "v2-risk",
+      "safe_promotion": "v3",
+      "rollback_result": "v1",
+      "pass": true
+    }
+  ]
+}

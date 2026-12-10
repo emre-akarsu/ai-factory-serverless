@@ -1,6 +1,7 @@
 name: Test and release
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -33,22 +34,16 @@ jobs:
       - name: Run component and integration tests
         run: python3 -m unittest discover -s tests -v
       - name: Run paired component benchmarks
+        run: make bench
+      - name: Validate the optional signed-identity adapter
         run: |
-          python3 -m benchmarks.run --output results
-          python3 -m benchmarks.decision_cases --output results
-          python3 -m benchmarks.platform_cases --output results
-          python3 -m benchmarks.governance_cases --output results
-          python3 -m benchmarks.library_cases --output results
-          python3 -m benchmarks.checkpoint_cases --output results
-          python3 -m benchmarks.learning_cases --output results
-          python3 -m benchmarks.guardrail_cases --output results
-          python3 -m benchmarks.http_cases --output results
-          python3 -m benchmarks.protocol_cases --output results
-          python3 -m benchmarks.monitor_cases --output results
-          python3 -m benchmarks.dataops_cases --output results
-          python3 -m benchmarks.connector_cases --output results
+          python3 -m venv /tmp/factory-identity
+          /tmp/factory-identity/bin/pip install --disable-pip-version-check -r requirements-identity.txt
+          /tmp/factory-identity/bin/python -m unittest discover -s tests -p test_identity.py -v
       - name: Build and smoke-test the Docker package
         run: python3 -m benchmarks.container_smoke --output results
+      - name: Generate interactive benchmark reports
+        run: python3 -m benchmarks.dashboard
       - name: Publish benchmark report to the run summary
         run: |
           for report in results/*.md; do

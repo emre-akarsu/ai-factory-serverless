@@ -18,7 +18,7 @@ def aggregate(end, regime):
     if regime=="fault":
         components["rag"]["correct"]=48
         components["skills"]["correct"]=77
-        components["graph"]["correct"]=30
+        components["graph"].update(correct=30, sampling="complaints")
         components["memory"].update(labeled=6,correct=3)
         components["decision"]["mismatch"]=45
         components["mcp"]["serving_calls"]=1500
@@ -71,6 +71,11 @@ def run(root):
         case("mcp.mix_shift","Serving MCP volume increases from 100/1200 to 1500/2600 counted invocations",True,first,True),
         case("vector.paired_mismatch","0/100 paired mismatches on a healthy path",False,first,False),
     ]
+    followup = aggregate(500, "healthy")
+    followup["components"]["skills"].update(labeled=1000, correct=770, sampling="representative")
+    confirmation = scan(live,ledger,100,500,100,followup)
+    rows.append(case("skills.error", "Independent follow-up window with 230 errors among 1,000 representative synthetic labels",
+                     True, confirmation, True))
     summary={arm:classify(rows,arm) for arm in ("with","without","raw_threshold")}
     actual_ok=all((r["signal"]["status"] in {"normal","alert","uncertain","insufficient"}) for r in rows)
     evidence={"window_days":9,"observed_calls":0,"active_routes":0,"credentials_revoked":True,
@@ -78,11 +83,11 @@ def run(root):
     clean=retirement(evidence)
     held=retirement(dict(evidence,active_routes=1))
     # The small sample, mild shift miss and biased-label false alarm are deliberate failure modes.
-    passed=(actual_ok and summary["with"]=={"tp":6,"fp":1,"tn":3,"fn":1}
-            and summary["without"]=={"tp":0,"fp":0,"tn":4,"fn":7}
+    passed=(actual_ok and summary["with"]=={"tp":7,"fp":0,"tn":4,"fn":1}
+            and summary["without"]=={"tp":0,"fp":0,"tn":4,"fn":8}
             and len(second["open"])>0 and not third["open"] and held["status"]=="hold")
-    return {"pass":passed,"synthetic_controls":rows,"confusion_counts":summary,"windows":[first,second,third],
-            "label_inputs":[aggregate(200,"fault"),aggregate(300,"healthy"),aggregate(400,"healthy")],
+    return {"pass":passed,"synthetic_controls":rows,"confusion_counts":summary,"windows":[first,second,third,confirmation],
+            "label_inputs":[aggregate(200,"fault"),aggregate(300,"healthy"),aggregate(400,"healthy"),followup],
             "retirement":{"inputs":evidence,"clean":clean,"active_route_remains":held}}
 
 
@@ -100,12 +105,12 @@ def main():
            "| Strategy | True alerts | False alerts | Correct silence | Misses |","|---|---:|---:|---:|---:|"]
     for name,arm in counts.items():
         lines.append(f"| {name} | {arm['tp']} | {arm['fp']} | {arm['tn']} | {arm['fn']} |")
-    lines.extend(["","The no-monitor baseline records no incidents. The raw-threshold comparison ignores sampling uncertainty and the sample floor. The operational detector suppressed the small memory fluctuation, missed a mild sustained skills degradation and opened a false incident on complaint-biased graph labels. The synthetic population design is known here. Independent collection of representative labels is required in service.", "",
+    lines.extend(["","The no-monitor baseline records no incidents. The raw-threshold comparison ignores sampling uncertainty and the sample floor. The operational detector suppressed the small memory fluctuation, missed a mild sustained skills degradation on the first window and withheld a population alert on complaint-selected graph labels. A separate window of 1,000 representative labels detected the mild skills shift. The synthetic population design is known here. The detector relies on the sampling metadata supplied by the label collector.", "",
                   "| Metric | Test input | Full observation | No monitor alert |","|---|---|---|---|"])
     for row in report["synthetic_controls"]:
         lines.append(f"| {row['metric']} | {row['input']} | {row['signal']['status']} | no |")
     lines.extend(["","The first qualifying window opens an incident. Two adjacent windows with evidence below threshold are required for recovery. A previously opened incident stays open across missing labels or ambiguous results. Provider retirement stays on hold when one route still points to it.","",
-                  "The [raw aggregate results](monitor.json) include all 39 indicators for each window, complete label inputs and both retirement checks. Reproduce using `python -m benchmarks.monitor_cases --output results`."])
+                  "The [raw aggregate results](monitor.json) include all 39 indicators per window, complete label inputs and both retirement checks. Reproduce using `python -m benchmarks.monitor_cases --output results`."])
     (args.output/"monitor.md").write_text("\n".join(lines)+"\n")
     print(json.dumps({"pass":report["pass"],"counts":counts}))
     return int(not report["pass"])

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "base": "pinned python:3.12-slim",
+  "image_id": "8a46e925c2eb017a82217c98ce9f145bf329abdd9be2880e9ba850dc0f8c862d",
+  "runtime_uid": "65532",
+  "before_restart": {
+    "Who owns Orion?": "Tamsin Calder handles escalation for the release team.",
+    "Classify ticket: My invoice has a duplicate charge": "billing"
+  },
+  "history": "Remember my region is Oslo",
+  "after_restart": {
+    "What is my region?": "Your saved region is Oslo."
+  }
+}

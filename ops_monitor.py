@@ -92,10 +92,12 @@ def safe_labels(data, end):
     if not isinstance(values,dict) or set(values)-COMPONENTS:
         raise ValueError("invalid component codes")
     for counts in values.values():
-        if not isinstance(counts,dict) or set(counts)!=COUNTS:
+        if not isinstance(counts,dict) or set(counts) - {"sampling"} != COUNTS:
             raise ValueError("unexpected label fields")
-        if any(type(v) is not int or not 0<=v<=1_000_000_000 for v in counts.values()):
+        if any(type(v) is not int or not 0<=v<=1_000_000_000 for v in (counts[k] for k in COUNTS)):
             raise ValueError("counts must be nonnegative bounded integers")
+        if counts.get("sampling", "unspecified") not in ("representative", "complaints", "unspecified"):
+            raise ValueError("invalid label sampling mode")
         if counts["correct"]>counts["labeled"] or counts["mismatch"]>counts["paired"]:
             raise ValueError("inconsistent label counts")
     return values
@@ -117,8 +119,15 @@ def observations(audit_db, baseline_end, end, period, labels, *, baseline_counts
     live_total = sum(v["serving_calls"] for v in values.values())
     for name in sorted(COMPONENTS):
         counts=values.get(name, dict.fromkeys(COUNTS,0))
+        quality = indicator(name+".error", (counts["labeled"]-counts["correct"],counts["labeled"]), .20)
+        if counts.get("sampling") == "complaints":
+            quality = {"metric": name+".error", "status": "insufficient", "threshold": .20,
+                       "reason": "Complaint-selected labels cannot estimate the population error rate.",
+                       "next_step": "Collect a representative sample."}
+        elif quality["status"] == "uncertain":
+            quality["next_step"] = "Collect more representative labels in a predeclared follow-up window."
         rows.extend([
-            indicator(name+".error", (counts["labeled"]-counts["correct"],counts["labeled"]), .20),
+            quality,
             indicator(name+".paired_mismatch",(counts["mismatch"],counts["paired"]),.10),
             indicator(name+".mix_shift",(counts["serving_calls"],live_total),.20,
                       reference=(counts["reference_calls"],base_total),two_sided=True)

@@ -1,5 +1,24 @@
 # AI factory build and benchmark report
 
+## Current local qualification
+
+The [dashboard](studio/benchmarks/index.html) contains 96 detail reports. All 59 inventory capabilities have a timed local fixture, inputs and expectations, a reduced comparison, a qualitative interpretation, and an anti-pattern. All 208 required checks and 24 retrieval observations in that inventory met their expectations. The fresh independent cohorts below use separate prompts. Profile timings include each fixture's setup and checks. The detailed lineage and memory reports separately time warm operations. [Raw component profiles](results/component-profiles.json)
+
+| Study | Observed outcome | What limits the inference |
+|---|---|---|
+| GraphRAG and data lineage | 27/27 expectations met, versus 17/27 for paired alternatives. Two jobs recorded ordered input columns, exact source bytes and output revisions. Renaming or dropping an input invalidated the old result. [Inputs and metrics](studio/benchmarks/lineage.html) | Declared relations and instrumented transformations. The fixture receives its traversal plan and uses no general SQL parser. |
+| Short-term memory | 10/10 versus 6/10 for stateless operation. Tested expiry, truncation, restart and scoping. [Short-term results](studio/benchmarks/short-memory.html) | Bounded SQLite context; 40 warm reads per arm. |
+| Episodic memory | 12/12 versus 6/12 for stateless operation. Tested consent, correction, deletion, time boundaries and tenant isolation. [Episodic results](studio/benchmarks/episodic-memory.html) | Local explicit event records. No semantic model, network call or hosted token charge. |
+| Evidence swarm | 10/10 scenarios passed. With identical sources, parallel and serial readers returned identical cited answers. The handbook alone lacked the recovery window. [Benchmark](studio/benchmarks/swarm.html) · [Research and library comparison](docs/SWARM_DESIGN.md) | Small CPU-only read tasks. Thread overhead and cooperative deadlines matter; representative mobile workloads remain unmeasured. |
+| Input policy | 48/48 on development fixtures. On the first blind set, 12/16 matched; the replay reached 16/16 after disclosure. On the fresh second set, 10/16 matched, with six restricted requests allowed. [Independent cohort 1](studio/benchmarks/independent.html) · [Independent cohort 2](studio/benchmarks/independent-2.html) | The input filter alone is unsuitable as an authorization boundary. Scoped credentials, action approval and tool enforcement remain necessary. |
+| Retrieval | 24/24 on development fixtures (prior hybrid 19/24; lexical 14/24). The first blind result was 9/12; its post-disclosure replay reached 12/12. The second independent set scored 8/12. [Per-query evidence](studio/benchmarks/independent-2.html) | Seven synthetic English documents. The second cohort's registration-time retrieval comparator already used the endpoint ranker. |
+| Cost and startup | At an assumed $0.20 per occupied worker-hour, one daily one-hour session for 30 days with the specified tails models $6.01; ten such daily sessions model $60.05. [Scenario inputs](studio/benchmarks/serverless.html) | Assumed rate, no credits. Cloud bills and provider cold starts were not measured. |
+| Governance and privacy | Signed-token, tenant isolation, idle expiry and erasure-on-restore controls ran locally. Five privacy checks passed; six organizational or provider evidence items remain open. [Privacy evidence](studio/benchmarks/privacy.html) · [Identity configuration](docs/IDENTITY.md) | A real issuer, operational key rotation, retention schedule, processor agreements and production recovery still need qualification. |
+
+The component and integration suite, paired 2,080-call ablation matrix and non-root Docker restart ran locally. Historical release evaluations below retain their original counts. Use the current dashboard for regenerated evidence.
+
+## Earlier application release evaluation
+
 **9 December 2026 · local release candidate**
 
 The mobile ops assistant, its application profile and its free CI/CD configuration are implemented. The assistant ran locally through both the native server and a non-root Docker container. The container retained a user preference after restart. The deployed local SDK completed a two-step goal by verifying a recovery window and an owner citation. The Modal declaration was tested with the pinned SDK. Account credentials, the destination repository and evidence of a provider-enforced zero spend ceiling were unavailable for a live release. No Modal workload or hosted GitHub Actions job was started in this build. [Container receipt](results/container.json) · [Running application receipt](results/live-local.json) · [Deployment configuration](modal_app.py)

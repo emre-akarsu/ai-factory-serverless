@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "Ninety minutes",
+      "input": {
+        "minutes": 90,
+        "usd_per_hour": "0.20"
+      },
+      "expected": {
+        "ok": true,
+        "text": "USD 0.30"
+      },
+      "actual": {
+        "ok": true,
+        "text": "USD 0.30"
+      },
+      "passed": true
+    },
+    {
+      "name": "No active minutes",
+      "input": {
+        "minutes": 0,
+        "usd_per_hour": "9.99"
+      },
+      "expected": {
+        "ok": true,
+        "text": "USD 0.00"
+      },
+      "actual": {
+        "ok": true,
+        "text": "USD 0.00"
+      },
+      "passed": true
+    },
+    {
+      "name": "Half-cent rounding",
+      "input": {
+        "minutes": 1,
+        "usd_per_hour": "0.30"
+      },
+      "expected": {
+        "ok": true,
+        "text": "USD 0.01"
+      },
+      "actual": {
+        "ok": true,
+        "text": "USD 0.01"
+      },
+      "passed": true
+    },
+    {
+      "name": "Negative duration",
+      "input": {
+        "minutes": -1,
+        "usd_per_hour": "0.20"
+      },
+      "expected": {
+        "ok": false,
+        "text": "minutes must be an integer between 0 and 999999"
+      },
+      "actual": {
+        "ok": false,
+        "text": "minutes must be an integer between 0 and 999999"
+      },
+      "passed": true
+    }
+  ]
+}

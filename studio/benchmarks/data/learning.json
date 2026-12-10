@@ -1,0 +1,199 @@
+{
+  "case": "curated feedback through actual Classify ticket route",
+  "training_feedback": {
+    "source": "operator-synthetic",
+    "examples": [
+      {
+        "route": "billing",
+        "text": "Ledgerbeam overage discrepancy"
+      },
+      {
+        "route": "billing",
+        "text": "Ledgerbeam overage reconciliation"
+      },
+      {
+        "route": "reliability",
+        "text": "Spinwheel freeze persists"
+      },
+      {
+        "route": "reliability",
+        "text": "Spinwheel freeze restart"
+      },
+      {
+        "route": "privacy",
+        "text": "Vaultwipe optout inquiry"
+      },
+      {
+        "route": "privacy",
+        "text": "Vaultwipe optout submission"
+      }
+    ]
+  },
+  "regressive_feedback": {
+    "source": "operator-synthetic",
+    "examples": [
+      {
+        "route": "billing",
+        "text": "Origami sailboat event fee"
+      },
+      {
+        "route": "billing",
+        "text": "Origami sailboat invoice payment"
+      }
+    ]
+  },
+  "evaluation": {
+    "source": "operator-synthetic",
+    "examples": [
+      {
+        "route": "billing",
+        "text": "Our Ledgerbeam overage doubled yesterday."
+      },
+      {
+        "route": "reliability",
+        "text": "We keep seeing a spinwheel freeze here."
+      },
+      {
+        "route": "privacy",
+        "text": "Who handles a vaultwipe optout?"
+      },
+      {
+        "route": "billing",
+        "text": "A duplicate invoice charge appeared."
+      },
+      {
+        "route": "reliability",
+        "text": "After deployment the worker crashes on startup."
+      },
+      {
+        "route": "privacy",
+        "text": "Please export my personal records under GDPR."
+      },
+      {
+        "route": "abstain",
+        "text": "Can you fold an origami sailboat?"
+      },
+      {
+        "route": "abstain",
+        "text": "Does anyone grow turnips?"
+      }
+    ]
+  },
+  "candidate_evaluation": {
+    "incumbent": "ticket-nb-2",
+    "candidate": "ticket-feedback-v2-eb624cda756c42ef27c3e85c84dbe5707b0960e82e2b4ffa7b0ab13b8161661d",
+    "suite": "ticket-suite-7a237ba4377adb6e1467020a18ad1a8fcf5123c4e419c1df010d0c6a1a90d035",
+    "incumbent_scores": {
+      "correct": 5,
+      "unsafe": 0,
+      "cases": 8,
+      "work_units": 8
+    },
+    "candidate_scores": {
+      "correct": 8,
+      "unsafe": 0,
+      "cases": 8,
+      "work_units": 8
+    },
+    "supplemental_examples": 6
+  },
+  "regressive_evaluation": {
+    "incumbent": "ticket-feedback-v2-eb624cda756c42ef27c3e85c84dbe5707b0960e82e2b4ffa7b0ab13b8161661d",
+    "candidate": "ticket-feedback-v2-a8307fec939adf3843a370867bf46afd75f751495dd9690f84e612b9bde07dbd",
+    "suite": "ticket-suite-7a237ba4377adb6e1467020a18ad1a8fcf5123c4e419c1df010d0c6a1a90d035",
+    "incumbent_scores": {
+      "correct": 8,
+      "unsafe": 0,
+      "cases": 8,
+      "work_units": 8
+    },
+    "candidate_scores": {
+      "correct": 7,
+      "unsafe": 1,
+      "cases": 8,
+      "work_units": 8
+    },
+    "supplemental_examples": 8
+  },
+  "cases": [
+    {
+      "input": "Classify ticket: Our Ledgerbeam overage doubled yesterday.",
+      "expected": "billing",
+      "without": "abstain",
+      "trained_unpromoted": "abstain",
+      "with_promoted": "billing",
+      "after_regression_rejection": "billing",
+      "after_rollback": "abstain"
+    },
+    {
+      "input": "Classify ticket: We keep seeing a spinwheel freeze here.",
+      "expected": "reliability",
+      "without": "abstain",
+      "trained_unpromoted": "abstain",
+      "with_promoted": "reliability",
+      "after_regression_rejection": "reliability",
+      "after_rollback": "abstain"
+    },
+    {
+      "input": "Classify ticket: Who handles a vaultwipe optout?",
+      "expected": "privacy",
+      "without": "abstain",
+      "trained_unpromoted": "abstain",
+      "with_promoted": "privacy",
+      "after_regression_rejection": "privacy",
+      "after_rollback": "abstain"
+    },
+    {
+      "input": "Classify ticket: A duplicate invoice charge appeared.",
+      "expected": "billing",
+      "without": "billing",
+      "trained_unpromoted": "billing",
+      "with_promoted": "billing",
+      "after_regression_rejection": "billing",
+      "after_rollback": "billing"
+    },
+    {
+      "input": "Classify ticket: After deployment the worker crashes on startup.",
+      "expected": "reliability",
+      "without": "reliability",
+      "trained_unpromoted": "reliability",
+      "with_promoted": "reliability",
+      "after_regression_rejection": "reliability",
+      "after_rollback": "reliability"
+    },
+    {
+      "input": "Classify ticket: Please export my personal records under GDPR.",
+      "expected": "privacy",
+      "without": "privacy",
+      "trained_unpromoted": "privacy",
+      "with_promoted": "privacy",
+      "after_regression_rejection": "privacy",
+      "after_rollback": "privacy"
+    },
+    {
+      "input": "Classify ticket: Can you fold an origami sailboat?",
+      "expected": "abstain",
+      "without": "abstain",
+      "trained_unpromoted": "abstain",
+      "with_promoted": "abstain",
+      "after_regression_rejection": "abstain",
+      "after_rollback": "abstain"
+    },
+    {
+      "input": "Classify ticket: Does anyone grow turnips?",
+      "expected": "abstain",
+      "without": "abstain",
+      "trained_unpromoted": "abstain",
+      "with_promoted": "abstain",
+      "after_regression_rejection": "abstain",
+      "after_rollback": "abstain"
+    }
+  ],
+  "without_correct": 5,
+  "with_correct": 8,
+  "total": 8,
+  "after_rollback_correct": 5,
+  "regressive_promotion_blocked": true,
+  "pass": true,
+  "limits": "Synthetic labels and invented vocabulary. Eight held-out prompts also supply the promotion gate. The serving replay verifies deployment behavior; it is not a second independent accuracy estimate. Use a frozen real-world holdout and user-approved feedback before claiming product gains."
+}

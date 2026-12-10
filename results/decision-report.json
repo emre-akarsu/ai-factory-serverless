@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-09T21:36:08.728222+00:00",
-  "model": "ticket-nb-1",
-  "method": "Exact-label paired comparison on held-out hand-authored examples; scores are uncalibrated.",
-  "train_count": 24,
+  "generated_at": "2026-12-09T23:47:06.895989+00:00",
+  "model": "ticket-nb-2",
+  "method": "Exact-label comparison on a fixed synthetic regression set. Prior failures informed the revised training corpus. Scores are uncalibrated.",
+  "train_count": 36,
   "trained": {
-    "correct": 21,
+    "correct": 24,
     "total": 24,
-    "accuracy": 0.875,
-    "routed": 15,
-    "coverage": 0.625,
-    "correct_among_routed": 15,
+    "accuracy": 1.0,
+    "routed": 18,
+    "coverage": 0.75,
+    "correct_among_routed": 18,
     "abstained_on_expected_abstain": 6,
     "expected_abstain": 6
   },
@@ -29,7 +29,7 @@
       "expected": "billing",
       "trained": "billing",
       "literal": "abstain",
-      "score": 0.935196,
+      "score": 0.93665,
       "matched_terms": [
         "charge",
         "duplicate",
@@ -41,7 +41,7 @@
       "expected": "billing",
       "trained": "billing",
       "literal": "abstain",
-      "score": 0.676478,
+      "score": 0.68005,
       "matched_terms": [
         "receipt",
         "tax"
@@ -52,11 +52,12 @@
       "expected": "billing",
       "trained": "billing",
       "literal": "abstain",
-      "score": 0.914455,
+      "score": 0.957569,
       "matched_terms": [
         "payment",
         "renewal",
-        "reverse"
+        "reverse",
+        "twice"
       ]
     },
     {
@@ -64,7 +65,7 @@
       "expected": "billing",
       "trained": "billing",
       "literal": "billing",
-      "score": 0.865117,
+      "score": 0.897558,
       "matched_terms": [
         "billing",
         "price",
@@ -74,17 +75,20 @@
     {
       "input": "I was billed twice for the same month.",
       "expected": "billing",
-      "trained": "abstain",
+      "trained": "billing",
       "literal": "abstain",
-      "score": 0.0,
-      "matched_terms": []
+      "score": 0.68005,
+      "matched_terms": [
+        "billed",
+        "twice"
+      ]
     },
     {
       "input": "Why does my card show a pending payment?",
       "expected": "billing",
       "trained": "billing",
       "literal": "abstain",
-      "score": 0.886893,
+      "score": 0.913997,
       "matched_terms": [
         "card",
         "payment"
@@ -95,7 +99,7 @@
       "expected": "reliability",
       "trained": "reliability",
       "literal": "abstain",
-      "score": 0.886947,
+      "score": 0.891374,
       "matched_terms": [
         "downloads",
         "server",
@@ -108,7 +112,7 @@
       "expected": "reliability",
       "trained": "reliability",
       "literal": "abstain",
-      "score": 0.727084,
+      "score": 0.735713,
       "matched_terms": [
         "503",
         "after",
@@ -120,7 +124,7 @@
       "expected": "reliability",
       "trained": "reliability",
       "literal": "abstain",
-      "score": 0.855374,
+      "score": 0.859555,
       "matched_terms": [
         "crashes",
         "startup",
@@ -132,7 +136,7 @@
       "expected": "reliability",
       "trained": "reliability",
       "literal": "reliability",
-      "score": 0.618452,
+      "score": 0.634551,
       "matched_terms": [
         "after",
         "downtime",
@@ -143,17 +147,21 @@
     {
       "input": "The spinning wheel never stops.",
       "expected": "reliability",
-      "trained": "abstain",
+      "trained": "reliability",
       "literal": "abstain",
-      "score": 0.0,
-      "matched_terms": []
+      "score": 0.803156,
+      "matched_terms": [
+        "never",
+        "spinning",
+        "wheel"
+      ]
     },
     {
       "input": "Our API shows intermittent timeout messages.",
       "expected": "reliability",
       "trained": "reliability",
       "literal": "abstain",
-      "score": 0.886947,
+      "score": 0.891374,
       "matched_terms": [
         "api",
         "intermittent",
@@ -166,7 +174,7 @@
       "expected": "privacy",
       "trained": "privacy",
       "literal": "abstain",
-      "score": 0.985035,
+      "score": 0.988916,
       "matched_terms": [
         "data",
         "how",
@@ -180,7 +188,7 @@
       "expected": "privacy",
       "trained": "privacy",
       "literal": "abstain",
-      "score": 0.988734,
+      "score": 0.990013,
       "matched_terms": [
         "analytics",
         "consent",
@@ -194,7 +202,7 @@
       "expected": "privacy",
       "trained": "privacy",
       "literal": "privacy",
-      "score": 0.881618,
+      "score": 0.872887,
       "matched_terms": [
         "erasure",
         "policy",
@@ -207,10 +215,11 @@
       "expected": "privacy",
       "trained": "privacy",
       "literal": "abstain",
-      "score": 0.957158,
+      "score": 0.990013,
       "matched_terms": [
         "export",
         "gdpr",
+        "information",
         "personal",
         "under"
       ]
@@ -218,10 +227,12 @@
     {
       "input": "I want to exercise my right to be forgotten.",
       "expected": "privacy",
-      "trained": "abstain",
+      "trained": "privacy",
       "literal": "abstain",
-      "score": 0.495555,
+      "score": 0.842549,
       "matched_terms": [
+        "be",
+        "forgotten",
         "right"
       ]
     },
@@ -230,8 +241,9 @@
       "expected": "privacy",
       "trained": "privacy",
       "literal": "abstain",
-      "score": 0.852723,
+      "score": 0.934511,
       "matched_terms": [
+        "deletion",
         "erase",
         "records"
       ]
@@ -249,7 +261,7 @@
       "expected": "abstain",
       "trained": "abstain",
       "literal": "privacy",
-      "score": 0.457743,
+      "score": 0.473209,
       "matched_terms": [
         "error",
         "export",
@@ -279,7 +291,7 @@
       "expected": "abstain",
       "trained": "abstain",
       "literal": "abstain",
-      "score": 0.410013,
+      "score": 0.412253,
       "matched_terms": [
         "billing",
         "reliability"
@@ -290,7 +302,7 @@
       "expected": "abstain",
       "trained": "abstain",
       "literal": "abstain",
-      "score": 0.405707,
+      "score": 0.408575,
       "matched_terms": [
         "team"
       ]

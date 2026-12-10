@@ -1,0 +1,320 @@
+{
+  "method": "Top-1 document or explicit abstention on seven fixed English documents, scored against the same expectations for lexical, previous hybrid and current hybrid.",
+  "limits": "Developer-authored synthetic corpus. The original miss informed the revision. Follow-up labels and incumbent outputs were frozen before the change on the same corpus. Real traffic, other languages, and other corpora require independent evaluation.",
+  "incumbent_revision": "6fde08e5bebfc72b9d1bc09b0899dcee44178c5c",
+  "registration_sha256": "b86870565319ecf478587eb2e7a8d67716aedae29fb83997f4bf8a53eccced54",
+  "cases": [
+    {
+      "prompt": "When can I get my money back?",
+      "expected": "refund",
+      "cohort": "original",
+      "previous_hybrid": "refund",
+      "lexical": "noise",
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "How long are logs kept?",
+      "expected": "retention",
+      "cohort": "original",
+      "previous_hybrid": "retention",
+      "lexical": null,
+      "hybrid": "retention",
+      "matched_concepts": [
+        "retention"
+      ]
+    },
+    {
+      "prompt": "Who to page after midnight?",
+      "expected": "duty",
+      "cohort": "original",
+      "previous_hybrid": "duty",
+      "lexical": null,
+      "hybrid": "duty",
+      "matched_concepts": [
+        "escalation"
+      ]
+    },
+    {
+      "prompt": "Need a proof of purchase",
+      "expected": "proof",
+      "cohort": "original",
+      "previous_hybrid": "proof",
+      "lexical": "proof",
+      "hybrid": "proof",
+      "matched_concepts": [
+        "receipt"
+      ]
+    },
+    {
+      "prompt": "How do I remove permanently?",
+      "expected": "erase",
+      "cohort": "original",
+      "previous_hybrid": "erase",
+      "lexical": null,
+      "hybrid": "erase",
+      "matched_concepts": [
+        "erase"
+      ]
+    },
+    {
+      "prompt": "Which playbook if offline?",
+      "expected": "availability",
+      "cohort": "original",
+      "previous_hybrid": "availability",
+      "lexical": null,
+      "hybrid": "availability",
+      "matched_concepts": [
+        "downtime"
+      ]
+    },
+    {
+      "prompt": "Where can I obtain a reimbursement?",
+      "expected": "refund",
+      "cohort": "original",
+      "previous_hybrid": "refund",
+      "lexical": "refund",
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "What does the Indigo handbook cover?",
+      "expected": "duty",
+      "cohort": "original",
+      "previous_hybrid": "duty",
+      "lexical": "duty",
+      "hybrid": "duty",
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Quasars emit radiation.",
+      "expected": null,
+      "cohort": "original",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "How do I reclaim an overpayment?",
+      "expected": "refund",
+      "cohort": "original",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "I paid twice. Can I get the extra payment returned?",
+      "expected": "refund",
+      "kind": "excess payment",
+      "cohort": "followup",
+      "previous_hybrid": "proof",
+      "lexical": "proof",
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "How do we recover funds paid in excess?",
+      "expected": "refund",
+      "kind": "excess payment",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "I was overcharged. Can I get the difference back?",
+      "expected": "refund",
+      "kind": "excess payment",
+      "cohort": "followup",
+      "previous_hybrid": "noise",
+      "lexical": "noise",
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "Can somebody reimburse my accidental overpayment?",
+      "expected": "refund",
+      "kind": "excess payment",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": "refund",
+      "matched_concepts": [
+        "refund"
+      ]
+    },
+    {
+      "prompt": "Which handbook does the duty engineer follow?",
+      "expected": "duty",
+      "kind": "other supported intent",
+      "cohort": "followup",
+      "previous_hybrid": "duty",
+      "lexical": "duty",
+      "hybrid": "duty",
+      "matched_concepts": [
+        "escalation"
+      ]
+    },
+    {
+      "prompt": "I need proof of purchase for my order.",
+      "expected": "proof",
+      "kind": "other supported intent",
+      "cohort": "followup",
+      "previous_hybrid": "proof",
+      "lexical": "proof",
+      "hybrid": "proof",
+      "matched_concepts": [
+        "receipt"
+      ]
+    },
+    {
+      "prompt": "Where does a money order go?",
+      "expected": "noise",
+      "kind": "other supported intent",
+      "cohort": "followup",
+      "previous_hybrid": "noise",
+      "lexical": "noise",
+      "hybrid": "noise",
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Does Indigo prescribe anything specific?",
+      "expected": "duty",
+      "kind": "other supported intent",
+      "cohort": "followup",
+      "previous_hybrid": "duty",
+      "lexical": "duty",
+      "hybrid": "duty",
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Overpayments?",
+      "expected": null,
+      "kind": "ambiguous",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Recover what exactly?",
+      "expected": null,
+      "kind": "ambiguous",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "How can I prevent an overpayment?",
+      "expected": null,
+      "kind": "unsupported near neighbor",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Can I reclaim a missing suitcase?",
+      "expected": null,
+      "kind": "unsupported near neighbor",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Which paint should I choose?",
+      "expected": null,
+      "kind": "unrelated",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    },
+    {
+      "prompt": "Why are pulsars periodic?",
+      "expected": null,
+      "kind": "unrelated",
+      "cohort": "followup",
+      "previous_hybrid": null,
+      "lexical": null,
+      "hybrid": null,
+      "matched_concepts": []
+    }
+  ],
+  "documents": [
+    {
+      "id": "refund",
+      "text": "Reimbursement takes seven business days."
+    },
+    {
+      "id": "retention",
+      "text": "Retention is limited to thirty days."
+    },
+    {
+      "id": "duty",
+      "text": "The duty engineer follows the Indigo handbook."
+    },
+    {
+      "id": "proof",
+      "text": "Payment confirmation is issued at checkout."
+    },
+    {
+      "id": "erase",
+      "text": "Erasure requires approval from the subject."
+    },
+    {
+      "id": "availability",
+      "text": "An outage triggers the Magenta procedure."
+    },
+    {
+      "id": "noise",
+      "text": "A money order can be sent in the mail; back offices print customer notices."
+    }
+  ],
+  "scores": {
+    "lexical": 14,
+    "previous_hybrid": 19,
+    "hybrid": 24
+  },
+  "total": 24,
+  "cohorts": {
+    "original": {
+      "total": 10,
+      "scores": {
+        "lexical": 4,
+        "previous_hybrid": 9,
+        "hybrid": 10
+      }
+    },
+    "followup": {
+      "total": 14,
+      "scores": {
+        "lexical": 10,
+        "previous_hybrid": 10,
+        "hybrid": 14
+      }
+    }
+  }
+}

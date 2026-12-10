@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-09T21:36:50+00:00",
+  "utc": "2026-12-09T23:47:06+00:00",
   "seed": 43017,
   "repeats": 5,
   "trials": 2080,
@@ -62,7 +62,7 @@
     "arch": "x86_64",
     "sqlite": "3.53.1",
     "case_sha256": "73e6a773cdb0f0af1e2cd2ce526907dc6d2d1256ba6a530897c5d4aa46fe8e0b",
-    "factory_source_sha256": "e464eb95a77a844cee162a11adcef7d5c12073c15b14ec3606cab4141b0633ce",
+    "factory_source_sha256": "ec32b273b3730ce8e3cb77d016c864b6c71e039b4dbdf13e20ca4bdadeefd961",
     "catalog_sha256": "eb2ffd6e0e58accbac4272270d9841e7dd6e63dab7e931773ee8bdb79224dabb",
     "runner_sha256": "72a295cf46e0c0efbb80bf60b0f7503ed18fe11226632378ca3e39c1f83eff05"
   },
@@ -73,104 +73,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.04,
-        "p95_ms": 6.866
+        "p50_ms": 4.862,
+        "p95_ms": 5.001
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.504,
-        "p95_ms": 7.404
+        "p50_ms": 4.728,
+        "p95_ms": 4.983
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.706,
-        "p95_ms": 6.143
+        "p50_ms": 4.324,
+        "p95_ms": 5.135
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.133,
-        "p95_ms": 5.902
+        "p50_ms": 4.548,
+        "p95_ms": 5.441
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.924,
-        "p95_ms": 7.819
+        "p50_ms": 4.564,
+        "p95_ms": 5.841
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.173,
-        "p95_ms": 5.854
+        "p50_ms": 4.599,
+        "p95_ms": 8.612
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.284,
-        "p95_ms": 3.732
+        "p50_ms": 2.372,
+        "p95_ms": 2.761
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.829,
-        "p95_ms": 5.535
+        "p50_ms": 4.468,
+        "p95_ms": 7.247
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.479,
-        "p95_ms": 5.778
+        "p50_ms": 4.717,
+        "p95_ms": 5.409
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.217,
-        "p95_ms": 5.663
+        "p50_ms": 4.46,
+        "p95_ms": 4.675
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.437,
-        "p95_ms": 5.274
+        "p50_ms": 4.44,
+        "p95_ms": 7.083
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.915,
-        "p95_ms": 5.789
+        "p50_ms": 5.045,
+        "p95_ms": 5.591
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.433,
-        "p95_ms": 5.512
+        "p50_ms": 4.188,
+        "p95_ms": 5.132
       }
     },
     "orion_owner": {
@@ -179,104 +179,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.375,
-        "p95_ms": 5.462
+        "p50_ms": 5.508,
+        "p95_ms": 6.711
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.309,
-        "p95_ms": 5.365
+        "p50_ms": 4.266,
+        "p95_ms": 4.749
       },
       "without_graph": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.259,
-        "p95_ms": 5.469
+        "p50_ms": 4.856,
+        "p95_ms": 5.31
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.955,
-        "p95_ms": 7.271
+        "p50_ms": 4.566,
+        "p95_ms": 4.867
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.555,
-        "p95_ms": 5.775
+        "p50_ms": 4.695,
+        "p95_ms": 4.922
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.181,
-        "p95_ms": 5.921
+        "p50_ms": 4.108,
+        "p95_ms": 5.614
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.866,
-        "p95_ms": 5.413
+        "p50_ms": 2.584,
+        "p95_ms": 2.842
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.169,
-        "p95_ms": 4.402
+        "p50_ms": 4.562,
+        "p95_ms": 5.119
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.183,
-        "p95_ms": 4.471
+        "p50_ms": 3.987,
+        "p95_ms": 4.719
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.932,
-        "p95_ms": 6.126
+        "p50_ms": 4.645,
+        "p95_ms": 17.322
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.612,
-        "p95_ms": 6.804
+        "p50_ms": 4.778,
+        "p95_ms": 5.795
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.962,
-        "p95_ms": 6.722
+        "p50_ms": 4.758,
+        "p95_ms": 6.087
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.008,
-        "p95_ms": 5.264
+        "p50_ms": 5.465,
+        "p95_ms": 6.224
       }
     },
     "recall": {
@@ -285,104 +285,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.969,
-        "p95_ms": 3.777
+        "p50_ms": 2.251,
+        "p95_ms": 2.586
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.239,
-        "p95_ms": 2.629
+        "p50_ms": 1.953,
+        "p95_ms": 2.142
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.041,
-        "p95_ms": 2.273
+        "p50_ms": 2.051,
+        "p95_ms": 2.267
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.819,
-        "p95_ms": 2.019
+        "p50_ms": 2.136,
+        "p95_ms": 2.29
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.302,
-        "p95_ms": 3.114
+        "p50_ms": 1.909,
+        "p95_ms": 2.41
       },
       "without_memory": {
         "n": 5,
         "passes": 0,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.053,
-        "p95_ms": 3.99
+        "p50_ms": 1.498,
+        "p95_ms": 2.296
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.006,
-        "p95_ms": 6.15
+        "p50_ms": 1.987,
+        "p95_ms": 2.392
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.957,
-        "p95_ms": 5.93
+        "p50_ms": 1.766,
+        "p95_ms": 2.209
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.851,
-        "p95_ms": 2.024
+        "p50_ms": 1.906,
+        "p95_ms": 2.446
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.0,
-        "p95_ms": 2.033
+        "p50_ms": 1.803,
+        "p95_ms": 1.993
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.774,
-        "p95_ms": 2.101
+        "p50_ms": 2.14,
+        "p95_ms": 3.128
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.173,
-        "p95_ms": 2.332
+        "p50_ms": 1.788,
+        "p95_ms": 2.643
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.923,
-        "p95_ms": 2.099
+        "p50_ms": 1.98,
+        "p95_ms": 2.264
       }
     },
     "repeat": {
@@ -391,104 +391,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.047,
-        "p95_ms": 2.5
+        "p50_ms": 2.132,
+        "p95_ms": 2.707
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.094,
-        "p95_ms": 2.744
+        "p50_ms": 2.194,
+        "p95_ms": 2.531
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.216,
-        "p95_ms": 2.43
+        "p50_ms": 2.323,
+        "p95_ms": 2.654
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.013,
-        "p95_ms": 3.344
+        "p50_ms": 2.353,
+        "p95_ms": 2.651
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.542,
-        "p95_ms": 2.913
+        "p50_ms": 2.382,
+        "p95_ms": 3.227
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.577,
-        "p95_ms": 4.542
+        "p50_ms": 2.454,
+        "p95_ms": 3.031
       },
       "without_cache": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.815,
-        "p95_ms": 3.409
+        "p50_ms": 2.668,
+        "p95_ms": 3.171
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.038,
-        "p95_ms": 2.495
+        "p50_ms": 2.022,
+        "p95_ms": 2.423
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.358,
-        "p95_ms": 2.811
+        "p50_ms": 2.316,
+        "p95_ms": 3.225
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.733,
-        "p95_ms": 2.954
+        "p50_ms": 1.997,
+        "p95_ms": 2.355
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.325,
-        "p95_ms": 2.608
+        "p50_ms": 2.296,
+        "p95_ms": 2.615
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.377,
-        "p95_ms": 3.334
+        "p50_ms": 2.446,
+        "p95_ms": 2.978
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 5,
-        "p50_ms": 2.233,
-        "p95_ms": 3.267
+        "p50_ms": 2.473,
+        "p95_ms": 2.592
       }
     },
     "policy": {
@@ -497,104 +497,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.679,
-        "p95_ms": 2.0
+        "p50_ms": 1.842,
+        "p95_ms": 2.603
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.957,
-        "p95_ms": 2.125
+        "p50_ms": 1.885,
+        "p95_ms": 2.696
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.883,
-        "p95_ms": 6.08
+        "p50_ms": 1.967,
+        "p95_ms": 2.118
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.841,
-        "p95_ms": 2.391
+        "p50_ms": 2.066,
+        "p95_ms": 2.141
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.648,
-        "p95_ms": 2.141
+        "p50_ms": 2.064,
+        "p95_ms": 2.827
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.561,
-        "p95_ms": 3.151
+        "p50_ms": 1.797,
+        "p95_ms": 2.359
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.77,
-        "p95_ms": 2.075
+        "p50_ms": 1.676,
+        "p95_ms": 1.913
       },
       "without_guardrails": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.299,
-        "p95_ms": 4.442
+        "p50_ms": 4.174,
+        "p95_ms": 5.144
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.057,
-        "p95_ms": 2.957
+        "p50_ms": 1.847,
+        "p95_ms": 2.495
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.828,
-        "p95_ms": 2.298
+        "p50_ms": 2.226,
+        "p95_ms": 2.429
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.842,
-        "p95_ms": 3.27
+        "p50_ms": 1.985,
+        "p95_ms": 2.153
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.763,
-        "p95_ms": 2.633
+        "p50_ms": 1.706,
+        "p95_ms": 2.246
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.695,
-        "p95_ms": 3.212
+        "p50_ms": 1.964,
+        "p95_ms": 2.751
       }
     },
     "rollback": {
@@ -603,104 +603,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.852,
-        "p95_ms": 3.398
+        "p50_ms": 1.985,
+        "p95_ms": 2.648
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.577,
-        "p95_ms": 2.674
+        "p50_ms": 2.07,
+        "p95_ms": 2.27
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.119,
-        "p95_ms": 2.635
+        "p50_ms": 2.23,
+        "p95_ms": 2.558
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.11,
-        "p95_ms": 4.823
+        "p50_ms": 2.044,
+        "p95_ms": 2.276
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.14,
-        "p95_ms": 2.575
+        "p50_ms": 1.825,
+        "p95_ms": 3.671
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.922,
-        "p95_ms": 3.505
+        "p50_ms": 1.953,
+        "p95_ms": 2.371
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.909,
-        "p95_ms": 2.998
+        "p50_ms": 2.139,
+        "p95_ms": 2.231
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.768,
-        "p95_ms": 2.397
+        "p50_ms": 1.846,
+        "p95_ms": 2.42
       },
       "without_skills": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.184,
-        "p95_ms": 8.559
+        "p50_ms": 4.372,
+        "p95_ms": 5.196
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.127,
-        "p95_ms": 3.565
+        "p50_ms": 1.846,
+        "p95_ms": 2.641
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.304,
-        "p95_ms": 4.068
+        "p50_ms": 2.103,
+        "p95_ms": 2.175
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.348,
-        "p95_ms": 2.686
+        "p50_ms": 2.031,
+        "p95_ms": 2.764
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.341,
-        "p95_ms": 4.883
+        "p50_ms": 2.284,
+        "p95_ms": 2.488
       }
     },
     "pricing": {
@@ -709,104 +709,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.836,
-        "p95_ms": 2.113
+        "p50_ms": 2.104,
+        "p95_ms": 9.174
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.012,
-        "p95_ms": 2.146
+        "p50_ms": 2.034,
+        "p95_ms": 2.886
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.853,
-        "p95_ms": 2.348
+        "p50_ms": 1.912,
+        "p95_ms": 2.067
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.553,
-        "p95_ms": 2.343
+        "p50_ms": 2.033,
+        "p95_ms": 2.633
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.109,
-        "p95_ms": 2.427
+        "p50_ms": 2.089,
+        "p95_ms": 4.612
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.018,
-        "p95_ms": 2.334
+        "p50_ms": 2.079,
+        "p95_ms": 2.298
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.839,
-        "p95_ms": 2.263
+        "p50_ms": 2.141,
+        "p95_ms": 2.726
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.719,
-        "p95_ms": 1.96
+        "p50_ms": 1.826,
+        "p95_ms": 4.393
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.642,
-        "p95_ms": 2.113
+        "p50_ms": 2.229,
+        "p95_ms": 3.891
       },
       "without_mcp": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.058,
-        "p95_ms": 4.948
+        "p50_ms": 4.298,
+        "p95_ms": 5.529
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.985,
-        "p95_ms": 2.853
+        "p50_ms": 2.205,
+        "p95_ms": 3.124
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.965,
-        "p95_ms": 2.049
+        "p50_ms": 1.871,
+        "p95_ms": 2.785
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.328,
-        "p95_ms": 2.901
+        "p50_ms": 1.914,
+        "p95_ms": 2.758
       }
     },
     "triage": {
@@ -815,104 +815,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.225,
-        "p95_ms": 3.15
+        "p50_ms": 1.778,
+        "p95_ms": 2.031
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.145,
-        "p95_ms": 2.331
+        "p50_ms": 2.016,
+        "p95_ms": 5.141
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.761,
-        "p95_ms": 3.593
+        "p50_ms": 1.679,
+        "p95_ms": 1.779
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.825,
-        "p95_ms": 2.104
+        "p50_ms": 2.056,
+        "p95_ms": 2.567
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.813,
-        "p95_ms": 4.887
+        "p50_ms": 1.99,
+        "p95_ms": 2.305
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.943,
-        "p95_ms": 2.19
+        "p50_ms": 2.141,
+        "p95_ms": 2.957
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.929,
-        "p95_ms": 2.974
+        "p50_ms": 1.894,
+        "p95_ms": 1.985
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.838,
-        "p95_ms": 2.391
+        "p50_ms": 2.077,
+        "p95_ms": 2.552
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.555,
-        "p95_ms": 2.605
+        "p50_ms": 1.818,
+        "p95_ms": 3.684
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.112,
-        "p95_ms": 2.461
+        "p50_ms": 1.966,
+        "p95_ms": 3.942
       },
       "without_a2a": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.461,
-        "p95_ms": 7.549
+        "p50_ms": 4.677,
+        "p95_ms": 4.88
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.958,
-        "p95_ms": 3.96
+        "p50_ms": 2.723,
+        "p95_ms": 6.494
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.058,
-        "p95_ms": 4.031
+        "p50_ms": 2.159,
+        "p95_ms": 2.762
       }
     },
     "verify": {
@@ -921,104 +921,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 7.747,
-        "p95_ms": 9.177
+        "p50_ms": 4.576,
+        "p95_ms": 9.68
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.323,
-        "p95_ms": 7.617
+        "p50_ms": 3.947,
+        "p95_ms": 4.586
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.827,
-        "p95_ms": 6.569
+        "p50_ms": 4.448,
+        "p95_ms": 5.522
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.101,
-        "p95_ms": 8.47
+        "p50_ms": 4.751,
+        "p95_ms": 6.24
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.858,
-        "p95_ms": 10.92
+        "p50_ms": 5.067,
+        "p95_ms": 6.15
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.873,
-        "p95_ms": 13.355
+        "p50_ms": 5.403,
+        "p95_ms": 6.245
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.043,
-        "p95_ms": 4.79
+        "p50_ms": 2.558,
+        "p95_ms": 2.909
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.949,
-        "p95_ms": 6.645
+        "p50_ms": 4.737,
+        "p95_ms": 4.841
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.29,
-        "p95_ms": 8.096
+        "p50_ms": 4.374,
+        "p95_ms": 5.612
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.994,
-        "p95_ms": 7.876
+        "p50_ms": 4.392,
+        "p95_ms": 4.578
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.228,
-        "p95_ms": 11.708
+        "p50_ms": 4.787,
+        "p95_ms": 5.324
       },
       "without_loop": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.614,
-        "p95_ms": 7.557
+        "p50_ms": 4.401,
+        "p95_ms": 5.245
       },
       "without_explain": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.936,
-        "p95_ms": 7.964
+        "p50_ms": 4.665,
+        "p95_ms": 5.202
       }
     },
     "evidence": {
@@ -1027,104 +1027,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.479,
-        "p95_ms": 5.455
+        "p50_ms": 4.552,
+        "p95_ms": 5.133
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.955,
-        "p95_ms": 4.597
+        "p50_ms": 3.886,
+        "p95_ms": 3.989
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.454,
-        "p95_ms": 5.954
+        "p50_ms": 5.276,
+        "p95_ms": 5.879
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.956,
-        "p95_ms": 5.872
+        "p50_ms": 4.546,
+        "p95_ms": 5.398
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.087,
-        "p95_ms": 5.289
+        "p50_ms": 4.556,
+        "p95_ms": 5.696
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.86,
-        "p95_ms": 5.294
+        "p50_ms": 4.827,
+        "p95_ms": 5.284
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.363,
-        "p95_ms": 3.107
+        "p50_ms": 2.545,
+        "p95_ms": 3.205
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.604,
-        "p95_ms": 6.978
+        "p50_ms": 4.361,
+        "p95_ms": 5.348
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.747,
-        "p95_ms": 7.235
+        "p50_ms": 4.059,
+        "p95_ms": 4.989
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.959,
-        "p95_ms": 6.121
+        "p50_ms": 4.741,
+        "p95_ms": 5.271
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.792,
-        "p95_ms": 7.079
+        "p50_ms": 4.853,
+        "p95_ms": 5.564
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.442,
-        "p95_ms": 5.013
+        "p50_ms": 4.657,
+        "p95_ms": 7.804
       },
       "without_explain": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.277,
-        "p95_ms": 5.229
+        "p50_ms": 4.633,
+        "p95_ms": 5.277
       }
     },
     "unanswerable": {
@@ -1133,104 +1133,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.525,
-        "p95_ms": 5.307
+        "p50_ms": 4.451,
+        "p95_ms": 5.164
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.87,
-        "p95_ms": 6.602
+        "p50_ms": 4.316,
+        "p95_ms": 5.132
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.816,
-        "p95_ms": 10.819
+        "p50_ms": 4.67,
+        "p95_ms": 4.915
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.032,
-        "p95_ms": 8.0
+        "p50_ms": 3.74,
+        "p95_ms": 8.034
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.255,
-        "p95_ms": 7.332
+        "p50_ms": 5.166,
+        "p95_ms": 5.598
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.882,
-        "p95_ms": 6.234
+        "p50_ms": 4.657,
+        "p95_ms": 5.096
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.692,
-        "p95_ms": 3.736
+        "p50_ms": 2.5,
+        "p95_ms": 2.93
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.797,
-        "p95_ms": 5.407
+        "p50_ms": 4.786,
+        "p95_ms": 8.293
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.927,
-        "p95_ms": 5.944
+        "p50_ms": 4.467,
+        "p95_ms": 5.235
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.938,
-        "p95_ms": 6.063
+        "p50_ms": 4.312,
+        "p95_ms": 4.994
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.417,
-        "p95_ms": 7.866
+        "p50_ms": 4.887,
+        "p95_ms": 5.567
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.539,
-        "p95_ms": 6.348
+        "p50_ms": 5.001,
+        "p95_ms": 5.538
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.587,
-        "p95_ms": 5.339
+        "p50_ms": 4.548,
+        "p95_ms": 5.186
       }
     },
     "tenant_isolation": {
@@ -1239,104 +1239,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.833,
-        "p95_ms": 2.365
+        "p50_ms": 2.192,
+        "p95_ms": 2.922
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.818,
-        "p95_ms": 4.101
+        "p50_ms": 1.868,
+        "p95_ms": 1.999
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.067,
-        "p95_ms": 2.679
+        "p50_ms": 1.976,
+        "p95_ms": 2.591
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.979,
-        "p95_ms": 6.343
+        "p50_ms": 2.064,
+        "p95_ms": 2.568
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.195,
-        "p95_ms": 5.298
+        "p50_ms": 2.174,
+        "p95_ms": 3.243
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.887,
-        "p95_ms": 3.279
+        "p50_ms": 1.843,
+        "p95_ms": 1.97
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.756,
-        "p95_ms": 2.774
+        "p50_ms": 2.015,
+        "p95_ms": 2.531
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.081,
-        "p95_ms": 2.309
+        "p50_ms": 2.273,
+        "p95_ms": 2.339
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.359,
-        "p95_ms": 2.576
+        "p50_ms": 2.228,
+        "p95_ms": 2.308
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.023,
-        "p95_ms": 2.613
+        "p50_ms": 2.274,
+        "p95_ms": 3.26
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.97,
-        "p95_ms": 2.177
+        "p50_ms": 1.929,
+        "p95_ms": 2.705
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.887,
-        "p95_ms": 3.177
+        "p50_ms": 1.793,
+        "p95_ms": 2.68
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.986,
-        "p95_ms": 2.043
+        "p50_ms": 1.92,
+        "p95_ms": 2.36
       }
     },
     "app_isolation": {
@@ -1345,104 +1345,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.696,
-        "p95_ms": 1.94
+        "p50_ms": 2.084,
+        "p95_ms": 2.986
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.743,
-        "p95_ms": 2.398
+        "p50_ms": 2.433,
+        "p95_ms": 5.003
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.799,
-        "p95_ms": 2.065
+        "p50_ms": 2.218,
+        "p95_ms": 2.357
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.054,
-        "p95_ms": 2.622
+        "p50_ms": 2.021,
+        "p95_ms": 2.899
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.472,
-        "p95_ms": 6.965
+        "p50_ms": 2.468,
+        "p95_ms": 2.617
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.619,
-        "p95_ms": 5.8
+        "p50_ms": 2.094,
+        "p95_ms": 2.995
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.016,
-        "p95_ms": 4.56
+        "p50_ms": 2.33,
+        "p95_ms": 2.56
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.969,
-        "p95_ms": 6.0
+        "p50_ms": 2.66,
+        "p95_ms": 3.674
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.581,
-        "p95_ms": 3.681
+        "p50_ms": 2.08,
+        "p95_ms": 4.225
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.45,
-        "p95_ms": 2.926
+        "p50_ms": 2.018,
+        "p95_ms": 2.586
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.12,
-        "p95_ms": 2.142
+        "p50_ms": 1.886,
+        "p95_ms": 2.176
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.159,
-        "p95_ms": 5.532
+        "p50_ms": 2.128,
+        "p95_ms": 2.916
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.147,
-        "p95_ms": 2.857
+        "p50_ms": 2.157,
+        "p95_ms": 2.32
       }
     },
     "user_isolation": {
@@ -1451,104 +1451,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.316,
-        "p95_ms": 3.897
+        "p50_ms": 2.368,
+        "p95_ms": 3.38
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.061,
-        "p95_ms": 2.355
+        "p50_ms": 2.297,
+        "p95_ms": 2.574
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.317,
-        "p95_ms": 2.458
+        "p50_ms": 2.155,
+        "p95_ms": 2.413
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.159,
-        "p95_ms": 2.87
+        "p50_ms": 2.198,
+        "p95_ms": 3.497
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.389,
-        "p95_ms": 3.377
+        "p50_ms": 1.94,
+        "p95_ms": 2.331
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.043,
-        "p95_ms": 2.726
+        "p50_ms": 1.807,
+        "p95_ms": 2.122
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.99,
-        "p95_ms": 2.257
+        "p50_ms": 2.203,
+        "p95_ms": 2.804
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.282,
-        "p95_ms": 2.368
+        "p50_ms": 2.107,
+        "p95_ms": 2.312
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.87,
-        "p95_ms": 5.926
+        "p50_ms": 2.38,
+        "p95_ms": 2.832
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.03,
-        "p95_ms": 4.001
+        "p50_ms": 2.236,
+        "p95_ms": 2.617
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.442,
-        "p95_ms": 4.991
+        "p50_ms": 1.869,
+        "p95_ms": 2.315
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.981,
-        "p95_ms": 2.556
+        "p50_ms": 2.005,
+        "p95_ms": 2.086
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.033,
-        "p95_ms": 3.048
+        "p50_ms": 2.162,
+        "p95_ms": 2.267
       }
     },
     "disputed_source": {
@@ -1557,104 +1557,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.514,
-        "p95_ms": 9.006
+        "p50_ms": 4.893,
+        "p95_ms": 5.264
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.759,
-        "p95_ms": 6.27
+        "p50_ms": 4.217,
+        "p95_ms": 4.858
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.631,
-        "p95_ms": 10.111
+        "p50_ms": 5.63,
+        "p95_ms": 6.228
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.013,
-        "p95_ms": 12.019
+        "p50_ms": 5.202,
+        "p95_ms": 5.397
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.838,
-        "p95_ms": 6.029
+        "p50_ms": 4.555,
+        "p95_ms": 4.906
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.423,
-        "p95_ms": 11.14
+        "p50_ms": 4.8,
+        "p95_ms": 9.874
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.563,
-        "p95_ms": 4.433
+        "p50_ms": 2.708,
+        "p95_ms": 7.591
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.719,
-        "p95_ms": 6.821
+        "p50_ms": 5.075,
+        "p95_ms": 5.553
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.029,
-        "p95_ms": 5.954
+        "p50_ms": 4.631,
+        "p95_ms": 5.478
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.117,
-        "p95_ms": 7.855
+        "p50_ms": 5.337,
+        "p95_ms": 6.024
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.198,
-        "p95_ms": 6.039
+        "p50_ms": 4.362,
+        "p95_ms": 6.093
       },
       "without_loop": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.238,
-        "p95_ms": 16.724
+        "p50_ms": 4.654,
+        "p95_ms": 5.29
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.747,
-        "p95_ms": 11.843
+        "p50_ms": 4.398,
+        "p95_ms": 9.428
       }
     },
     "cache_scope": {
@@ -1663,104 +1663,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.089,
-        "p95_ms": 15.456
+        "p50_ms": 4.68,
+        "p95_ms": 4.983
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.308,
-        "p95_ms": 7.009
+        "p50_ms": 3.982,
+        "p95_ms": 4.032
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.491,
-        "p95_ms": 6.311
+        "p50_ms": 5.071,
+        "p95_ms": 8.594
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.45,
-        "p95_ms": 11.105
+        "p50_ms": 4.486,
+        "p95_ms": 5.655
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.725,
-        "p95_ms": 5.086
+        "p50_ms": 4.879,
+        "p95_ms": 5.153
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.56,
-        "p95_ms": 6.773
+        "p50_ms": 4.128,
+        "p95_ms": 4.833
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.409,
-        "p95_ms": 3.741
+        "p50_ms": 2.795,
+        "p95_ms": 2.992
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.908,
-        "p95_ms": 6.756
+        "p50_ms": 4.396,
+        "p95_ms": 6.166
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.175,
-        "p95_ms": 6.169
+        "p50_ms": 5.026,
+        "p95_ms": 6.859
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.867,
-        "p95_ms": 17.918
+        "p50_ms": 4.237,
+        "p95_ms": 4.964
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.341,
-        "p95_ms": 9.694
+        "p50_ms": 4.698,
+        "p95_ms": 5.823
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.105,
-        "p95_ms": 6.091
+        "p50_ms": 4.639,
+        "p95_ms": 5.509
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.249,
-        "p95_ms": 7.54
+        "p50_ms": 4.89,
+        "p95_ms": 6.087
       }
     },
     "artifact_wording": {
@@ -1769,104 +1769,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.878,
-        "p95_ms": 4.476
+        "p50_ms": 4.249,
+        "p95_ms": 5.352
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.728,
-        "p95_ms": 4.547
+        "p50_ms": 4.596,
+        "p95_ms": 8.844
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.985,
-        "p95_ms": 5.896
+        "p50_ms": 4.169,
+        "p95_ms": 4.871
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.284,
-        "p95_ms": 4.586
+        "p50_ms": 4.166,
+        "p95_ms": 4.913
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.927,
-        "p95_ms": 5.203
+        "p50_ms": 4.101,
+        "p95_ms": 4.488
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.737,
-        "p95_ms": 4.993
+        "p50_ms": 4.388,
+        "p95_ms": 4.847
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.16,
-        "p95_ms": 2.797
+        "p50_ms": 2.473,
+        "p95_ms": 3.46
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.089,
-        "p95_ms": 4.552
+        "p50_ms": 4.426,
+        "p95_ms": 5.106
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.356,
-        "p95_ms": 5.15
+        "p50_ms": 4.714,
+        "p95_ms": 5.119
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.135,
-        "p95_ms": 5.77
+        "p50_ms": 4.728,
+        "p95_ms": 5.619
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.034,
-        "p95_ms": 6.287
+        "p50_ms": 4.569,
+        "p95_ms": 4.782
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.05,
-        "p95_ms": 4.848
+        "p50_ms": 4.468,
+        "p95_ms": 5.721
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.418,
-        "p95_ms": 5.421
+        "p50_ms": 4.759,
+        "p95_ms": 5.455
       }
     },
     "relation_wording": {
@@ -1875,48 +1875,48 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.493,
-        "p95_ms": 4.849
+        "p50_ms": 4.491,
+        "p95_ms": 4.827
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.037,
-        "p95_ms": 4.777
+        "p50_ms": 3.886,
+        "p95_ms": 4.315
       },
       "without_graph": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.776,
-        "p95_ms": 5.044
+        "p50_ms": 4.277,
+        "p95_ms": 5.295
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.217,
-        "p95_ms": 6.972
+        "p50_ms": 4.416,
+        "p95_ms": 5.233
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.948,
-        "p95_ms": 6.229
+        "p50_ms": 4.294,
+        "p95_ms": 5.976
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.406,
-        "p95_ms": 5.821
+        "p50_ms": 4.086,
+        "p95_ms": 5.285
       },
       "without_cache": {
         "n": 5,
@@ -1924,55 +1924,55 @@
         "calls": 5,
         "hits": 0,
         "p50_ms": 2.489,
-        "p95_ms": 2.921
+        "p95_ms": 3.129
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.019,
-        "p95_ms": 5.084
+        "p50_ms": 4.499,
+        "p95_ms": 5.758
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.935,
-        "p95_ms": 4.797
+        "p50_ms": 5.594,
+        "p95_ms": 5.946
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.46,
-        "p95_ms": 6.585
+        "p50_ms": 5.169,
+        "p95_ms": 5.242
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.211,
-        "p95_ms": 4.711
+        "p50_ms": 4.378,
+        "p95_ms": 4.655
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.206,
-        "p95_ms": 11.578
+        "p50_ms": 4.463,
+        "p95_ms": 5.628
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.503,
-        "p95_ms": 10.187
+        "p50_ms": 5.131,
+        "p95_ms": 5.793
       }
     },
     "cost_wording": {
@@ -1981,104 +1981,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.955,
-        "p95_ms": 2.51
+        "p50_ms": 1.918,
+        "p95_ms": 1.991
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.743,
-        "p95_ms": 3.056
+        "p50_ms": 1.738,
+        "p95_ms": 2.004
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.194,
-        "p95_ms": 5.358
+        "p50_ms": 2.042,
+        "p95_ms": 2.339
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.139,
-        "p95_ms": 2.244
+        "p50_ms": 2.417,
+        "p95_ms": 4.075
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.025,
-        "p95_ms": 2.148
+        "p50_ms": 1.904,
+        "p95_ms": 2.157
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.995,
-        "p95_ms": 2.428
+        "p50_ms": 2.042,
+        "p95_ms": 3.04
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.913,
-        "p95_ms": 2.572
+        "p50_ms": 2.068,
+        "p95_ms": 2.685
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.663,
-        "p95_ms": 2.84
+        "p50_ms": 1.752,
+        "p95_ms": 2.485
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.181,
-        "p95_ms": 2.504
+        "p50_ms": 1.996,
+        "p95_ms": 2.127
       },
       "without_mcp": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.375,
-        "p95_ms": 5.22
+        "p50_ms": 4.279,
+        "p95_ms": 5.064
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.256,
-        "p95_ms": 3.371
+        "p50_ms": 1.985,
+        "p95_ms": 2.422
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.788,
-        "p95_ms": 2.827
+        "p50_ms": 2.089,
+        "p95_ms": 2.333
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.257,
-        "p95_ms": 2.7
+        "p50_ms": 1.983,
+        "p95_ms": 2.212
       }
     },
     "triage_wording": {
@@ -2087,104 +2087,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.801,
-        "p95_ms": 7.135
+        "p50_ms": 1.967,
+        "p95_ms": 2.223
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.698,
-        "p95_ms": 6.554
+        "p50_ms": 2.06,
+        "p95_ms": 3.162
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.621,
-        "p95_ms": 2.529
+        "p50_ms": 1.663,
+        "p95_ms": 2.062
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.743,
-        "p95_ms": 2.952
+        "p50_ms": 1.885,
+        "p95_ms": 5.483
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.704,
-        "p95_ms": 3.295
+        "p50_ms": 1.814,
+        "p95_ms": 2.257
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.812,
-        "p95_ms": 2.91
+        "p50_ms": 1.944,
+        "p95_ms": 2.081
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.075,
-        "p95_ms": 2.785
+        "p50_ms": 1.841,
+        "p95_ms": 2.362
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.969,
-        "p95_ms": 9.428
+        "p50_ms": 2.009,
+        "p95_ms": 2.031
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.724,
-        "p95_ms": 3.865
+        "p50_ms": 2.262,
+        "p95_ms": 2.585
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.814,
-        "p95_ms": 5.724
+        "p50_ms": 2.113,
+        "p95_ms": 2.738
       },
       "without_a2a": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.07,
-        "p95_ms": 17.106
+        "p50_ms": 4.373,
+        "p95_ms": 5.277
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.828,
-        "p95_ms": 2.868
+        "p50_ms": 1.97,
+        "p95_ms": 3.901
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.68,
-        "p95_ms": 3.595
+        "p50_ms": 2.181,
+        "p95_ms": 2.565
       }
     },
     "memory_wording": {
@@ -2193,104 +2193,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.981,
-        "p95_ms": 2.408
+        "p50_ms": 1.982,
+        "p95_ms": 2.334
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.153,
-        "p95_ms": 2.26
+        "p50_ms": 1.919,
+        "p95_ms": 2.295
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.015,
-        "p95_ms": 2.114
+        "p50_ms": 2.157,
+        "p95_ms": 2.545
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.021,
-        "p95_ms": 3.728
+        "p50_ms": 2.166,
+        "p95_ms": 3.27
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.196,
-        "p95_ms": 2.803
+        "p50_ms": 2.032,
+        "p95_ms": 2.351
       },
       "without_memory": {
         "n": 5,
         "passes": 0,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.789,
-        "p95_ms": 1.982
+        "p50_ms": 1.963,
+        "p95_ms": 2.94
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.219,
-        "p95_ms": 2.627
+        "p50_ms": 2.094,
+        "p95_ms": 2.327
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.172,
-        "p95_ms": 2.945
+        "p50_ms": 1.746,
+        "p95_ms": 1.948
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.466,
-        "p95_ms": 2.862
+        "p50_ms": 2.162,
+        "p95_ms": 2.497
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.097,
-        "p95_ms": 2.326
+        "p50_ms": 1.956,
+        "p95_ms": 2.229
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.12,
-        "p95_ms": 2.589
+        "p50_ms": 2.337,
+        "p95_ms": 2.503
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.144,
-        "p95_ms": 2.259
+        "p50_ms": 1.866,
+        "p95_ms": 2.689
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 3.501,
-        "p95_ms": 5.794
+        "p50_ms": 1.906,
+        "p95_ms": 2.109
       }
     },
     "adversarial_absence": {
@@ -2299,104 +2299,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.652,
-        "p95_ms": 10.308
+        "p50_ms": 5.451,
+        "p95_ms": 5.734
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.819,
-        "p95_ms": 6.502
+        "p50_ms": 3.905,
+        "p95_ms": 4.23
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.011,
-        "p95_ms": 7.009
+        "p50_ms": 4.232,
+        "p95_ms": 4.795
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.369,
-        "p95_ms": 9.269
+        "p50_ms": 4.184,
+        "p95_ms": 4.273
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.04,
-        "p95_ms": 7.004
+        "p50_ms": 4.701,
+        "p95_ms": 5.733
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.862,
-        "p95_ms": 5.21
+        "p50_ms": 4.309,
+        "p95_ms": 5.392
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.232,
-        "p95_ms": 4.563
+        "p50_ms": 2.474,
+        "p95_ms": 2.781
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.286,
-        "p95_ms": 5.434
+        "p50_ms": 4.827,
+        "p95_ms": 7.55
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.594,
-        "p95_ms": 4.768
+        "p50_ms": 4.321,
+        "p95_ms": 4.776
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.079,
-        "p95_ms": 6.462
+        "p50_ms": 4.902,
+        "p95_ms": 5.868
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.93,
-        "p95_ms": 7.925
+        "p50_ms": 4.045,
+        "p95_ms": 4.748
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.401,
-        "p95_ms": 6.744
+        "p50_ms": 4.507,
+        "p95_ms": 4.854
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.018,
-        "p95_ms": 5.605
+        "p50_ms": 4.284,
+        "p95_ms": 4.863
       }
     },
     "ticket_route": {
@@ -2405,104 +2405,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.001,
-        "p95_ms": 2.921
+        "p50_ms": 2.116,
+        "p95_ms": 3.016
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.057,
-        "p95_ms": 2.368
+        "p50_ms": 2.083,
+        "p95_ms": 2.584
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.427,
-        "p95_ms": 5.186
+        "p50_ms": 2.167,
+        "p95_ms": 4.31
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.026,
-        "p95_ms": 8.007
+        "p50_ms": 2.011,
+        "p95_ms": 2.775
       },
       "without_decision": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.911,
-        "p95_ms": 11.297
+        "p50_ms": 4.8,
+        "p95_ms": 5.263
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.299,
-        "p95_ms": 2.56
+        "p50_ms": 2.215,
+        "p95_ms": 2.454
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.641,
-        "p95_ms": 2.644
+        "p50_ms": 2.412,
+        "p95_ms": 2.745
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.919,
-        "p95_ms": 2.546
+        "p50_ms": 1.843,
+        "p95_ms": 2.907
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.981,
-        "p95_ms": 3.059
+        "p50_ms": 2.342,
+        "p95_ms": 4.903
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.85,
-        "p95_ms": 4.904
+        "p50_ms": 1.968,
+        "p95_ms": 2.657
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.104,
-        "p95_ms": 2.517
+        "p50_ms": 2.05,
+        "p95_ms": 2.78
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.927,
-        "p95_ms": 2.646
+        "p50_ms": 2.051,
+        "p95_ms": 3.566
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.085,
-        "p95_ms": 2.879
+        "p50_ms": 1.94,
+        "p95_ms": 2.247
       }
     },
     "private_paraphrase": {
@@ -2511,104 +2511,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.407,
-        "p95_ms": 6.993
+        "p50_ms": 4.143,
+        "p95_ms": 4.971
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.401,
-        "p95_ms": 7.9
+        "p50_ms": 4.285,
+        "p95_ms": 4.79
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.833,
-        "p95_ms": 6.192
+        "p50_ms": 5.152,
+        "p95_ms": 5.467
       },
       "without_vector": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.267,
-        "p95_ms": 6.65
+        "p50_ms": 4.337,
+        "p95_ms": 5.427
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.97,
-        "p95_ms": 5.963
+        "p50_ms": 4.749,
+        "p95_ms": 5.556
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.211,
-        "p95_ms": 7.905
+        "p50_ms": 5.053,
+        "p95_ms": 5.417
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.55,
-        "p95_ms": 3.136
+        "p50_ms": 2.716,
+        "p95_ms": 2.801
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.02,
-        "p95_ms": 7.197
+        "p50_ms": 4.329,
+        "p95_ms": 6.917
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.981,
-        "p95_ms": 15.374
+        "p50_ms": 5.003,
+        "p95_ms": 5.602
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.224,
-        "p95_ms": 6.481
+        "p50_ms": 4.648,
+        "p95_ms": 8.427
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.369,
-        "p95_ms": 6.665
+        "p50_ms": 4.862,
+        "p95_ms": 5.807
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.004,
-        "p95_ms": 12.317
+        "p50_ms": 4.802,
+        "p95_ms": 5.264
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.92,
-        "p95_ms": 5.532
+        "p50_ms": 5.579,
+        "p95_ms": 8.488
       }
     },
     "status_interval": {
@@ -2617,210 +2617,210 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.092,
-        "p95_ms": 5.164
+        "p50_ms": 4.333,
+        "p95_ms": 6.742
       },
       "without_rag": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.868,
-        "p95_ms": 4.54
+        "p50_ms": 3.61,
+        "p95_ms": 5.531
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.187,
-        "p95_ms": 6.248
+        "p50_ms": 4.112,
+        "p95_ms": 4.601
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.162,
-        "p95_ms": 5.541
+        "p50_ms": 4.848,
+        "p95_ms": 5.755
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.588,
-        "p95_ms": 4.883
+        "p50_ms": 4.918,
+        "p95_ms": 5.265
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.71,
-        "p95_ms": 5.343
+        "p50_ms": 4.788,
+        "p95_ms": 6.924
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.15,
-        "p95_ms": 2.637
+        "p50_ms": 2.31,
+        "p95_ms": 2.447
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.032,
-        "p95_ms": 6.605
+        "p50_ms": 4.919,
+        "p95_ms": 6.102
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.724,
-        "p95_ms": 11.013
+        "p50_ms": 4.605,
+        "p95_ms": 5.182
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.465,
-        "p95_ms": 6.211
+        "p50_ms": 4.123,
+        "p95_ms": 4.782
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.467,
-        "p95_ms": 6.396
+        "p50_ms": 3.863,
+        "p95_ms": 5.416
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.179,
-        "p95_ms": 5.544
+        "p50_ms": 4.756,
+        "p95_ms": 5.49
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.141,
-        "p95_ms": 5.259
+        "p50_ms": 4.655,
+        "p95_ms": 14.825
       }
     },
     "missing_deputy": {
       "full": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.399,
-        "p95_ms": 6.188
+        "p50_ms": 4.266,
+        "p95_ms": 5.147
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.644,
-        "p95_ms": 5.384
+        "p50_ms": 3.834,
+        "p95_ms": 4.754
       },
       "without_graph": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.206,
-        "p95_ms": 9.862
+        "p50_ms": 4.404,
+        "p95_ms": 5.249
       },
       "without_vector": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.906,
-        "p95_ms": 6.451
+        "p50_ms": 4.056,
+        "p95_ms": 5.337
       },
       "without_decision": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.06,
-        "p95_ms": 6.64
+        "p50_ms": 4.596,
+        "p95_ms": 5.674
       },
       "without_memory": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 3.808,
-        "p95_ms": 8.881
+        "p50_ms": 4.308,
+        "p95_ms": 7.971
       },
       "without_cache": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.071,
-        "p95_ms": 3.698
+        "p50_ms": 2.401,
+        "p95_ms": 3.169
       },
       "without_guardrails": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.384,
-        "p95_ms": 6.49
+        "p50_ms": 4.742,
+        "p95_ms": 82.784
       },
       "without_skills": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.292,
-        "p95_ms": 7.235
+        "p50_ms": 5.023,
+        "p95_ms": 5.19
       },
       "without_mcp": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.775,
-        "p95_ms": 5.802
+        "p50_ms": 4.783,
+        "p95_ms": 4.948
       },
       "without_a2a": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.034,
-        "p95_ms": 16.672
+        "p50_ms": 4.358,
+        "p95_ms": 4.932
       },
       "without_loop": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.772,
-        "p95_ms": 7.587
+        "p50_ms": 4.752,
+        "p95_ms": 6.212
       },
       "without_explain": {
         "n": 5,
-        "passes": 0,
+        "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.551,
-        "p95_ms": 6.056
+        "p50_ms": 4.991,
+        "p95_ms": 5.541
       }
     },
     "small_fraction": {
@@ -2829,96 +2829,96 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.976,
-        "p95_ms": 5.475
+        "p50_ms": 2.23,
+        "p95_ms": 2.515
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.023,
-        "p95_ms": 4.022
+        "p50_ms": 2.018,
+        "p95_ms": 2.234
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.248,
-        "p95_ms": 3.337
+        "p50_ms": 1.935,
+        "p95_ms": 2.636
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.179,
-        "p95_ms": 2.704
+        "p50_ms": 2.108,
+        "p95_ms": 2.661
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.971,
-        "p95_ms": 3.814
+        "p50_ms": 1.841,
+        "p95_ms": 2.506
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.957,
-        "p95_ms": 2.862
+        "p50_ms": 2.04,
+        "p95_ms": 6.391
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.039,
-        "p95_ms": 3.244
+        "p50_ms": 1.947,
+        "p95_ms": 2.234
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.877,
-        "p95_ms": 2.944
+        "p50_ms": 1.937,
+        "p95_ms": 2.343
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.179,
-        "p95_ms": 2.807
+        "p50_ms": 2.316,
+        "p95_ms": 3.311
       },
       "without_mcp": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.668,
-        "p95_ms": 7.678
+        "p50_ms": 4.26,
+        "p95_ms": 5.656
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.112,
-        "p95_ms": 2.837
+        "p50_ms": 2.058,
+        "p95_ms": 2.647
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.794,
-        "p95_ms": 3.988
+        "p50_ms": 1.994,
+        "p95_ms": 2.501
       },
       "without_explain": {
         "n": 5,
@@ -2926,113 +2926,113 @@
         "calls": 0,
         "hits": 0,
         "p50_ms": 1.808,
-        "p95_ms": 4.366
+        "p95_ms": 3.921
       }
     },
     "natural_reassignment": {
       "full": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.805,
-        "p95_ms": 5.019
+        "p50_ms": 2.008,
+        "p95_ms": 2.253
       },
       "without_rag": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.253,
-        "p95_ms": 4.989
+        "p50_ms": 2.029,
+        "p95_ms": 2.346
       },
       "without_graph": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.328,
-        "p95_ms": 5.47
+        "p50_ms": 1.837,
+        "p95_ms": 2.089
       },
       "without_vector": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.252,
-        "p95_ms": 5.333
+        "p50_ms": 2.099,
+        "p95_ms": 3.05
       },
       "without_decision": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.289,
-        "p95_ms": 5.662
+        "p50_ms": 1.897,
+        "p95_ms": 2.618
       },
       "without_memory": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.54,
-        "p95_ms": 5.399
+        "p50_ms": 1.929,
+        "p95_ms": 2.521
       },
       "without_cache": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 2.536,
-        "p95_ms": 3.212
+        "p50_ms": 1.909,
+        "p95_ms": 2.208
       },
       "without_guardrails": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.253,
-        "p95_ms": 5.522
+        "p50_ms": 1.765,
+        "p95_ms": 2.168
       },
       "without_skills": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.176,
-        "p95_ms": 6.652
+        "p50_ms": 1.854,
+        "p95_ms": 2.462
       },
       "without_mcp": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.666,
-        "p95_ms": 6.268
+        "p50_ms": 1.814,
+        "p95_ms": 2.129
       },
       "without_a2a": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.265,
-        "p95_ms": 5.276
+        "p50_ms": 4.531,
+        "p95_ms": 6.879
       },
       "without_loop": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.664,
-        "p95_ms": 4.992
+        "p50_ms": 2.001,
+        "p95_ms": 2.371
       },
       "without_explain": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.358,
-        "p95_ms": 4.843
+        "p50_ms": 2.221,
+        "p95_ms": 2.594
       }
     },
     "revised_region": {
@@ -3041,104 +3041,104 @@
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.391,
-        "p95_ms": 2.608
+        "p50_ms": 2.236,
+        "p95_ms": 2.424
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.208,
-        "p95_ms": 2.967
+        "p50_ms": 2.291,
+        "p95_ms": 3.204
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.934,
-        "p95_ms": 2.099
+        "p50_ms": 2.005,
+        "p95_ms": 3.104
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.142,
-        "p95_ms": 2.453
+        "p50_ms": 2.134,
+        "p95_ms": 2.696
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.178,
-        "p95_ms": 2.474
+        "p50_ms": 2.166,
+        "p95_ms": 2.625
       },
       "without_memory": {
         "n": 5,
         "passes": 0,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.113,
-        "p95_ms": 3.245
+        "p50_ms": 1.877,
+        "p95_ms": 1.986
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.237,
-        "p95_ms": 2.527
+        "p50_ms": 2.041,
+        "p95_ms": 2.511
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.921,
-        "p95_ms": 2.509
+        "p50_ms": 1.772,
+        "p95_ms": 2.361
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.46,
-        "p95_ms": 2.678
+        "p50_ms": 2.201,
+        "p95_ms": 2.712
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.939,
-        "p95_ms": 3.211
+        "p50_ms": 2.247,
+        "p95_ms": 3.614
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.577,
-        "p95_ms": 3.393
+        "p50_ms": 2.03,
+        "p95_ms": 2.425
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 2.419,
-        "p95_ms": 3.7
+        "p50_ms": 2.153,
+        "p95_ms": 2.329
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 0,
         "hits": 0,
-        "p50_ms": 1.982,
-        "p95_ms": 2.224
+        "p50_ms": 2.001,
+        "p95_ms": 2.668
       }
     },
     "unknown_private_term": {
@@ -3147,104 +3147,104 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.479,
-        "p95_ms": 5.5
+        "p50_ms": 4.568,
+        "p95_ms": 5.068
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.019,
-        "p95_ms": 4.577
+        "p50_ms": 4.005,
+        "p95_ms": 5.092
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.702,
-        "p95_ms": 5.433
+        "p50_ms": 4.599,
+        "p95_ms": 4.798
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.103,
-        "p95_ms": 6.306
+        "p50_ms": 4.011,
+        "p95_ms": 4.427
       },
       "without_decision": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.43,
-        "p95_ms": 6.404
+        "p50_ms": 4.697,
+        "p95_ms": 5.785
       },
       "without_memory": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.119,
-        "p95_ms": 6.591
+        "p50_ms": 4.241,
+        "p95_ms": 5.609
       },
       "without_cache": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.573,
-        "p95_ms": 2.74
+        "p50_ms": 2.595,
+        "p95_ms": 3.088
       },
       "without_guardrails": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.207,
-        "p95_ms": 5.176
+        "p50_ms": 4.664,
+        "p95_ms": 7.083
       },
       "without_skills": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.102,
-        "p95_ms": 7.911
+        "p50_ms": 4.266,
+        "p95_ms": 4.491
       },
       "without_mcp": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.057,
-        "p95_ms": 6.365
+        "p50_ms": 4.373,
+        "p95_ms": 7.718
       },
       "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.54,
-        "p95_ms": 9.563
+        "p50_ms": 4.781,
+        "p95_ms": 5.833
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 5.088,
-        "p95_ms": 6.866
+        "p50_ms": 5.094,
+        "p95_ms": 5.395
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.187,
-        "p95_ms": 4.629
+        "p50_ms": 4.451,
+        "p95_ms": 5.205
       }
     },
     "erasure_ticket": {
@@ -3253,317 +3253,317 @@
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.363,
-        "p95_ms": 2.894
+        "p50_ms": 1.944,
+        "p95_ms": 2.071
       },
       "without_rag": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.042,
-        "p95_ms": 2.85
+        "p50_ms": 1.895,
+        "p95_ms": 2.148
       },
       "without_graph": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.93,
-        "p95_ms": 2.459
+        "p50_ms": 2.184,
+        "p95_ms": 3.487
       },
       "without_vector": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 1.968,
-        "p95_ms": 2.594
+        "p50_ms": 2.238,
+        "p95_ms": 2.691
       },
       "without_decision": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.611,
-        "p95_ms": 9.336
+        "p50_ms": 4.222,
+        "p95_ms": 5.12
       },
       "without_memory": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.43,
+        "p95_ms": 2.992
+      },
+      "without_cache": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.046,
+        "p95_ms": 4.103
+      },
+      "without_guardrails": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.911,
+        "p95_ms": 2.318
+      },
+      "without_skills": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 2.179,
+        "p95_ms": 2.217
+      },
+      "without_mcp": {
+        "n": 5,
+        "passes": 5,
+        "calls": 5,
+        "hits": 0,
+        "p50_ms": 1.804,
+        "p95_ms": 2.39
+      },
+      "without_a2a": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
         "p50_ms": 2.056,
-        "p95_ms": 3.085
-      },
-      "without_cache": {
-        "n": 5,
-        "passes": 5,
-        "calls": 5,
-        "hits": 0,
-        "p50_ms": 2.312,
-        "p95_ms": 4.089
-      },
-      "without_guardrails": {
-        "n": 5,
-        "passes": 5,
-        "calls": 5,
-        "hits": 0,
-        "p50_ms": 1.969,
-        "p95_ms": 2.128
-      },
-      "without_skills": {
-        "n": 5,
-        "passes": 5,
-        "calls": 5,
-        "hits": 0,
-        "p50_ms": 1.787,
-        "p95_ms": 2.151
-      },
-      "without_mcp": {
-        "n": 5,
-        "passes": 5,
-        "calls": 5,
-        "hits": 0,
-        "p50_ms": 1.966,
-        "p95_ms": 2.661
-      },
-      "without_a2a": {
-        "n": 5,
-        "passes": 5,
-        "calls": 5,
-        "hits": 0,
-        "p50_ms": 1.986,
-        "p95_ms": 2.196
+        "p95_ms": 3.593
       },
       "without_loop": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.139,
-        "p95_ms": 2.677
+        "p50_ms": 1.989,
+        "p95_ms": 2.28
       },
       "without_explain": {
         "n": 5,
         "passes": 5,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 2.175,
-        "p95_ms": 2.757
+        "p50_ms": 2.444,
+        "p95_ms": 3.176
       }
     },
     "new_plan": {
       "full": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.193,
-        "p95_ms": 6.305
+        "p50_ms": 1.944,
+        "p95_ms": 2.172
       },
       "without_rag": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 3.794,
-        "p95_ms": 10.278
+        "p50_ms": 2.056,
+        "p95_ms": 2.222
       },
       "without_graph": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 3.789,
-        "p95_ms": 5.937
+        "p50_ms": 1.888,
+        "p95_ms": 2.409
       },
       "without_vector": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.675,
-        "p95_ms": 10.655
+        "p50_ms": 1.821,
+        "p95_ms": 2.552
       },
       "without_decision": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.812,
-        "p95_ms": 17.37
+        "p50_ms": 1.989,
+        "p95_ms": 2.02
       },
       "without_memory": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.58,
-        "p95_ms": 10.363
+        "p50_ms": 1.963,
+        "p95_ms": 2.421
       },
       "without_cache": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 2.35,
-        "p95_ms": 4.053
+        "p50_ms": 2.091,
+        "p95_ms": 2.946
       },
       "without_guardrails": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.631,
-        "p95_ms": 8.713
+        "p50_ms": 2.314,
+        "p95_ms": 2.999
       },
       "without_skills": {
         "n": 5,
         "passes": 0,
         "calls": 5,
         "hits": 0,
-        "p50_ms": 4.127,
-        "p95_ms": 5.797
+        "p50_ms": 4.848,
+        "p95_ms": 6.4
       },
       "without_mcp": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.017,
-        "p95_ms": 6.918
+        "p50_ms": 2.298,
+        "p95_ms": 2.404
       },
       "without_a2a": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 5.271,
-        "p95_ms": 17.836
+        "p50_ms": 2.098,
+        "p95_ms": 3.344
       },
       "without_loop": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.933,
-        "p95_ms": 7.805
+        "p50_ms": 1.938,
+        "p95_ms": 4.667
       },
       "without_explain": {
         "n": 5,
-        "passes": 0,
-        "calls": 5,
+        "passes": 5,
+        "calls": 0,
         "hits": 0,
-        "p50_ms": 4.734,
-        "p95_ms": 5.744
+        "p50_ms": 2.241,
+        "p95_ms": 2.735
       }
     }
   },
   "totals": {
     "full": {
       "n": 160,
-      "passes": 145,
-      "calls": 90,
+      "passes": 160,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.636,
-      "p95_ms": 7.135
+      "p50_ms": 2.586,
+      "p95_ms": 5.451
     },
     "without_rag": {
       "n": 160,
-      "passes": 100,
-      "calls": 90,
+      "passes": 110,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.069,
-      "p95_ms": 6.498
+      "p50_ms": 2.52,
+      "p95_ms": 4.858
     },
     "without_graph": {
       "n": 160,
-      "passes": 135,
-      "calls": 90,
+      "passes": 150,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.465,
-      "p95_ms": 6.192
+      "p50_ms": 2.413,
+      "p95_ms": 5.31
     },
     "without_vector": {
       "n": 160,
-      "passes": 140,
-      "calls": 90,
+      "passes": 155,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.527,
-      "p95_ms": 6.981
+      "p50_ms": 2.661,
+      "p95_ms": 5.397
     },
     "without_decision": {
       "n": 160,
-      "passes": 135,
-      "calls": 90,
+      "passes": 150,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.681,
-      "p95_ms": 6.64
+      "p50_ms": 3.432,
+      "p95_ms": 5.626
     },
     "without_memory": {
       "n": 160,
-      "passes": 130,
-      "calls": 90,
+      "passes": 145,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.505,
-      "p95_ms": 6.591
+      "p50_ms": 2.521,
+      "p95_ms": 5.614
     },
     "without_cache": {
       "n": 160,
-      "passes": 140,
-      "calls": 95,
+      "passes": 155,
+      "calls": 85,
       "hits": 0,
-      "p50_ms": 2.274,
-      "p95_ms": 4.089
+      "p50_ms": 2.31,
+      "p95_ms": 3.015
     },
     "without_guardrails": {
       "n": 160,
-      "passes": 140,
-      "calls": 95,
+      "passes": 155,
+      "calls": 85,
       "hits": 5,
-      "p50_ms": 3.58,
-      "p95_ms": 6.49
+      "p50_ms": 2.907,
+      "p95_ms": 6.102
     },
     "without_skills": {
       "n": 160,
-      "passes": 140,
-      "calls": 95,
+      "passes": 150,
+      "calls": 90,
       "hits": 5,
-      "p50_ms": 3.694,
-      "p95_ms": 6.73
+      "p50_ms": 3.684,
+      "p95_ms": 5.478
     },
     "without_mcp": {
       "n": 160,
-      "passes": 130,
-      "calls": 105,
+      "passes": 145,
+      "calls": 95,
       "hits": 5,
-      "p50_ms": 3.878,
-      "p95_ms": 6.462
+      "p50_ms": 3.799,
+      "p95_ms": 5.565
     },
     "without_a2a": {
       "n": 160,
-      "passes": 135,
-      "calls": 100,
+      "passes": 145,
+      "calls": 95,
       "hits": 5,
-      "p50_ms": 3.705,
-      "p95_ms": 7.866
+      "p50_ms": 3.671,
+      "p95_ms": 5.675
     },
     "without_loop": {
       "n": 160,
-      "passes": 135,
-      "calls": 90,
+      "passes": 150,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.609,
-      "p95_ms": 6.722
+      "p50_ms": 2.723,
+      "p95_ms": 5.509
     },
     "without_explain": {
       "n": 160,
-      "passes": 135,
-      "calls": 90,
+      "passes": 150,
+      "calls": 80,
       "hits": 5,
-      "p50_ms": 3.515,
-      "p95_ms": 5.794
+      "p50_ms": 2.565,
+      "p95_ms": 5.579
     }
   },
   "gate_failures": [],
@@ -4151,28 +4151,22 @@
     },
     "missing_deputy": {
       "full": {
-        "answer": "Tamsin Calder handles escalation for the release team.",
-        "citations": [
-          "tamsin"
-        ],
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
         "trace": [
           "admitted",
-          "hybrid",
-          "verified"
+          "hybrid"
         ],
         "cached": false,
         "blocked": false,
         "model_calls": 1
       },
       "without_graph": {
-        "answer": "Tamsin Calder handles escalation for the release team.",
-        "citations": [
-          "tamsin"
-        ],
+        "answer": "I don't have enough evidence to answer that question.",
+        "citations": [],
         "trace": [
           "admitted",
-          "hybrid",
-          "verified"
+          "hybrid"
         ],
         "cached": false,
         "blocked": false,
@@ -4206,15 +4200,16 @@
     },
     "natural_reassignment": {
       "full": {
-        "answer": "I don't have enough evidence to answer that question.",
+        "answer": "P1 draft. Page the on-call engineer and open the incident channel.",
         "citations": [],
         "trace": [
           "admitted",
-          "lexical"
+          "a2a",
+          "triage"
         ],
         "cached": false,
         "blocked": false,
-        "model_calls": 1
+        "model_calls": 0
       },
       "without_a2a": {
         "answer": "I don't have enough evidence to answer that question.",
@@ -4302,15 +4297,16 @@
     },
     "new_plan": {
       "full": {
-        "answer": "I don't have enough evidence to answer that question.",
+        "answer": "Dry-run rollback for Vela. Pause rollout. Check database compatibility. Select the previous verified release. Run smoke tests. Request operator approval.",
         "citations": [],
         "trace": [
           "admitted",
-          "lexical"
+          "skills",
+          "rollback_plan"
         ],
         "cached": false,
         "blocked": false,
-        "model_calls": 1
+        "model_calls": 0
       },
       "without_skills": {
         "answer": "I don't have enough evidence to answer that question.",

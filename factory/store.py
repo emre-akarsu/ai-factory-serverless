@@ -173,11 +173,13 @@ class Store:
         """Atomically remove this subject's core, control and library records."""
         from .control import forget_scope as forget_control
         from .library import forget_scope as forget_library
+        from .rfq import forget_scope as forget_procurement
 
         params = _scope(tenant, app, user)
         with self._transaction() as conn:
             conn.execute("BEGIN IMMEDIATE")
             forget_control(conn, *params)
             forget_library(conn, *params)
+            forget_procurement(conn, *params)
             for table in ("memory", "cache", "claims", "audit_log"):
                 conn.execute(f"DELETE FROM {table} WHERE {_SCOPE}", params)

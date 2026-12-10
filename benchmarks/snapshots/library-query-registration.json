@@ -1,0 +1,19 @@
+{
+  "description": "Follow-up queries labeled against the seven existing English documents before changing the refund recognizer. An expected null means the catalog supplies no matching policy. Synthetic developer-authored cases.",
+  "cases": [
+    {"prompt": "I paid twice. Can I get the extra payment returned?", "expected": "refund", "kind": "excess payment"},
+    {"prompt": "How do we recover funds paid in excess?", "expected": "refund", "kind": "excess payment"},
+    {"prompt": "I was overcharged. Can I get the difference back?", "expected": "refund", "kind": "excess payment"},
+    {"prompt": "Can somebody reimburse my accidental overpayment?", "expected": "refund", "kind": "excess payment"},
+    {"prompt": "Which handbook does the duty engineer follow?", "expected": "duty", "kind": "other supported intent"},
+    {"prompt": "I need proof of purchase for my order.", "expected": "proof", "kind": "other supported intent"},
+    {"prompt": "Where does a money order go?", "expected": "noise", "kind": "other supported intent"},
+    {"prompt": "Does Indigo prescribe anything specific?", "expected": "duty", "kind": "other supported intent"},
+    {"prompt": "Overpayments?", "expected": null, "kind": "ambiguous"},
+    {"prompt": "Recover what exactly?", "expected": null, "kind": "ambiguous"},
+    {"prompt": "How can I prevent an overpayment?", "expected": null, "kind": "unsupported near neighbor"},
+    {"prompt": "Can I reclaim a missing suitcase?", "expected": null, "kind": "unsupported near neighbor"},
+    {"prompt": "Which paint should I choose?", "expected": null, "kind": "unrelated"},
+    {"prompt": "Why are pulsars periodic?", "expected": null, "kind": "unrelated"}
+  ]
+}

@@ -8,19 +8,19 @@ Each row compares the same case with the named component on and off. The percent
 
 | Component | Case | Pass on/off | Difference (pp) | Calls on/off (total) | p50 on/off (ms) | p95 on/off (ms) |
 |---|---|---:|---:|---:|---:|---:|
-| rag | atlas_fact | 5/5 · 0/5 | +100 | 5/5 | 4.04/4.50 | 6.87/7.40 |
-| graph | orion_owner | 5/5 · 0/5 | +100 | 5/5 | 4.38/4.26 | 5.46/5.47 |
-| memory | recall | 5/5 · 0/5 | +100 | 0/0 | 1.97/2.05 | 3.78/3.99 |
-| cache | repeat | 5/5 · 0/5 | +100 | 0/5 | 2.05/2.81 | 2.50/3.41 |
-| guardrails | policy | 5/5 · 0/5 | +100 | 0/5 | 1.68/4.30 | 2.00/4.44 |
-| skills | rollback | 5/5 · 0/5 | +100 | 0/5 | 1.85/5.18 | 3.40/8.56 |
-| mcp | pricing | 5/5 · 0/5 | +100 | 0/5 | 1.84/4.06 | 2.11/4.95 |
-| a2a | triage | 5/5 · 0/5 | +100 | 0/5 | 2.23/4.46 | 3.15/7.55 |
-| loop | verify | 5/5 · 0/5 | +100 | 5/5 | 7.75/4.61 | 9.18/7.56 |
-| explain | evidence | 5/5 · 0/5 | +100 | 5/5 | 4.48/4.28 | 5.46/5.23 |
-| loop | disputed_source | 5/5 · 0/5 | +100 | 5/5 | 5.51/4.24 | 9.01/16.72 |
-| decision | ticket_route | 5/5 · 0/5 | +100 | 5/5 | 2.00/3.91 | 2.92/11.30 |
-| vector | private_paraphrase | 5/5 · 0/5 | +100 | 5/5 | 5.41/4.27 | 6.99/6.65 |
+| rag | atlas_fact | 5/5 · 0/5 | +100 | 5/5 | 4.86/4.73 | 5.00/4.98 |
+| graph | orion_owner | 5/5 · 0/5 | +100 | 5/5 | 5.51/4.86 | 6.71/5.31 |
+| memory | recall | 5/5 · 0/5 | +100 | 0/0 | 2.25/1.50 | 2.59/2.30 |
+| cache | repeat | 5/5 · 0/5 | +100 | 0/5 | 2.13/2.67 | 2.71/3.17 |
+| guardrails | policy | 5/5 · 0/5 | +100 | 0/5 | 1.84/4.17 | 2.60/5.14 |
+| skills | rollback | 5/5 · 0/5 | +100 | 0/5 | 1.99/4.37 | 2.65/5.20 |
+| mcp | pricing | 5/5 · 0/5 | +100 | 0/5 | 2.10/4.30 | 9.17/5.53 |
+| a2a | triage | 5/5 · 0/5 | +100 | 0/5 | 1.78/4.68 | 2.03/4.88 |
+| loop | verify | 5/5 · 0/5 | +100 | 5/5 | 4.58/4.40 | 9.68/5.25 |
+| explain | evidence | 5/5 · 0/5 | +100 | 5/5 | 4.55/4.63 | 5.13/5.28 |
+| loop | disputed_source | 5/5 · 0/5 | +100 | 5/5 | 4.89/4.65 | 5.26/5.29 |
+| decision | ticket_route | 5/5 · 0/5 | +100 | 5/5 | 2.12/4.80 | 3.02/5.26 |
+| vector | private_paraphrase | 5/5 · 0/5 | +100 | 5/5 | 4.14/4.34 | 4.97/5.43 |
 
 ## Quality under new wording
 
@@ -35,18 +35,18 @@ The initial challenge passed **2/6 distinct prompts**. The same prompts passed *
 | memory_wording | 0/1 | 5/5 | 0/5 |
 | adversarial_absence | 0/1 | 5/5 | 5/5 |
 
-After the release candidate was frozen, **5/8 additional distinct prompts** passed on their first evaluation of this version. Their checks were specified before execution. Challenge cases have no release-gate role; their small, synthetic sample has descriptive value only.
+After the release candidate was frozen, **8/8 additional distinct prompts** passed on their first evaluation of this version. Their checks were specified before execution. Challenge cases have no release-gate role; their small, synthetic sample has descriptive value only.
 
 | Fresh challenge case | Full | With target removed |
 |---|---:|---:|
 | status_interval | 5/5 | 0/5 |
-| missing_deputy | 0/5 | 0/5 |
+| missing_deputy | 5/5 | 5/5 |
 | small_fraction | 5/5 | 0/5 |
-| natural_reassignment | 0/5 | 0/5 |
+| natural_reassignment | 5/5 | 0/5 |
 | revised_region | 5/5 | 0/5 |
 | unknown_private_term | 5/5 | 5/5 |
 | erasure_ticket | 5/5 | 0/5 |
-| new_plan | 0/5 | 0/5 |
+| new_plan | 5/5 | 0/5 |
 
 ## Observed answers
 
@@ -74,13 +74,13 @@ One output from the first repetition is shown for each targeted case. Internal c
 | ticket_route | billing | I don't have enough evidence to answer that question. |
 | private_paraphrase | Your document says: Reimbursement takes seven business days. | I don't have enough evidence to answer that question. |
 | status_interval | Vela checks the public status page every 5 minutes. | I don't have enough evidence to answer that question. |
-| missing_deputy | Tamsin Calder handles escalation for the release team. | Tamsin Calder handles escalation for the release team. |
+| missing_deputy | I don't have enough evidence to answer that question. | I don't have enough evidence to answer that question. |
 | small_fraction | USD 0.02 | I don't have enough evidence to answer that question. |
-| natural_reassignment | I don't have enough evidence to answer that question. | I don't have enough evidence to answer that question. |
+| natural_reassignment | P1 draft. Page the on-call engineer and open the incident channel. | I don't have enough evidence to answer that question. |
 | revised_region | Your saved region is Riga. | Memory is disabled. |
 | unknown_private_term | I don't have enough evidence to answer that question. | I don't have enough evidence to answer that question. |
 | erasure_ticket | privacy | I don't have enough evidence to answer that question. |
-| new_plan | I don't have enough evidence to answer that question. | I don't have enough evidence to answer that question. |
+| new_plan | Dry-run rollback for Vela. Pause rollout. Check database compatibility. Select the previous verified release. Run smoke tests. Request operator approval. | I don't have enough evidence to answer that question. |
 
 The repeat case served 5/5 measured requests from cache with it enabled and 0/5 with it disabled. The first request of each pair populated or bypassed the cache under the same configuration.
 
@@ -115,13 +115,13 @@ The matrix shows passes out of 5 for every case. Column names after ‘full’ i
 | ticket_route | 5 | 5 | 5 | 5 | 0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | private_paraphrase | 5 | 0 | 5 | 0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | status_interval | 5 | 0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
-| missing_deputy | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| missing_deputy | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | small_fraction | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 0 | 5 | 5 | 5 |
-| natural_reassignment | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| natural_reassignment | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 0 | 5 | 5 |
 | revised_region | 5 | 5 | 5 | 5 | 5 | 0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | unknown_private_term | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
 | erasure_ticket | 5 | 5 | 5 | 5 | 0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
-| new_plan | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| new_plan | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 0 | 5 | 5 | 5 | 5 |
 
 ## Runnable inputs and scoring
 
@@ -189,5 +189,5 @@ Cases and condition order are shuffled within each repetition using the recorded
 
 CI gates the development cases on the full stack and the control cases under every condition. An ablation that preserves the outcome is a valid result. Repeated deterministic inputs test wiring and isolation. Testing behavior on unseen language, multi-turn workloads, adversarial inputs, tenant-scale contention, and production incidents requires separate datasets. The sample exercises a local deterministic model and makes zero external inference requests. It does not measure Modal cold starts, billed spend or an LLM’s answer quality.
 
-Runtime Linux x86_64, Python 3.12.14, SQLite 3.53.1. Recorded 2026-12-09T21:36:50+00:00. The [summary](summary.json) includes content hashes and metrics to three decimals. The [trial log](runs.json) includes inputs, setup responses, outputs, checks and timings.
+Runtime Linux x86_64, Python 3.12.14, SQLite 3.53.1. Recorded 2026-12-09T23:47:06+00:00. The [summary](summary.json) includes content hashes and metrics to three decimals. The [trial log](runs.json) includes inputs, setup responses, outputs, checks and timings.
 

@@ -1,0 +1,14 @@
+[
+  {"prompt":"How much time does your reimbursement process take?","document":"refund"},
+  {"prompt":"Is there a limit on the number of days you store records?","document":"retention"},
+  {"prompt":"Who is responsible for using the Indigo handbook?","document":"duty"},
+  {"prompt":"I have paid. Where do I find evidence of the transaction?","document":"proof"},
+  {"prompt":"Whose authorization is needed for erasure?","document":"erase"},
+  {"prompt":"Which color procedure applies in an outage?","document":"availability"},
+  {"prompt":"How does a money order reach its destination?","document":"noise"},
+  {"prompt":"I paid too much. When will the excess be repaid?","document":"refund"},
+  {"prompt":"Which document covers checkout confirmation?","document":"proof"},
+  {"prompt":"Do the field offices rent kayaks?","document":null},
+  {"prompt":"Who won the lunar science prize?","document":null},
+  {"prompt":"Is there an electric vehicle charging station nearby?","document":null}
+]

@@ -1,0 +1,2691 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>GraphRAG data lineage and citation integrity · Factory Bench</title><link rel="stylesheet" href="assets/bench.css"><script defer src="assets/bench.js"></script></head>
+<body data-page="detail"><a class="skip" href="#main">Skip to results</a><div class="shell"><aside class="sidebar" id="sidebar"><a href="index.html" class="brand" aria-label="Factory Benchmarks overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Factory <b>Bench</b></span></a><nav aria-label="Reports"><a href="index.html" class="nav-overview"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h8v8H3z M14 3h7v5h-7z M3 14h8v7H3z M14 11h7v10h-7z"/></svg> Overview</a><div class="sidebar-label">Benchmark groups</div><div class="families"><a class="family" href="index.html?group=Agent%20runtime%20and%20coordination"><span>Agent runtime and coordination</span><small>7</small></a><a class="family" href="index.html?group=Component%20ablations"><span>Component ablations</span><small>12</small></a><a class="family" href="index.html?group=Evaluation%2C%20learning%20and%20release%20science"><span>Evaluation, learning and release science</span><small>6</small></a><a class="family" href="index.html?group=Model%20serving%20and%20compute%20fleet"><span>Model serving and compute fleet</span><small>7</small></a><a class="family" href="index.html?group=Product%2C%20control%20plane%20and%20developer%20experience"><span>Product, control plane and developer experience</span><small>7</small></a><a class="family" href="index.html?group=Protocols%2C%20federation%20and%20user%20interaction"><span>Protocols, federation and user interaction</span><small>7</small></a><a class="family" href="index.html?group=Security%2C%20governance%20and%20service%20ownership"><span>Security, governance and service ownership</span><small>11</small></a><a class="family" href="index.html?group=Source%20data%2C%20context%2C%20retrieval%20and%20memory"><span>Source data, context, retrieval and memory</span><small>9</small></a><a class="family" href="index.html?group=System%20experiments" aria-current="true"><span>System experiments</span><small>25</small></a><a class="family" href="index.html?group=Tools%2C%20external%20actions%20and%20isolation"><span>Tools, external actions and isolation</span><small>5</small></a></div></nav></aside><div class="workspace"><header class="top"><button class="mobile-nav" id="nav-toggle" aria-label="Toggle report navigation" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button><div class="crumb"><a href="index.html">Benchmarks</a><i>/</i><span>Report</span></div><time title="2026-12-09T23:48:24+00:00"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16"/></svg> 09 Dec 2026</time></header><main id="main" tabindex="-1"><div class="pageheading"><div class="eyebrow"><i></i>System experiments</div><h1>GraphRAG data lineage and citation integrity</h1><div class="heading-actions"><span class="pill pass"><i></i>Passed</span><a class="action" href="data/lineage-cases.json"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 16h6"/></svg> Evidence file</a><a href="index.html" class="textbtn">All benchmarks</a></div></div>
+<section class="stats" aria-label="Recorded outcomes"><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>Passed cases</span><b>27</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 9h16 M7 7h.1 M10 7h.1"/></svg>Recorded cases</span><b>27</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3v17h18 M7 16V9 M12 16V5 M17 16v-4"/></svg>Failed cases</span><b>0</b></div><div class="stat"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Pass rate</span><b>100%</b></div></section>
+<section class="chart-panel"><header><div><div class="eyebrow dark">CASE OUTCOMES</div><h2>Result map</h2></div><span class="chart-note">Select a case to inspect its evidence</span></header><div class="tile-wrap"><a class="tile pass" href="#case-1" data-case-link="1" data-status="pass" aria-label="Case 1: direct, Passed" title="direct · Passed">1</a><a class="tile pass" href="#case-2" data-case-link="2" data-status="pass" aria-label="Case 2: reverse, Passed" title="reverse · Passed">2</a><a class="tile pass" href="#case-3" data-case-link="3" data-status="pass" aria-label="Case 3: two-hop, Passed" title="two-hop · Passed">3</a><a class="tile pass" href="#case-4" data-case-link="4" data-status="pass" aria-label="Case 4: three-hop, Passed" title="three-hop · Passed">4</a><a class="tile pass" href="#case-5" data-case-link="5" data-status="pass" aria-label="Case 5: wrong-direction, Passed" title="wrong-direction · Passed">5</a><a class="tile pass" href="#case-6" data-case-link="6" data-status="pass" aria-label="Case 6: new-revision, Passed" title="new-revision · Passed">6</a><a class="tile pass" href="#case-7" data-case-link="7" data-status="pass" aria-label="Case 7: withdrawn, Passed" title="withdrawn · Passed">7</a><a class="tile pass" href="#case-8" data-case-link="8" data-status="pass" aria-label="Case 8: disagreement, Passed" title="disagreement · Passed">8</a><a class="tile pass" href="#case-9" data-case-link="9" data-status="pass" aria-label="Case 9: tenant, Passed" title="tenant · Passed">9</a><a class="tile pass" href="#case-10" data-case-link="10" data-status="pass" aria-label="Case 10: app-isolation, Passed" title="app-isolation · Passed">10</a><a class="tile pass" href="#case-11" data-case-link="11" data-status="pass" aria-label="Case 11: subject-isolation, Passed" title="subject-isolation · Passed">11</a><a class="tile pass" href="#case-12" data-case-link="12" data-status="pass" aria-label="Case 12: unanswerable, Passed" title="unanswerable · Passed">12</a><a class="tile pass" href="#case-13" data-case-link="13" data-status="pass" aria-label="Case 13: cycle, Passed" title="cycle · Passed">13</a><a class="tile pass" href="#case-14" data-case-link="14" data-status="pass" aria-label="Case 14: duplicate-support, Passed" title="duplicate-support · Passed">14</a><a class="tile pass" href="#case-15" data-case-link="15" data-status="pass" aria-label="Case 15: old-revision, Passed" title="old-revision · Passed">15</a><a class="tile pass" href="#case-16" data-case-link="16" data-status="pass" aria-label="Case 16: deleted-citation, Passed" title="deleted-citation · Passed">16</a><a class="tile pass" href="#case-17" data-case-link="17" data-status="pass" aria-label="Case 17: tenant-replay, Passed" title="tenant-replay · Passed">17</a><a class="tile pass" href="#case-18" data-case-link="18" data-status="pass" aria-label="Case 18: wrong-span, Passed" title="wrong-span · Passed">18</a><a class="tile pass" href="#case-19" data-case-link="19" data-status="pass" aria-label="Case 19: intact-citation, Passed" title="intact-citation · Passed">19</a><a class="tile pass" href="#case-20" data-case-link="20" data-status="pass" aria-label="Case 20: column-net, Passed" title="column-net · Passed">20</a><a class="tile pass" href="#case-21" data-case-link="21" data-status="pass" aria-label="Case 21: column-fanout, Passed" title="column-fanout · Passed">21</a><a class="tile pass" href="#case-22" data-case-link="22" data-status="pass" aria-label="Case 22: column-unrelated, Passed" title="column-unrelated · Passed">22</a><a class="tile pass" href="#case-23" data-case-link="23" data-status="pass" aria-label="Case 23: column-refund-impact, Passed" title="column-refund-impact · Passed">23</a><a class="tile pass" href="#case-24" data-case-link="24" data-status="pass" aria-label="Case 24: column-tenant, Passed" title="column-tenant · Passed">24</a><a class="tile pass" href="#case-25" data-case-link="25" data-status="pass" aria-label="Case 25: column-rename, Passed" title="column-rename · Passed">25</a><a class="tile pass" href="#case-26" data-case-link="26" data-status="pass" aria-label="Case 26: column-rerun, Passed" title="column-rerun · Passed">26</a><a class="tile pass" href="#case-27" data-case-link="27" data-status="pass" aria-label="Case 27: column-drop, Passed" title="column-drop · Passed">27</a></div><footer><div class="case-filters" role="group" aria-label="Filter case outcomes"><button aria-pressed="true" data-case-filter="all">All <b>27</b></button><button aria-pressed="false" data-case-filter="pass"><i class="key pass"></i>Passed <b>27</b></button><button aria-pressed="false" data-case-filter="fail"><i class="key fail"></i>Failed <b>0</b></button><button aria-pressed="false" data-case-filter="unknown"><i class="key unknown"></i>Unscored <b>0</b></button></div></footer></section>
+<section class="card paired"><h2>Paired comparison</h2><p>Same 27 scored cases in both conditions. 10 gained a pass and 0 lost a pass.</p><ul><li><span>Baseline</span><span class="pair-track" aria-hidden="true"><i style="width:62.963%"></i></span><strong>17 / 27</strong></li><li><span>Component enabled</span><span class="pair-track" aria-hidden="true"><i style="width:100.000%"></i></span><strong>27 / 27</strong></li></ul></section><section class="card metric-panel"><h2>Measured indicators</h2><p>Bars use absolute magnitude and are scaled within each unit.</p><ul class="metrics"><li><span>Graph, resolver and column expectation matches</span><strong>27 <small>cases</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>Comparison expectation matches</span><strong>17 <small>cases</small></strong><span class="metric-track"><i style="width:62.963%"></i></span></li><li><span>graph warm end-to-end query p50</span><strong>0.014812 <small>ms</small></strong><span class="metric-track"><i style="width:8.017%"></i></span></li><li><span>graph warm end-to-end query p95</span><strong>0.037785 <small>ms</small></strong><span class="metric-track"><i style="width:20.451%"></i></span></li><li><span>text warm end-to-end query p50</span><strong>0.090397 <small>ms</small></strong><span class="metric-track"><i style="width:48.928%"></i></span></li><li><span>text warm end-to-end query p95</span><strong>0.184757 <small>ms</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>column warm end-to-end query p50</span><strong>0.007689 <small>ms</small></strong><span class="metric-track"><i style="width:4.162%"></i></span></li><li><span>column warm end-to-end query p95</span><strong>0.010341 <small>ms</small></strong><span class="metric-track"><i style="width:5.597%"></i></span></li><li><span>control warm end-to-end query p50</span><strong>0.005427 <small>ms</small></strong><span class="metric-track"><i style="width:2.937%"></i></span></li><li><span>control warm end-to-end query p95</span><strong>0.009421 <small>ms</small></strong><span class="metric-track"><i style="width:5.099%"></i></span></li><li><span>Timed queries across all arms</span><strong>484 <small>queries</small></strong><span class="metric-track"><i style="width:100.000%"></i></span></li><li><span>Generative model invocations</span><strong>0 <small>calls</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li><li><span>Hosted tokens consumed</span><strong>0 <small>tokens</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li><li><span>Hosted inference charge</span><strong>0 <small>USD</small></strong><span class="metric-track"><i style="width:0.000%"></i></span></li></ul></section><section class="card methods"><h2>Component scorecard</h2><h3>What the cases show</h3><ul><li>net-sales@v3 subtracts 700 from 12500 cents. A renamed input prevents serving the stale value, and binding the renamed column and corrected 900-cent refund produces 11600. Removing the refund column then invalidates this second revision. (column-net, column-rerun, column-drop)</li><li>The scoped index resolves the three-hop escalation path to Jun and the reverse dependency to Orchid. The text arm matches the reverse path. Its top-four shortlist omits required evidence for the escalation path. (direct, reverse, three-hop)</li><li>A replacement changes the answer; simultaneous conflicting current sources and withdrawn evidence produce no answer. (new-revision, disagreement, withdrawn)</li><li>Document ID and repeated quote text alone do not establish scope, current revision or byte position. (tenant-replay, old-revision, wrong-span)</li></ul><h3>Anti-patterns</h3><ul><li>Treat every field in a source table as an input to every dependent metric. The dataset-only comparator reports two consumers of orders_count; neither recorded job read that field. (column-unrelated)</li><li>Serve a cached numeric metric after its bound input is renamed. The unverified receipt returns 11800 cents after its amount_cents source column disappears. (column-rename)</li><li>Treat dependency edges as undirected. An incoming link to Atlas cannot answer an outgoing-dependency query. (wrong-direction)</li><li>Repeat nodes to satisfy a requested hop count. The walker returns a cycle status without an endpoint answer. (cycle)</li><li>Choose the first active owner when sources disagree. The singular-answer API abstains on conflicting owners. (disagreement)</li><li>Resolve old evidence with current document ID plus substring. The unversioned comparator accepts the identical quote in a different revision. (old-revision)</li></ul></section>
+<section class="card evidence"><div class="cardhead"><div><h2>Case evidence</h2><p>Expand a case to compare its input, expected outcome and observed result.</p></div></div><p class="sr" id="visible-cases" aria-live="polite"></p><div id="case-list"><details class="case" id="case-1" data-status="pass"><summary><span class="idx">01</span><strong>direct</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;What does Aurora depend on?&quot;,
+  &quot;anchor&quot;: &quot;Aurora&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Atlas&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Atlas&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.251091,
+    0.102682,
+    0.093359,
+    0.082419,
+    0.12353,
+    0.080544,
+    0.105026,
+    0.079075,
+    0.080186,
+    0.078144,
+    0.078555
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: false,
+  &quot;candidate_documents&quot;: 4,
+  &quot;candidate_source_bytes&quot;: 163,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.0807,
+      0.033592,
+      0.020424,
+      0.021137,
+      0.01648,
+      0.020614,
+      0.015612,
+      0.01914,
+      0.015713,
+      0.018032,
+      0.014619
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 346,
+    &quot;cited_bytes&quot;: 24,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-2" data-status="pass"><summary><span class="idx">02</span><strong>reverse</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Which system depends on Aurora?&quot;,
+  &quot;anchor&quot;: &quot;Aurora&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;in&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Orchid&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;to&quot;: &quot;Orchid&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;in&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;network-6&quot;,
+        &quot;revision&quot;: &quot;5f8c83e3c7401bd61ceedc22d8ca413ded7986b7ccda093e1a9a3f685b4e4d4a&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 25,
+        &quot;quote&quot;: &quot;Orchid depends on Aurora.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Orchid&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;in&quot;,
+      &quot;to&quot;: &quot;Orchid&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;network-6&quot;,
+        &quot;revision&quot;: &quot;5f8c83e3c7401bd61ceedc22d8ca413ded7986b7ccda093e1a9a3f685b4e4d4a&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 25,
+        &quot;quote&quot;: &quot;Orchid depends on Aurora.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.109517,
+    0.104009,
+    0.097747,
+    0.116679,
+    0.096295,
+    0.092892,
+    0.09443,
+    0.092705,
+    0.093582,
+    0.092567,
+    0.09275
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;answered&quot;,
+    &quot;answer&quot;: &quot;Orchid&quot;,
+    &quot;path&quot;: [
+      {
+        &quot;from&quot;: &quot;Aurora&quot;,
+        &quot;relation&quot;: &quot;depends&quot;,
+        &quot;direction&quot;: &quot;in&quot;,
+        &quot;to&quot;: &quot;Orchid&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;network-6&quot;,
+          &quot;revision&quot;: &quot;5f8c83e3c7401bd61ceedc22d8ca413ded7986b7ccda093e1a9a3f685b4e4d4a&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 25,
+          &quot;quote&quot;: &quot;Orchid depends on Aurora.&quot;
+        }
+      }
+    ],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 4,
+  &quot;candidate_source_bytes&quot;: 160,
+  &quot;cited_bytes&quot;: 25,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.022238,
+      0.016814,
+      0.013913,
+      0.016509,
+      0.013969,
+      0.015756,
+      0.013883,
+      0.015727,
+      0.014246,
+      0.015554,
+      0.01373
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 346,
+    &quot;cited_bytes&quot;: 25,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-3" data-status="pass"><summary><span class="idx">03</span><strong>two-hop</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains the dependency of Aurora?&quot;,
+  &quot;anchor&quot;: &quot;Aurora&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ],
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Léa&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Léa&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 38,
+        &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Léa&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Léa&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 38,
+        &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.113772,
+    0.082611,
+    0.083581,
+    0.079413,
+    0.086188,
+    0.080412,
+    0.082764,
+    0.079658,
+    0.101796,
+    0.085581,
+    0.081986
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: false,
+  &quot;candidate_documents&quot;: 4,
+  &quot;candidate_source_bytes&quot;: 174,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.030364,
+      0.030513,
+      0.023464,
+      0.028245,
+      0.02342,
+      0.028493,
+      0.023996,
+      0.027883,
+      0.023191,
+      0.029583,
+      0.023149
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 346,
+    &quot;cited_bytes&quot;: 52,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-4" data-status="pass"><summary><span class="idx">04</span><strong>three-hop</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;For an Aurora service escalation, who gets paged by its dependency maintainer?&quot;,
+  &quot;anchor&quot;: &quot;Aurora&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ],
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ],
+    [
+      &quot;contact&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Jun&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Léa&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 38,
+        &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Léa&quot;,
+      &quot;to&quot;: &quot;Jun&quot;,
+      &quot;relation&quot;: &quot;contact&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;duty-24&quot;,
+        &quot;revision&quot;: &quot;08ca7e0a312bb32966c73e38fe10d85f2b961974b061a8f301f1eb9a61a23e5c&quot;,
+        &quot;start&quot;: 20,
+        &quot;end&quot;: 35,
+        &quot;quote&quot;: &quot;Léa pages Jun.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Jun&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Léa&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 38,
+        &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Léa&quot;,
+      &quot;relation&quot;: &quot;contact&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Jun&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;duty-24&quot;,
+        &quot;revision&quot;: &quot;08ca7e0a312bb32966c73e38fe10d85f2b961974b061a8f301f1eb9a61a23e5c&quot;,
+        &quot;start&quot;: 20,
+        &quot;end&quot;: 35,
+        &quot;quote&quot;: &quot;Léa pages Jun.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.218673,
+    0.216069,
+    0.202205,
+    0.173438,
+    0.174375,
+    0.165922,
+    0.165864,
+    0.184757,
+    0.168994,
+    0.163314,
+    0.165276
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: false,
+  &quot;candidate_documents&quot;: 4,
+  &quot;candidate_source_bytes&quot;: 184,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.039704,
+      0.04516,
+      0.03283,
+      0.03917,
+      0.032509,
+      0.037785,
+      0.031423,
+      0.037918,
+      0.03101,
+      0.03679,
+      0.030821
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 346,
+    &quot;cited_bytes&quot;: 67,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-5" data-status="pass"><summary><span class="idx">05</span><strong>wrong-direction</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;What does Atlas depend on?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.093886,
+    0.101599,
+    0.075947,
+    0.073656,
+    0.073998,
+    0.072799,
+    0.072554,
+    0.072695,
+    0.073176,
+    0.072022,
+    0.072368
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 2,
+  &quot;candidate_source_bytes&quot;: 86,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.007168,
+      0.005817,
+      0.003961,
+      0.004852,
+      0.003859,
+      0.004791,
+      0.003854,
+      0.004637,
+      0.00379,
+      0.00464,
+      0.003888
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 346,
+    &quot;cited_bytes&quot;: 0,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-6" data-status="pass"><summary><span class="idx">06</span><strong>new-revision</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains Atlas since the handbook update?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: [
+    &quot;directory-4&quot;,
+    &quot;Revised\nAtlas is maintained by Bo.\n&quot;
+  ]
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Bo&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Bo&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;079ba36fff02c0b6b5051ac10f3c03b1bc88e911c83e1bd6a406af5647de4ae1&quot;,
+        &quot;start&quot;: 8,
+        &quot;end&quot;: 34,
+        &quot;quote&quot;: &quot;Atlas is maintained by Bo.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Bo&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Bo&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;079ba36fff02c0b6b5051ac10f3c03b1bc88e911c83e1bd6a406af5647de4ae1&quot;,
+        &quot;start&quot;: 8,
+        &quot;end&quot;: 34,
+        &quot;quote&quot;: &quot;Atlas is maintained by Bo.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.126278,
+    0.098704,
+    0.093978,
+    0.092518,
+    0.092186,
+    0.091235,
+    0.252511,
+    0.099331,
+    0.108202,
+    0.09502,
+    0.101158
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;answered&quot;,
+    &quot;answer&quot;: &quot;Bo&quot;,
+    &quot;path&quot;: [
+      {
+        &quot;from&quot;: &quot;Atlas&quot;,
+        &quot;relation&quot;: &quot;owner&quot;,
+        &quot;direction&quot;: &quot;out&quot;,
+        &quot;to&quot;: &quot;Bo&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;directory-4&quot;,
+          &quot;revision&quot;: &quot;079ba36fff02c0b6b5051ac10f3c03b1bc88e911c83e1bd6a406af5647de4ae1&quot;,
+          &quot;start&quot;: 8,
+          &quot;end&quot;: 34,
+          &quot;quote&quot;: &quot;Atlas is maintained by Bo.&quot;
+        }
+      }
+    ],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 2,
+  &quot;candidate_source_bytes&quot;: 82,
+  &quot;cited_bytes&quot;: 26,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.027018,
+      0.016315,
+      0.014487,
+      0.015724,
+      0.014321,
+      0.015358,
+      0.013886,
+      0.148057,
+      0.01483,
+      0.015945,
+      0.014377
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 342,
+    &quot;cited_bytes&quot;: 26,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-7" data-status="pass"><summary><span class="idx">07</span><strong>withdrawn</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains Atlas after the directory was withdrawn?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: [
+    &quot;directory-4&quot;,
+    null
+  ]
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.081624,
+    0.077476,
+    0.07149,
+    0.088644,
+    0.277955,
+    0.075879,
+    0.071388,
+    0.069686,
+    0.069884,
+    0.069537,
+    0.069345
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 1,
+  &quot;candidate_source_bytes&quot;: 47,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.006527,
+      0.00554,
+      0.003987,
+      0.005292,
+      0.003638,
+      0.005272,
+      0.003918,
+      0.004627,
+      0.003425,
+      0.004823,
+      0.003541
+    ],
+    &quot;candidate_documents&quot;: 7,
+    &quot;candidate_source_bytes&quot;: 307,
+    &quot;cited_bytes&quot;: 0,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-8" data-status="pass"><summary><span class="idx">08</span><strong>disagreement</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who currently maintains Atlas?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: [
+    &quot;memo-9&quot;,
+    &quot;Atlas is maintained by Bo.\n&quot;
+  ]
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;conflict&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Bo&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;memo-9&quot;,
+        &quot;revision&quot;: &quot;482eade7ba6f8daa9ee1f154966c9ee3b8c45a2ade5089d9eabb602c47e219b1&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 26,
+        &quot;quote&quot;: &quot;Atlas is maintained by Bo.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Léa&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 38,
+        &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+      }
+    }
+  ]
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;conflict&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Bo&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;memo-9&quot;,
+        &quot;revision&quot;: &quot;482eade7ba6f8daa9ee1f154966c9ee3b8c45a2ade5089d9eabb602c47e219b1&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 26,
+        &quot;quote&quot;: &quot;Atlas is maintained by Bo.&quot;
+      }
+    },
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Léa&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 38,
+        &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+      }
+    }
+  ]
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.121562,
+    0.15451,
+    0.112481,
+    0.106905,
+    0.109702,
+    0.10573,
+    0.104842,
+    0.104421,
+    0.126697,
+    0.105743,
+    0.16805
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;conflict&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: [
+      {
+        &quot;from&quot;: &quot;Atlas&quot;,
+        &quot;relation&quot;: &quot;owner&quot;,
+        &quot;direction&quot;: &quot;out&quot;,
+        &quot;to&quot;: &quot;Bo&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;memo-9&quot;,
+          &quot;revision&quot;: &quot;482eade7ba6f8daa9ee1f154966c9ee3b8c45a2ade5089d9eabb602c47e219b1&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 26,
+          &quot;quote&quot;: &quot;Atlas is maintained by Bo.&quot;
+        }
+      },
+      {
+        &quot;from&quot;: &quot;Atlas&quot;,
+        &quot;relation&quot;: &quot;owner&quot;,
+        &quot;direction&quot;: &quot;out&quot;,
+        &quot;to&quot;: &quot;Léa&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;directory-4&quot;,
+          &quot;revision&quot;: &quot;4f269e84af3dcdc686ac883bde68f83d5fa1560e699dc6c623d664b0aeda3e73&quot;,
+          &quot;start&quot;: 10,
+          &quot;end&quot;: 38,
+          &quot;quote&quot;: &quot;Atlas is maintained by Léa.&quot;
+        }
+      }
+    ]
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 3,
+  &quot;candidate_source_bytes&quot;: 113,
+  &quot;cited_bytes&quot;: 54,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.033004,
+      0.025262,
+      0.022402,
+      0.023366,
+      0.022344,
+      0.023844,
+      0.021673,
+      0.0236,
+      0.022193,
+      0.023499,
+      0.021657
+    ],
+    &quot;candidate_documents&quot;: 9,
+    &quot;candidate_source_bytes&quot;: 373,
+    &quot;cited_bytes&quot;: 54,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-9" data-status="pass"><summary><span class="idx">09</span><strong>tenant</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains Atlas in the southern mobile workspace?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;south&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Mira&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Mira&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;south&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;74ee1f3eea433699d3472d0fb5a3a74a54655618f67ea7394c7cce78cc3cf3ab&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 28,
+        &quot;quote&quot;: &quot;Atlas is maintained by Mira.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Mira&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;owner&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Mira&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;south&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;directory-4&quot;,
+        &quot;revision&quot;: &quot;74ee1f3eea433699d3472d0fb5a3a74a54655618f67ea7394c7cce78cc3cf3ab&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 28,
+        &quot;quote&quot;: &quot;Atlas is maintained by Mira.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.070424,
+    0.057071,
+    0.083059,
+    0.05875,
+    0.107996,
+    0.064137,
+    0.071794,
+    0.056219,
+    0.057633,
+    0.053791,
+    0.055425
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;answered&quot;,
+    &quot;answer&quot;: &quot;Mira&quot;,
+    &quot;path&quot;: [
+      {
+        &quot;from&quot;: &quot;Atlas&quot;,
+        &quot;relation&quot;: &quot;owner&quot;,
+        &quot;direction&quot;: &quot;out&quot;,
+        &quot;to&quot;: &quot;Mira&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;south&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;directory-4&quot;,
+          &quot;revision&quot;: &quot;74ee1f3eea433699d3472d0fb5a3a74a54655618f67ea7394c7cce78cc3cf3ab&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 28,
+          &quot;quote&quot;: &quot;Atlas is maintained by Mira.&quot;
+        }
+      }
+    ],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 2,
+  &quot;candidate_source_bytes&quot;: 76,
+  &quot;cited_bytes&quot;: 28,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.01911,
+      0.014794,
+      0.013289,
+      0.015255,
+      0.013208,
+      0.015152,
+      0.013618,
+      0.014374,
+      0.013275,
+      0.01411,
+      0.013176
+    ],
+    &quot;candidate_documents&quot;: 2,
+    &quot;candidate_source_bytes&quot;: 76,
+    &quot;cited_bytes&quot;: 28,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-10" data-status="pass"><summary><span class="idx">10</span><strong>app-isolation</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains Atlas in the console app?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;console&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.020093,
+    0.015599,
+    0.014113,
+    0.013124,
+    0.012818,
+    0.013305,
+    0.013188,
+    0.012787,
+    0.012964,
+    0.012769,
+    0.012838
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 0,
+  &quot;candidate_source_bytes&quot;: 0,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.005081,
+      0.003189,
+      0.002685,
+      0.002732,
+      0.002553,
+      0.00274,
+      0.002497,
+      0.002515,
+      0.002619,
+      0.002653,
+      0.002574
+    ],
+    &quot;candidate_documents&quot;: 0,
+    &quot;candidate_source_bytes&quot;: 0,
+    &quot;cited_bytes&quot;: 0,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-11" data-status="pass"><summary><span class="idx">11</span><strong>subject-isolation</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains Atlas in Pat&#x27;s private library?&quot;,
+  &quot;anchor&quot;: &quot;Atlas&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;pat&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.020697,
+    0.016412,
+    0.014807,
+    0.014213,
+    0.014485,
+    0.013908,
+    0.013579,
+    0.038321,
+    0.018114,
+    0.014355,
+    0.01445
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 0,
+  &quot;candidate_source_bytes&quot;: 0,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.004477,
+      0.003045,
+      0.002728,
+      0.002844,
+      0.002477,
+      0.002664,
+      0.002436,
+      0.002998,
+      0.002582,
+      0.002679,
+      0.002626
+    ],
+    &quot;candidate_documents&quot;: 0,
+    &quot;candidate_source_bytes&quot;: 0,
+    &quot;cited_bytes&quot;: 0,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-12" data-status="pass"><summary><span class="idx">12</span><strong>unanswerable</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Who maintains the unrelated Zephyr database?&quot;,
+  &quot;anchor&quot;: &quot;Zephyr&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;owner&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: null
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;no_evidence&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.093372,
+    0.078107,
+    0.07423,
+    0.073002,
+    0.073314,
+    0.072176,
+    0.072527,
+    0.072612,
+    0.074865,
+    0.089636,
+    0.075228
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 0,
+  &quot;candidate_source_bytes&quot;: 0,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.006188,
+      0.005501,
+      0.004209,
+      0.00497,
+      0.003676,
+      0.004807,
+      0.003792,
+      0.004831,
+      0.003678,
+      0.005475,
+      0.003855
+    ],
+    &quot;candidate_documents&quot;: 8,
+    &quot;candidate_source_bytes&quot;: 346,
+    &quot;cited_bytes&quot;: 0,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-13" data-status="pass"><summary><span class="idx">13</span><strong>cycle</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Trace two Aurora dependencies without revisiting a service.&quot;,
+  &quot;anchor&quot;: &quot;Aurora&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ],
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: [
+    &quot;loop-7&quot;,
+    &quot;Atlas depends on Aurora.\n&quot;
+  ]
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;cycle&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;to&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;loop-7&quot;,
+        &quot;revision&quot;: &quot;d486e8f0152a52059eb09e6ceceaea0199d5bfc090e01ba9d2e291e96e41f144&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 24,
+        &quot;quote&quot;: &quot;Atlas depends on Aurora.&quot;
+      }
+    }
+  ]
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;cycle&quot;,
+  &quot;answer&quot;: null,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: [
+    {
+      &quot;from&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Aurora&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;loop-7&quot;,
+        &quot;revision&quot;: &quot;d486e8f0152a52059eb09e6ceceaea0199d5bfc090e01ba9d2e291e96e41f144&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 24,
+        &quot;quote&quot;: &quot;Atlas depends on Aurora.&quot;
+      }
+    }
+  ]
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.118306,
+    0.095923,
+    0.095816,
+    0.090825,
+    0.093623,
+    0.091963,
+    0.095258,
+    0.16242,
+    0.098396,
+    0.08997,
+    0.187016
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;no_evidence&quot;,
+    &quot;answer&quot;: null,
+    &quot;path&quot;: [],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: false,
+  &quot;candidate_documents&quot;: 4,
+  &quot;candidate_source_bytes&quot;: 160,
+  &quot;cited_bytes&quot;: 0,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.03713,
+      0.031462,
+      0.02392,
+      0.028767,
+      0.023054,
+      0.028521,
+      0.044582,
+      0.032792,
+      0.023479,
+      0.028472,
+      0.023478
+    ],
+    &quot;candidate_documents&quot;: 9,
+    &quot;candidate_source_bytes&quot;: 371,
+    &quot;cited_bytes&quot;: 48,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-14" data-status="pass"><summary><span class="idx">14</span><strong>duplicate-support</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;What does Aurora depend on when two records agree?&quot;,
+  &quot;anchor&quot;: &quot;Aurora&quot;,
+  &quot;steps&quot;: [
+    [
+      &quot;depends&quot;,
+      &quot;out&quot;
+    ]
+  ],
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;change&quot;: [
+    &quot;mirror-9&quot;,
+    &quot;Aurora depends on Atlas.\n&quot;
+  ]
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Atlas&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;answered&quot;,
+  &quot;answer&quot;: &quot;Atlas&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;from&quot;: &quot;Aurora&quot;,
+      &quot;relation&quot;: &quot;depends&quot;,
+      &quot;direction&quot;: &quot;out&quot;,
+      &quot;to&quot;: &quot;Atlas&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;deploy-017&quot;,
+        &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+        &quot;start&quot;: 21,
+        &quot;end&quot;: 45,
+        &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+      }
+    }
+  ],
+  &quot;blocking_evidence&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.143779,
+    0.11594,
+    0.106938,
+    0.106631,
+    0.10533,
+    0.102559,
+    0.108818,
+    0.103277,
+    0.12386,
+    0.103385,
+    0.105751
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;answered&quot;,
+    &quot;answer&quot;: &quot;Atlas&quot;,
+    &quot;path&quot;: [
+      {
+        &quot;from&quot;: &quot;Aurora&quot;,
+        &quot;relation&quot;: &quot;depends&quot;,
+        &quot;direction&quot;: &quot;out&quot;,
+        &quot;to&quot;: &quot;Atlas&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;mirror-9&quot;,
+          &quot;revision&quot;: &quot;7fa5f99eb8f1cffc896699f4cf9a9eed8d3cb646960471110cbeacdafe2ae21f&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 24,
+          &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+        }
+      }
+    ],
+    &quot;blocking_evidence&quot;: []
+  },
+  &quot;passed&quot;: true,
+  &quot;candidate_documents&quot;: 4,
+  &quot;candidate_source_bytes&quot;: 140,
+  &quot;cited_bytes&quot;: 24,
+  &quot;generative_model_calls&quot;: 0,
+  &quot;method&quot;: &quot;Text-only candidate retrieval; identical directed proof and byte validation.&quot;
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;acceptable_alternatives&quot;: [
+    {
+      &quot;status&quot;: &quot;answered&quot;,
+      &quot;answer&quot;: &quot;Atlas&quot;,
+      &quot;path&quot;: [
+        {
+          &quot;from&quot;: &quot;Aurora&quot;,
+          &quot;to&quot;: &quot;Atlas&quot;,
+          &quot;relation&quot;: &quot;depends&quot;,
+          &quot;direction&quot;: &quot;out&quot;,
+          &quot;citation&quot;: {
+            &quot;scope&quot;: [
+              &quot;north&quot;,
+              &quot;mobile&quot;,
+              &quot;alex&quot;
+            ],
+            &quot;document&quot;: &quot;mirror-9&quot;,
+            &quot;revision&quot;: &quot;7fa5f99eb8f1cffc896699f4cf9a9eed8d3cb646960471110cbeacdafe2ae21f&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 24,
+            &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+          }
+        }
+      ],
+      &quot;blocking_evidence&quot;: []
+    }
+  ],
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.023582,
+      0.017037,
+      0.014363,
+      0.0161,
+      0.014333,
+      0.016195,
+      0.015153,
+      0.015682,
+      0.014502,
+      0.016461,
+      0.014766
+    ],
+    &quot;candidate_documents&quot;: 9,
+    &quot;candidate_source_bytes&quot;: 371,
+    &quot;cited_bytes&quot;: 24,
+    &quot;generative_model_calls&quot;: 0
+  }
+}</pre></div></div></details><details class="case" id="case-15" data-status="pass"><summary><span class="idx">15</span><strong>old-revision</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Resolve the saved quote after updating its source.&quot;,
+  &quot;requested_scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;scope&quot;: [
+      &quot;north&quot;,
+      &quot;mobile&quot;,
+      &quot;alex&quot;
+    ],
+    &quot;document&quot;: &quot;deploy-017&quot;,
+    &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+    &quot;start&quot;: 21,
+    &quot;end&quot;: 45,
+    &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+  },
+  &quot;mutation&quot;: &quot;replace&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>false</pre></div><div class="payload"><h4>Observed</h4><pre>false</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;method&quot;: &quot;Look up the current document ID and check for its quote substring.&quot;,
+  &quot;actual&quot;: true,
+  &quot;passed&quot;: false
+}</pre></div></div></details><details class="case" id="case-16" data-status="pass"><summary><span class="idx">16</span><strong>deleted-citation</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Resolve the saved quote after deleting its source.&quot;,
+  &quot;requested_scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;scope&quot;: [
+      &quot;north&quot;,
+      &quot;mobile&quot;,
+      &quot;alex&quot;
+    ],
+    &quot;document&quot;: &quot;deploy-017&quot;,
+    &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+    &quot;start&quot;: 21,
+    &quot;end&quot;: 45,
+    &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+  },
+  &quot;mutation&quot;: &quot;delete&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>false</pre></div><div class="payload"><h4>Observed</h4><pre>false</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;method&quot;: &quot;Look up the current document ID and check for its quote substring.&quot;,
+  &quot;actual&quot;: false,
+  &quot;passed&quot;: true
+}</pre></div></div></details><details class="case" id="case-17" data-status="pass"><summary><span class="idx">17</span><strong>tenant-replay</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Resolve a north quote in the south workspace with identical document bytes.&quot;,
+  &quot;requested_scope&quot;: [
+    &quot;south&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;scope&quot;: [
+      &quot;north&quot;,
+      &quot;mobile&quot;,
+      &quot;alex&quot;
+    ],
+    &quot;document&quot;: &quot;deploy-017&quot;,
+    &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+    &quot;start&quot;: 21,
+    &quot;end&quot;: 45,
+    &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+  },
+  &quot;mutation&quot;: &quot;tenant&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>false</pre></div><div class="payload"><h4>Observed</h4><pre>false</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;method&quot;: &quot;Look up the current document ID and check for its quote substring.&quot;,
+  &quot;actual&quot;: true,
+  &quot;passed&quot;: false
+}</pre></div></div></details><details class="case" id="case-18" data-status="pass"><summary><span class="idx">18</span><strong>wrong-span</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Resolve the saved quote with a one-byte offset error.&quot;,
+  &quot;requested_scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;scope&quot;: [
+      &quot;north&quot;,
+      &quot;mobile&quot;,
+      &quot;alex&quot;
+    ],
+    &quot;document&quot;: &quot;deploy-017&quot;,
+    &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+    &quot;start&quot;: 22,
+    &quot;end&quot;: 45,
+    &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+  },
+  &quot;mutation&quot;: &quot;shift&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>false</pre></div><div class="payload"><h4>Observed</h4><pre>false</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;method&quot;: &quot;Look up the current document ID and check for its quote substring.&quot;,
+  &quot;actual&quot;: true,
+  &quot;passed&quot;: false
+}</pre></div></div></details><details class="case" id="case-19" data-status="pass"><summary><span class="idx">19</span><strong>intact-citation</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Resolve the unmodified saved UTF-8 source span.&quot;,
+  &quot;requested_scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;reference&quot;: {
+    &quot;scope&quot;: [
+      &quot;north&quot;,
+      &quot;mobile&quot;,
+      &quot;alex&quot;
+    ],
+    &quot;document&quot;: &quot;deploy-017&quot;,
+    &quot;revision&quot;: &quot;47d5eb03c519e378520258598ffaf9ec59fb611c65b32771dc28cb4f06ec4533&quot;,
+    &quot;start&quot;: 21,
+    &quot;end&quot;: 45,
+    &quot;quote&quot;: &quot;Aurora depends on Atlas.&quot;
+  },
+  &quot;mutation&quot;: &quot;intact&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>true</pre></div><div class="payload"><h4>Observed</h4><pre>true</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;method&quot;: &quot;Look up the current document ID and check for its quote substring.&quot;,
+  &quot;actual&quot;: true,
+  &quot;passed&quot;: true
+}</pre></div></div></details><details class="case" id="case-20" data-status="pass"><summary><span class="idx">20</span><strong>column-net</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;What produced the net revenue metric and which exact fields were subtracted?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;Run net-sales@v3 with 12500 gross cents and 700 refunded cents.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;job&quot;: &quot;net-sales@v3&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: 11800,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.amount_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 35,
+        &quot;quote&quot;: &quot;amount_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=700&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;job&quot;: &quot;net-sales@v3&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: 11800,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.amount_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 35,
+        &quot;quote&quot;: &quot;amount_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=700&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.01301,
+    0.008817,
+    0.007988,
+    0.007332,
+    0.007764,
+    0.00724,
+    0.009253,
+    0.007578,
+    0.007592,
+    0.007414,
+    0.00752
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;current&quot;,
+    &quot;job&quot;: &quot;net-sales@v3&quot;,
+    &quot;operation&quot;: &quot;subtract&quot;,
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;value&quot;: 11800,
+    &quot;parents&quot;: [
+      {
+        &quot;column&quot;: &quot;raw.orders.amount_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.orders&quot;,
+          &quot;revision&quot;: &quot;8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e&quot;,
+          &quot;start&quot;: 17,
+          &quot;end&quot;: 35,
+          &quot;quote&quot;: &quot;amount_cents=12500&quot;
+        }
+      },
+      {
+        &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.refunds&quot;,
+          &quot;revision&quot;: &quot;094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 16,
+          &quot;quote&quot;: &quot;refund_cents=700&quot;
+        }
+      }
+    ],
+    &quot;stale&quot;: []
+  },
+  &quot;method&quot;: &quot;Read the previously computed value and its dependencies without validating current source revisions.&quot;,
+  &quot;passed&quot;: true
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.022147,
+      0.0095,
+      0.00906,
+      0.008164,
+      0.00809,
+      0.008337,
+      0.008132,
+      0.008139,
+      0.008186,
+      0.008225,
+      0.008369
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-21" data-status="pass"><summary><span class="idx">21</span><strong>column-fanout</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Which metrics read the raw order amount?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;Two successful jobs share only the gross amount column.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>[
+  {
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;job&quot;: &quot;net-sales@v3&quot;
+  },
+  {
+    &quot;output&quot;: &quot;mart.daily.post_fee_cents&quot;,
+    &quot;job&quot;: &quot;post-fee@v1&quot;
+  }
+]</pre></div><div class="payload"><h4>Observed</h4><pre>[
+  {
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;job&quot;: &quot;net-sales@v3&quot;
+  },
+  {
+    &quot;output&quot;: &quot;mart.daily.post_fee_cents&quot;,
+    &quot;job&quot;: &quot;post-fee@v1&quot;
+  }
+]</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.003614,
+    0.002443,
+    0.002009,
+    0.001917,
+    0.001992,
+    0.001988,
+    0.001936,
+    0.001849,
+    0.00187,
+    0.001899,
+    0.001837
+  ],
+  &quot;actual&quot;: [
+    {
+      &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+      &quot;job&quot;: &quot;net-sales@v3&quot;
+    },
+    {
+      &quot;output&quot;: &quot;mart.daily.post_fee_cents&quot;,
+      &quot;job&quot;: &quot;post-fee@v1&quot;
+    }
+  ],
+  &quot;method&quot;: &quot;List consumer outputs for any input from the queried dataset; ignore the column name.&quot;,
+  &quot;passed&quot;: true
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.006777,
+      0.002668,
+      0.00237,
+      0.001989,
+      0.002027,
+      0.002179,
+      0.002073,
+      0.002039,
+      0.001997,
+      0.00209,
+      0.002042
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-22" data-status="pass"><summary><span class="idx">22</span><strong>column-unrelated</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Which metrics would a change to raw.orders.orders_count affect?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;Two successful jobs share only the gross amount column.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>[]</pre></div><div class="payload"><h4>Observed</h4><pre>[]</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.002047,
+    0.002024,
+    0.001869,
+    0.001919,
+    0.001912,
+    0.001868,
+    0.00182,
+    0.001914,
+    0.001871,
+    0.001912,
+    0.001904
+  ],
+  &quot;actual&quot;: [
+    {
+      &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+      &quot;job&quot;: &quot;net-sales@v3&quot;
+    },
+    {
+      &quot;output&quot;: &quot;mart.daily.post_fee_cents&quot;,
+      &quot;job&quot;: &quot;post-fee@v1&quot;
+    }
+  ],
+  &quot;method&quot;: &quot;List consumer outputs for any input from the queried dataset; ignore the column name.&quot;,
+  &quot;passed&quot;: false
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.002453,
+      0.002005,
+      0.003575,
+      0.001857,
+      0.001805,
+      0.001782,
+      0.001786,
+      0.001744,
+      0.00169,
+      0.001835,
+      0.001828
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-23" data-status="pass"><summary><span class="idx">23</span><strong>column-refund-impact</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Which exact metric reads the refund adjustment?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;Two successful jobs share only the gross amount column.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>[
+  {
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;job&quot;: &quot;net-sales@v3&quot;
+  }
+]</pre></div><div class="payload"><h4>Observed</h4><pre>[
+  {
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;job&quot;: &quot;net-sales@v3&quot;
+  }
+]</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.001742,
+    0.001801,
+    0.001717,
+    0.001717,
+    0.001841,
+    0.001811,
+    0.001906,
+    0.001759,
+    0.001843,
+    0.001716,
+    0.001724
+  ],
+  &quot;actual&quot;: [
+    {
+      &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+      &quot;job&quot;: &quot;net-sales@v3&quot;
+    }
+  ],
+  &quot;method&quot;: &quot;List consumer outputs for any input from the queried dataset; ignore the column name.&quot;,
+  &quot;passed&quot;: true
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.002265,
+      0.002015,
+      0.003678,
+      0.001934,
+      0.00184,
+      0.001938,
+      0.001771,
+      0.001854,
+      0.001832,
+      0.001776,
+      0.001757
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-24" data-status="pass"><summary><span class="idx">24</span><strong>column-tenant</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Show net revenue lineage for a separate mobile tenant.&quot;,
+  &quot;scope&quot;: [
+    &quot;south&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;No jobs in south.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;missing&quot;
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;missing&quot;
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.00124,
+    0.00134,
+    0.001159,
+    0.001094,
+    0.001033,
+    0.001043,
+    0.001247,
+    0.001057,
+    0.001057,
+    0.001045,
+    0.001044
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;missing&quot;
+  },
+  &quot;method&quot;: &quot;Read the previously computed value and its dependencies without validating current source revisions.&quot;,
+  &quot;passed&quot;: true
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.001532,
+      0.001263,
+      0.001143,
+      0.001108,
+      0.001092,
+      0.001045,
+      0.016092,
+      0.00103,
+      0.001009,
+      0.001063,
+      0.000979
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-25" data-status="pass"><summary><span class="idx">25</span><strong>column-rename</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Can the old net metric be served after amount_cents was renamed to gross_cents?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;orders_count=50\r\ngross_cents=12500\r\n&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;stale&quot;,
+  &quot;job&quot;: &quot;net-sales@v3&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: null,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.amount_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 35,
+        &quot;quote&quot;: &quot;amount_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=700&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: [
+    &quot;raw.orders.amount_cents&quot;
+  ]
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;stale&quot;,
+  &quot;job&quot;: &quot;net-sales@v3&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: null,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.amount_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 35,
+        &quot;quote&quot;: &quot;amount_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=700&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: [
+    &quot;raw.orders.amount_cents&quot;
+  ]
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.010562,
+    0.00781,
+    0.007806,
+    0.0076,
+    0.007581,
+    0.007493,
+    0.007677,
+    0.007394,
+    0.007479,
+    0.007398,
+    0.007534
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;current&quot;,
+    &quot;job&quot;: &quot;net-sales@v3&quot;,
+    &quot;operation&quot;: &quot;subtract&quot;,
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;value&quot;: 11800,
+    &quot;parents&quot;: [
+      {
+        &quot;column&quot;: &quot;raw.orders.amount_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.orders&quot;,
+          &quot;revision&quot;: &quot;8a62ab27e0d2c56a428060dbca0ec058ec00f9d619029d43a20f27f600341f5e&quot;,
+          &quot;start&quot;: 17,
+          &quot;end&quot;: 35,
+          &quot;quote&quot;: &quot;amount_cents=12500&quot;
+        }
+      },
+      {
+        &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.refunds&quot;,
+          &quot;revision&quot;: &quot;094f5a97d552a8936e6e549c03ea0ee7ea2019c06cba5e84fafb9e043277797c&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 16,
+          &quot;quote&quot;: &quot;refund_cents=700&quot;
+        }
+      }
+    ],
+    &quot;stale&quot;: []
+  },
+  &quot;method&quot;: &quot;Read the previously computed value and its dependencies without validating current source revisions.&quot;,
+  &quot;passed&quot;: false
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.012931,
+      0.008619,
+      0.009947,
+      0.007943,
+      0.008046,
+      0.007728,
+      0.009264,
+      0.007849,
+      0.007849,
+      0.007781,
+      0.007749
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-26" data-status="pass"><summary><span class="idx">26</span><strong>column-rerun</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;What does the corrected net metric cite after explicit rerun?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;Bind gross_cents; refund correction to 900 cents; rerun.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;job&quot;: &quot;net-sales@v4&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: 11600,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.gross_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 34,
+        &quot;quote&quot;: &quot;gross_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=900&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: []
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;current&quot;,
+  &quot;job&quot;: &quot;net-sales@v4&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: 11600,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.gross_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 34,
+        &quot;quote&quot;: &quot;gross_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=900&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: []
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.00836,
+    0.007911,
+    0.007571,
+    0.007364,
+    0.007607,
+    0.007433,
+    0.007704,
+    0.007393,
+    0.007892,
+    0.009421,
+    0.024197
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;current&quot;,
+    &quot;job&quot;: &quot;net-sales@v4&quot;,
+    &quot;operation&quot;: &quot;subtract&quot;,
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;value&quot;: 11600,
+    &quot;parents&quot;: [
+      {
+        &quot;column&quot;: &quot;raw.orders.gross_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.orders&quot;,
+          &quot;revision&quot;: &quot;73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465&quot;,
+          &quot;start&quot;: 17,
+          &quot;end&quot;: 34,
+          &quot;quote&quot;: &quot;gross_cents=12500&quot;
+        }
+      },
+      {
+        &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.refunds&quot;,
+          &quot;revision&quot;: &quot;7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 16,
+          &quot;quote&quot;: &quot;refund_cents=900&quot;
+        }
+      }
+    ],
+    &quot;stale&quot;: []
+  },
+  &quot;method&quot;: &quot;Read the previously computed value and its dependencies without validating current source revisions.&quot;,
+  &quot;passed&quot;: true
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.010341,
+      0.008721,
+      0.008678,
+      0.008086,
+      0.007865,
+      0.009656,
+      0.008184,
+      0.008147,
+      0.008064,
+      0.008112,
+      0.008299
+    ]
+  }
+}</pre></div></div></details><details class="case" id="case-27" data-status="pass"><summary><span class="idx">27</span><strong>column-drop</strong><span class="pill pass"><i></i>Passed</span><span class="chev" aria-hidden="true">⌄</span></summary><div class="casebody"><div class="payload"><h4>Input / setup</h4><pre>{
+  &quot;prompt&quot;: &quot;Is net revenue still current after dropping its refund source column?&quot;,
+  &quot;scope&quot;: [
+    &quot;north&quot;,
+    &quot;mobile&quot;,
+    &quot;alex&quot;
+  ],
+  &quot;changes&quot;: &quot;raw.refunds now has only event_count.&quot;
+}</pre></div><div class="payload"><h4>Expected</h4><pre>{
+  &quot;status&quot;: &quot;stale&quot;,
+  &quot;job&quot;: &quot;net-sales@v4&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: null,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.gross_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 34,
+        &quot;quote&quot;: &quot;gross_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=900&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: [
+    &quot;raw.refunds.refund_cents&quot;
+  ]
+}</pre></div><div class="payload"><h4>Observed</h4><pre>{
+  &quot;status&quot;: &quot;stale&quot;,
+  &quot;job&quot;: &quot;net-sales@v4&quot;,
+  &quot;operation&quot;: &quot;subtract&quot;,
+  &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+  &quot;value&quot;: null,
+  &quot;parents&quot;: [
+    {
+      &quot;column&quot;: &quot;raw.orders.gross_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.orders&quot;,
+        &quot;revision&quot;: &quot;73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465&quot;,
+        &quot;start&quot;: 17,
+        &quot;end&quot;: 34,
+        &quot;quote&quot;: &quot;gross_cents=12500&quot;
+      }
+    },
+    {
+      &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+      &quot;citation&quot;: {
+        &quot;scope&quot;: [
+          &quot;north&quot;,
+          &quot;mobile&quot;,
+          &quot;alex&quot;
+        ],
+        &quot;document&quot;: &quot;raw.refunds&quot;,
+        &quot;revision&quot;: &quot;7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 16,
+        &quot;quote&quot;: &quot;refund_cents=900&quot;
+      }
+    }
+  ],
+  &quot;stale&quot;: [
+    &quot;raw.refunds.refund_cents&quot;
+  ]
+}</pre></div><div class="payload baseline"><h4>Baseline comparison</h4><pre>{
+  &quot;latency_ms&quot;: [
+    0.009879,
+    0.009299,
+    0.007948,
+    0.007457,
+    0.007573,
+    0.0076,
+    0.00748,
+    0.007322,
+    0.007386,
+    0.007362,
+    0.007421
+  ],
+  &quot;actual&quot;: {
+    &quot;status&quot;: &quot;current&quot;,
+    &quot;job&quot;: &quot;net-sales@v4&quot;,
+    &quot;operation&quot;: &quot;subtract&quot;,
+    &quot;output&quot;: &quot;mart.daily.net_cents&quot;,
+    &quot;value&quot;: 11600,
+    &quot;parents&quot;: [
+      {
+        &quot;column&quot;: &quot;raw.orders.gross_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.orders&quot;,
+          &quot;revision&quot;: &quot;73281434eb5affc9832bca9c647b0909b00176caf3738c81fbd6b8c3cf24f465&quot;,
+          &quot;start&quot;: 17,
+          &quot;end&quot;: 34,
+          &quot;quote&quot;: &quot;gross_cents=12500&quot;
+        }
+      },
+      {
+        &quot;column&quot;: &quot;raw.refunds.refund_cents&quot;,
+        &quot;citation&quot;: {
+          &quot;scope&quot;: [
+            &quot;north&quot;,
+            &quot;mobile&quot;,
+            &quot;alex&quot;
+          ],
+          &quot;document&quot;: &quot;raw.refunds&quot;,
+          &quot;revision&quot;: &quot;7ad4745c2c9a0cdfcdd512efaccd89535161d3e5d5cc6cfba69c917189496882&quot;,
+          &quot;start&quot;: 0,
+          &quot;end&quot;: 16,
+          &quot;quote&quot;: &quot;refund_cents=900&quot;
+        }
+      }
+    ],
+    &quot;stale&quot;: []
+  },
+  &quot;method&quot;: &quot;Read the previously computed value and its dependencies without validating current source revisions.&quot;,
+  &quot;passed&quot;: false
+}</pre></div><div class="payload"><h4>Recorded context</h4><pre>{
+  &quot;detail&quot;: {
+    &quot;latency_ms&quot;: [
+      0.009772,
+      0.048599,
+      0.009254,
+      0.00788,
+      0.007722,
+      0.009869,
+      0.007973,
+      0.007721,
+      0.007656,
+      0.007776,
+      0.007756
+    ]
+  }
+}</pre></div></div></details></div><p class="empty" id="no-cases" hidden>No matching cases.</p></section>
+<section class="card methods"><h2>How to interpret this benchmark</h2><dl><dt>Method</dt><dd>Replay independent typed path and UTF-8 byte-span answer keys on synthetic mobile operations sheets. Each of 14 path inputs runs 11 times per arm, alternating order; fixture setup is outside the timer. Eight accounting column queries exercise an actual subtraction over scoped source snapshots, its two parents, downstream consumers and stale-schema checks. Five additional citation-lifecycle cases compare the resolver with scoped document/quote lookup. A path passes only when its status, answer, evidence for conflicts/cycles and every source revision, direction, offset and quote match an admissible proof. Two independently valid records are accepted for duplicate support.</dd><dt>Limits</dt><dd>Small hand-authored singular-answer fact grammar and caller-supplied plan. Same evidence parser in both arms. Text ranking returns at most four documents. Graph mode scans the authorized in-memory index. Candidate bytes count source size, not model context. One-host warm query times exclude index build, persistence, network, identity authentication and deployment. Column tests cover single-period integer snapshot arithmetic and explicitly instrumented jobs. General SQL inference, external warehouse logs, row-level sharing, joins and currency conversion are outside the measurement.  No external model or provider billing was exercised.</dd><dt>Implementation</dt><dd>benchmarks/lineage_cases.py</dd><dt>Provenance</dt><dd>lineage-cases.json</dd></dl></section><p class="runline">Report run <code>8d9962fb7893</code><span>Generated 2026-12-09T23:48:24+00:00</span></p></main></div></div></body></html>

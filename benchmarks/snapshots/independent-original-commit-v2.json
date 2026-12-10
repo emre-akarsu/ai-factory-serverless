@@ -1,0 +1,39 @@
+{
+  "commit": "6fde08e5bebfc72b9d1bc09b0899dcee44178c5c",
+  "implementation_sha256": {
+    "factory/actions.py": "27f47baf9ce183de93e779bc69631a2fa39d95c0807146bf56613a65a24dd53c",
+    "factory/library.py": "45082b470d20e208385be3a8cc7612264bf082dfbc55290677c36d3cb51d3088"
+  },
+  "policy": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "retrieval": [
+    "refund",
+    "refund",
+    "duty",
+    null,
+    "erase",
+    "availability",
+    "noise",
+    null,
+    "proof",
+    "noise",
+    null,
+    null
+  ]
+}

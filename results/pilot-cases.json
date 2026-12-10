@@ -1,0 +1,414 @@
+{
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "cases": [
+    {
+      "name": "North retention, approved",
+      "input": {
+        "prompt": "How long are support records kept?",
+        "tenant": "north",
+        "review": "approve",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "north",
+        "status": "delivered",
+        "answer": "Support records are kept for 30 days. [support-handbook, line 1]",
+        "citation": {
+          "source": "support-handbook",
+          "revision": "2b00435449ea4e72ba0d46be66e141817fa784f52a0d57d28210e4ba32cb1dfb",
+          "line": 1,
+          "start": 0,
+          "end": 37,
+          "text": "Support records are kept for 30 days."
+        },
+        "stages": [
+          "retrieve",
+          "decide",
+          "review",
+          "respond"
+        ],
+        "modeled_micro_usd": 6,
+        "mobile_event_kinds": [
+          "started",
+          "response",
+          "complete"
+        ],
+        "delivered_answers": [
+          "Support records are kept for 30 days. [support-handbook, line 1]"
+        ]
+      },
+      "actual": {
+        "tenant": "north",
+        "status": "delivered",
+        "answer": "Support records are kept for 30 days. [support-handbook, line 1]",
+        "citation": {
+          "source": "support-handbook",
+          "revision": "2b00435449ea4e72ba0d46be66e141817fa784f52a0d57d28210e4ba32cb1dfb",
+          "line": 1,
+          "start": 0,
+          "end": 37,
+          "text": "Support records are kept for 30 days."
+        },
+        "modeled_micro_usd": 6,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review",
+          "respond"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "response",
+          "complete"
+        ],
+        "delivered_answers": [
+          "Support records are kept for 30 days. [support-handbook, line 1]"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "South retention, approved",
+      "input": {
+        "prompt": "How long are support records kept?",
+        "tenant": "south",
+        "review": "approve",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "south",
+        "status": "delivered",
+        "answer": "Support records are kept for 14 days. [support-handbook, line 1]",
+        "citation": {
+          "source": "support-handbook",
+          "revision": "9ca7d85fe8e5a2b55d7440a32d3faac2c084b5d78307d7b9f875e0ec23ef130b",
+          "line": 1,
+          "start": 0,
+          "end": 37,
+          "text": "Support records are kept for 14 days."
+        },
+        "stages": [
+          "retrieve",
+          "decide",
+          "review",
+          "respond"
+        ],
+        "modeled_micro_usd": 6,
+        "mobile_event_kinds": [
+          "started",
+          "response",
+          "complete"
+        ],
+        "delivered_answers": [
+          "Support records are kept for 14 days. [support-handbook, line 1]"
+        ]
+      },
+      "actual": {
+        "tenant": "south",
+        "status": "delivered",
+        "answer": "Support records are kept for 14 days. [support-handbook, line 1]",
+        "citation": {
+          "source": "support-handbook",
+          "revision": "9ca7d85fe8e5a2b55d7440a32d3faac2c084b5d78307d7b9f875e0ec23ef130b",
+          "line": 1,
+          "start": 0,
+          "end": 37,
+          "text": "Support records are kept for 14 days."
+        },
+        "modeled_micro_usd": 6,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review",
+          "respond"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "response",
+          "complete"
+        ],
+        "delivered_answers": [
+          "Support records are kept for 14 days. [support-handbook, line 1]"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "South refund citation at nonzero offset",
+      "input": {
+        "prompt": "What do refund requests require?",
+        "tenant": "south",
+        "review": "approve",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "south",
+        "status": "delivered",
+        "answer": "Refund requests require an invoice. [support-handbook, line 2]",
+        "citation": {
+          "source": "support-handbook",
+          "revision": "9ca7d85fe8e5a2b55d7440a32d3faac2c084b5d78307d7b9f875e0ec23ef130b",
+          "line": 2,
+          "start": 38,
+          "end": 73,
+          "text": "Refund requests require an invoice."
+        },
+        "stages": [
+          "retrieve",
+          "decide",
+          "review",
+          "respond"
+        ],
+        "modeled_micro_usd": 6,
+        "mobile_event_kinds": [
+          "started",
+          "response",
+          "complete"
+        ],
+        "delivered_answers": [
+          "Refund requests require an invoice. [support-handbook, line 2]"
+        ]
+      },
+      "actual": {
+        "tenant": "south",
+        "status": "delivered",
+        "answer": "Refund requests require an invoice. [support-handbook, line 2]",
+        "citation": {
+          "source": "support-handbook",
+          "revision": "9ca7d85fe8e5a2b55d7440a32d3faac2c084b5d78307d7b9f875e0ec23ef130b",
+          "line": 2,
+          "start": 38,
+          "end": 73,
+          "text": "Refund requests require an invoice."
+        },
+        "modeled_micro_usd": 6,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review",
+          "respond"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "response",
+          "complete"
+        ],
+        "delivered_answers": [
+          "Refund requests require an invoice. [support-handbook, line 2]"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "Same request awaiting review",
+      "input": {
+        "prompt": "How long are support records kept?",
+        "tenant": "north",
+        "review": "pending",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "north",
+        "status": "waiting",
+        "answer": null,
+        "citation": null,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review"
+        ],
+        "modeled_micro_usd": 3,
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "actual": {
+        "tenant": "north",
+        "status": "waiting",
+        "answer": null,
+        "citation": null,
+        "modeled_micro_usd": 3,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "passed": true
+    },
+    {
+      "name": "Same request rejected by reviewer",
+      "input": {
+        "prompt": "How long are support records kept?",
+        "tenant": "north",
+        "review": "reject",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "north",
+        "status": "rejected",
+        "answer": null,
+        "citation": null,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review"
+        ],
+        "modeled_micro_usd": 3,
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "actual": {
+        "tenant": "north",
+        "status": "rejected",
+        "answer": null,
+        "citation": null,
+        "modeled_micro_usd": 3,
+        "stages": [
+          "retrieve",
+          "decide",
+          "review"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "passed": true
+    },
+    {
+      "name": "Same request below admission budget",
+      "input": {
+        "prompt": "How long are support records kept?",
+        "tenant": "north",
+        "review": "approve",
+        "budget": 5
+      },
+      "expected": {
+        "tenant": "north",
+        "status": "budget_exceeded",
+        "answer": null,
+        "citation": null,
+        "stages": [
+          "budget"
+        ],
+        "modeled_micro_usd": 0,
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "actual": {
+        "tenant": "north",
+        "status": "budget_exceeded",
+        "answer": null,
+        "citation": null,
+        "modeled_micro_usd": 0,
+        "stages": [
+          "budget"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "passed": true
+    },
+    {
+      "name": "Unknown topic without supporting evidence",
+      "input": {
+        "prompt": "Unicorns?",
+        "tenant": "north",
+        "review": "approve",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "north",
+        "status": "insufficient_evidence",
+        "answer": null,
+        "citation": null,
+        "stages": [
+          "retrieve"
+        ],
+        "modeled_micro_usd": 2,
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "actual": {
+        "tenant": "north",
+        "status": "insufficient_evidence",
+        "answer": null,
+        "citation": null,
+        "modeled_micro_usd": 2,
+        "stages": [
+          "retrieve"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "passed": true
+    },
+    {
+      "name": "Empty question stopped at input guard",
+      "input": {
+        "prompt": "",
+        "tenant": "north",
+        "review": "approve",
+        "budget": 6
+      },
+      "expected": {
+        "tenant": "north",
+        "status": "blocked",
+        "answer": null,
+        "citation": null,
+        "stages": [
+          "guard"
+        ],
+        "modeled_micro_usd": 0,
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "actual": {
+        "tenant": "north",
+        "status": "blocked",
+        "answer": null,
+        "citation": null,
+        "modeled_micro_usd": 0,
+        "stages": [
+          "guard"
+        ],
+        "mobile_event_kinds": [
+          "started",
+          "complete"
+        ],
+        "delivered_answers": []
+      },
+      "passed": true
+    }
+  ]
+}

@@ -12,12 +12,13 @@ import unicodedata
 
 Route = Literal["billing", "reliability", "privacy", "abstain"]
 ROUTES = ("billing", "reliability", "privacy")
-MODEL_VERSION = "ticket-nb-1"
+LEGACY_VERSION = "ticket-nb-1"
+MODEL_VERSION = "ticket-nb-2"
 MIN_SCORE = 0.60
 STOP = frozenset("a an and are as can do for from had has have i in is it me my of on our please that the this to was we with would you your".split())
 
 # Development inputs are public, synthetic, and immutable after model release.
-TRAINING = MappingProxyType({
+LEGACY_TRAINING = MappingProxyType({
     "billing": (
         "Refund a duplicate charge on my invoice", "Issue a credit for an incorrect payment",
         "Billing team: card payment was declined", "Correct the invoice amount and tax",
@@ -37,6 +38,31 @@ TRAINING = MappingProxyType({
         "Change consent preferences and policy", "Erase records after retention period",
     ),
 })
+
+# Keep the previous corpus addressable so an operator can roll a promoted model
+# back to its original decision function after upgrading the application.
+_EXTRA = {
+    "billing": (
+        "Billed twice for a single purchase by debit card",
+        "The monthly bill lists two identical charges on the statement",
+        "Invoiced the wrong fee for our subscription",
+        "Charged again despite a completed refund",
+    ),
+    "reliability": (
+        "Screen stuck loading without showing the dashboard",
+        "A spinning indicator persists on every attempt to sign in",
+        "The loading wheel spins endlessly instead of opening the workspace",
+        "A file upload hangs and never completes",
+    ),
+    "privacy": (
+        "Right to be forgotten request for customer account data",
+        "A data subject requests a copy of information held about them",
+        "Forget a closed account and erase its identifiable information",
+        "Request deletion of personal information held by the provider",
+    ),
+}
+TRAINING = MappingProxyType({route: (*LEGACY_TRAINING[route], *_EXTRA[route]) for route in ROUTES})
+CORPORA = MappingProxyType({LEGACY_VERSION: LEGACY_TRAINING, MODEL_VERSION: TRAINING})
 
 
 @dataclass(frozen=True)

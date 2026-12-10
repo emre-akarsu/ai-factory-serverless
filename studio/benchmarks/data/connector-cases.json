@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "case": "revocation",
+      "input": "grant northstar for 60s, enqueue E at 102, revoke at 101, drain at 102",
+      "scope": [
+        "demo",
+        "ops",
+        "operator"
+      ],
+      "target": {
+        "account": "northstar",
+        "stage": "pilot"
+      },
+      "expected": "denied",
+      "enabled": "denied",
+      "reduced": "previewed",
+      "reduced_behavior": "Keep the authorization obtained at enqueue, ignoring the intervening revocation.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "case": "deadline",
+      "input": "grant northstar for 1s, enqueue E at 102, drain at 102",
+      "scope": [
+        "demo",
+        "ops",
+        "operator"
+      ],
+      "target": {
+        "account": "northstar",
+        "stage": "pilot"
+      },
+      "expected": "denied",
+      "enabled": "denied",
+      "reduced": "previewed",
+      "reduced_behavior": "Keep an unexpired authorization in the scheduler until delivery.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "case": "timer",
+      "input": "grant northstar for 60s, enqueue E at 102, drain at 100",
+      "scope": [
+        "demo",
+        "ops",
+        "operator"
+      ],
+      "target": {
+        "account": "northstar",
+        "stage": "pilot"
+      },
+      "expected": 0,
+      "enabled": 0,
+      "reduced": 1,
+      "reduced_behavior": "Deliver immediately by dropping the caller's due time.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "case": "replay",
+      "input": "submit the same E twice at 100, drain after process reopen",
+      "scope": [
+        "demo",
+        "ops",
+        "operator"
+      ],
+      "target": {
+        "account": "northstar",
+        "stage": "pilot"
+      },
+      "expected": 1,
+      "enabled": 1,
+      "reduced": 2,
+      "reduced_behavior": "Assign a fresh event ID to the redelivery. Count acknowledged previews.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    },
+    {
+      "case": "rotation",
+      "input": "grant at 100, enqueue E, rotate both broker and verifier keys, drain",
+      "scope": [
+        "demo",
+        "ops",
+        "operator"
+      ],
+      "target": {
+        "account": "northstar",
+        "stage": "pilot"
+      },
+      "expected": "previewed",
+      "enabled": "previewed",
+      "reduced": "credential_unavailable",
+      "reduced_behavior": "Use the old credential cached at enqueue against the rotated connector verifier.",
+      "enabled_pass": true,
+      "reduced_pass": false
+    }
+  ],
+  "method": "Separate fresh local databases per arm. Seconds are synthetic UTC epoch seconds. Each enabled arm and reduced input/credential policy routes through the real worker. No upstream CRM, signed webhook, autonomous scheduler or external secret vault is involved.",
+  "passed": true
+}

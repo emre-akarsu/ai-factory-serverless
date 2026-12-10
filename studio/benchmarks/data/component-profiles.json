@@ -1,0 +1,4286 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T23:47:23.468438+00:00",
+  "repetitions": 3,
+  "timing_method": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+  "paired_timing_method": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+  "denominators": "Unique labeled case counts per repetition. Overlapping fixtures, paired subsets and repeated timings do not create independent quality examples.",
+  "environment": {
+    "python": "3.12.14",
+    "architecture": "x86_64",
+    "os": "Linux"
+  },
+  "profiles": {
+    "1": {
+      "id": 1,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          58.636597,
+          47.477779,
+          51.472986
+        ],
+        "cpu_ms_samples": [
+          18.056579,
+          14.982014,
+          14.842574
+        ],
+        "wall_ms_median": 51.472986,
+        "cpu_ms_median": 14.982014
+      },
+      "paired_timings": [
+        {
+          "case": "Portfolio registry",
+          "enabled_ms_samples": [
+            2.4787,
+            2.6218,
+            2.7007
+          ],
+          "baseline_ms_samples": [
+            0.0055,
+            0.0043,
+            0.0042
+          ],
+          "enabled_ms_median": 2.6218,
+          "baseline_ms_median": 0.0043
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 51.472986,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 14.982014,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          6.771407,
+          8.595494,
+          7.631194
+        ],
+        "cpu_ms_samples": [
+          2.216974,
+          2.608552,
+          2.326948
+        ],
+        "wall_ms_median": 7.631194,
+        "cpu_ms_median": 2.326948
+      },
+      "paired_timings": [
+        {
+          "case": "Resolve with reviewed remedy",
+          "enabled_ms_samples": [
+            3.0218,
+            3.9086,
+            3.5554
+          ],
+          "baseline_ms_samples": [
+            0.1236,
+            0.2913,
+            0.1531
+          ],
+          "enabled_ms_median": 3.5554,
+          "baseline_ms_median": 0.1531
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 7.631194,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 2.326948,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          49.568843,
+          44.280003,
+          46.031181
+        ],
+        "cpu_ms_samples": [
+          13.056684,
+          11.668712,
+          10.741745
+        ],
+        "wall_ms_median": 46.031181,
+        "cpu_ms_median": 11.668712
+      },
+      "paired_timings": [
+        {
+          "case": "Schema rejection versus JSON parsing",
+          "enabled_ms_samples": [
+            0.0166,
+            0.0135,
+            0.0127
+          ],
+          "baseline_ms_samples": [
+            0.0045,
+            0.0053,
+            0.0039
+          ],
+          "enabled_ms_median": 0.0135,
+          "baseline_ms_median": 0.0045
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 46.031181,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 11.668712,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          7.30772,
+          8.873315,
+          8.125201
+        ],
+        "cpu_ms_samples": [
+          2.691788,
+          3.108782,
+          3.394927
+        ],
+        "wall_ms_median": 8.125201,
+        "cpu_ms_median": 3.108782
+      },
+      "paired_timings": [
+        {
+          "case": "Retired digest",
+          "enabled_ms_samples": [
+            0.1291,
+            0.2412,
+            0.1448
+          ],
+          "baseline_ms_samples": [
+            0.0014,
+            0.0017,
+            0.0015
+          ],
+          "enabled_ms_median": 0.1448,
+          "baseline_ms_median": 0.0015
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 8.125201,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 3.108782,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "5": {
+      "id": 5,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          64.025527,
+          54.437201,
+          62.705389
+        ],
+        "cpu_ms_samples": [
+          20.427013,
+          19.048966,
+          19.525202
+        ],
+        "wall_ms_median": 62.705389,
+        "cpu_ms_median": 19.525202
+      },
+      "paired_timings": [
+        {
+          "case": "Canary and rollback",
+          "enabled_ms_samples": [
+            22.8603,
+            20.5694,
+            21.4747
+          ],
+          "baseline_ms_samples": [
+            10.0959,
+            9.0439,
+            9.2056
+          ],
+          "enabled_ms_median": 21.4747,
+          "baseline_ms_median": 9.2056
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 62.705389,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 19.525202,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          8.497819,
+          11.136498,
+          8.178033
+        ],
+        "cpu_ms_samples": [
+          2.915697,
+          4.334519,
+          2.699126
+        ],
+        "wall_ms_median": 8.497819,
+        "cpu_ms_median": 2.915697
+      },
+      "paired_timings": [
+        {
+          "case": "Expiry boundary",
+          "enabled_ms_samples": [
+            1.9925,
+            2.266,
+            2.0673
+          ],
+          "baseline_ms_samples": [
+            0.0046,
+            0.0035,
+            0.002
+          ],
+          "enabled_ms_median": 2.0673,
+          "baseline_ms_median": 0.0035
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 8.497819,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 2.915697,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          150.169821,
+          141.424944,
+          142.17188
+        ],
+        "cpu_ms_samples": [
+          39.294332,
+          35.855195,
+          35.955171
+        ],
+        "wall_ms_median": 142.17188,
+        "cpu_ms_median": 35.955171
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 142.17188,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 35.955171,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "8": {
+      "id": 8,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          14.158478,
+          10.497956,
+          12.463194
+        ],
+        "cpu_ms_samples": [
+          5.290655,
+          4.728251,
+          4.875208
+        ],
+        "wall_ms_median": 12.463194,
+        "cpu_ms_median": 4.875208
+      },
+      "paired_timings": [
+        {
+          "case": "Verified conflicting sources",
+          "enabled_ms_samples": [
+            5.1363,
+            3.9407,
+            5.2507
+          ],
+          "baseline_ms_samples": [
+            5.7703,
+            3.9928,
+            4.5382
+          ],
+          "enabled_ms_median": 5.1363,
+          "baseline_ms_median": 4.5382
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 12.463194,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 4.875208,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "9": {
+      "id": 9,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 2,
+        "paired_enabled_passed": 2,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          242.788922,
+          212.220073,
+          238.863334
+        ],
+        "cpu_ms_samples": [
+          63.69341,
+          58.970148,
+          62.334671
+        ],
+        "wall_ms_median": 238.863334,
+        "cpu_ms_median": 62.334671
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 238.863334,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 62.334671,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 2,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "10": {
+      "id": 10,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 2,
+        "paired_enabled_passed": 2,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.011374,
+          0.01044,
+          0.013164
+        ],
+        "cpu_ms_samples": [
+          0.009617,
+          0.00884,
+          0.011343
+        ],
+        "wall_ms_median": 0.011374,
+        "cpu_ms_median": 0.009617
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.011374,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.009617,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 2,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          558.699015,
+          619.319519,
+          545.053045
+        ],
+        "cpu_ms_samples": [
+          145.010785,
+          165.19869,
+          143.376811
+        ],
+        "wall_ms_median": 558.699015,
+        "cpu_ms_median": 145.010785
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 558.699015,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 145.010785,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          20.91144,
+          24.014687,
+          21.449519
+        ],
+        "cpu_ms_samples": [
+          8.298045,
+          9.185967,
+          9.092941
+        ],
+        "wall_ms_median": 21.449519,
+        "cpu_ms_median": 9.092941
+      },
+      "paired_timings": [
+        {
+          "case": "Concurrent fan-out and join",
+          "enabled_ms_samples": [
+            15.0795,
+            18.0196,
+            15.6472
+          ],
+          "baseline_ms_samples": [
+            5.7791,
+            5.9404,
+            5.7449
+          ],
+          "enabled_ms_median": 15.6472,
+          "baseline_ms_median": 5.7791
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 21.449519,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 9.092941,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "13": {
+      "id": 13,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          11.425536,
+          11.763661,
+          14.069844
+        ],
+        "cpu_ms_samples": [
+          3.022463,
+          3.507436,
+          3.736895
+        ],
+        "wall_ms_median": 11.763661,
+        "cpu_ms_median": 3.507436
+      },
+      "paired_timings": [
+        {
+          "case": "Expired handoff",
+          "enabled_ms_samples": [
+            0.1789,
+            0.1719,
+            0.2001
+          ],
+          "baseline_ms_samples": [
+            2.3314,
+            1.8213,
+            2.9818
+          ],
+          "enabled_ms_median": 0.1789,
+          "baseline_ms_median": 2.3314
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 11.763661,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 3.507436,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "14": {
+      "id": 14,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          17.958339,
+          15.372498,
+          18.241141
+        ],
+        "cpu_ms_samples": [
+          7.649503,
+          6.646363,
+          7.432981
+        ],
+        "wall_ms_median": 17.958339,
+        "cpu_ms_median": 7.432981
+      },
+      "paired_timings": [
+        {
+          "case": "Unknown service",
+          "enabled_ms_samples": [
+            4.659,
+            3.9806,
+            5.0542
+          ],
+          "baseline_ms_samples": [
+            5.5411,
+            4.4132,
+            5.1739
+          ],
+          "enabled_ms_median": 4.659,
+          "baseline_ms_median": 5.1739
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 17.958339,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 7.432981,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "15": {
+      "id": 15,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          18.243806,
+          24.744444,
+          21.990505
+        ],
+        "cpu_ms_samples": [
+          4.9792,
+          7.27645,
+          6.409263
+        ],
+        "wall_ms_median": 21.990505,
+        "cpu_ms_median": 6.409263
+      },
+      "paired_timings": [
+        {
+          "case": "resume after disconnect",
+          "enabled_ms_samples": [
+            0.30099,
+            0.42461,
+            0.30277
+          ],
+          "baseline_ms_samples": [
+            6.95015,
+            9.85782,
+            7.61188
+          ],
+          "enabled_ms_median": 0.30277,
+          "baseline_ms_median": 7.61188
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 21.990505,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 6.409263,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "16": {
+      "id": 16,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.064069,
+          0.132976,
+          0.068046
+        ],
+        "cpu_ms_samples": [
+          0.063382,
+          0.131956,
+          0.066851
+        ],
+        "wall_ms_median": 0.068046,
+        "cpu_ms_median": 0.066851
+      },
+      "paired_timings": [
+        {
+          "case": "read public policy",
+          "enabled_ms_samples": [
+            0.00461,
+            0.00488,
+            0.00426
+          ],
+          "baseline_ms_samples": [
+            0.00361,
+            0.00412,
+            0.01229
+          ],
+          "enabled_ms_median": 0.00461,
+          "baseline_ms_median": 0.00412
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.068046,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.066851,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "17": {
+      "id": 17,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.06351,
+          0.067336,
+          0.147552
+        ],
+        "cpu_ms_samples": [
+          0.063484,
+          0.066945,
+          0.147876
+        ],
+        "wall_ms_median": 0.067336,
+        "cpu_ms_median": 0.066945
+      },
+      "paired_timings": [
+        {
+          "case": "delegate priority one",
+          "enabled_ms_samples": [
+            0.02764,
+            0.03069,
+            0.11148
+          ],
+          "baseline_ms_samples": [
+            0.00293,
+            0.00198,
+            0.00183
+          ],
+          "enabled_ms_median": 0.03069,
+          "baseline_ms_median": 0.00198
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.067336,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.066945,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "18": {
+      "id": 18,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.203724,
+          0.138554,
+          0.12047
+        ],
+        "cpu_ms_samples": [
+          0.204146,
+          0.138703,
+          0.120155
+        ],
+        "wall_ms_median": 0.138554,
+        "cpu_ms_median": 0.138703
+      },
+      "paired_timings": [
+        {
+          "case": "revoked issuer",
+          "enabled_ms_samples": [
+            0.00086,
+            0.00076,
+            0.00097
+          ],
+          "baseline_ms_samples": [
+            0.00848,
+            0.00762,
+            0.00747
+          ],
+          "enabled_ms_median": 0.00086,
+          "baseline_ms_median": 0.00762
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.138554,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.138703,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "19": {
+      "id": 19,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.028882,
+          0.02774,
+          0.026256
+        ],
+        "cpu_ms_samples": [
+          0.028398,
+          0.027587,
+          0.026113
+        ],
+        "wall_ms_median": 0.02774,
+        "cpu_ms_median": 0.027587
+      },
+      "paired_timings": [
+        {
+          "case": "escaped content",
+          "enabled_ms_samples": [
+            0.0091,
+            0.00954,
+            0.0083
+          ],
+          "baseline_ms_samples": [
+            0.00178,
+            0.00188,
+            0.00155
+          ],
+          "enabled_ms_median": 0.0091,
+          "baseline_ms_median": 0.00178
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.02774,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.027587,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "20": {
+      "id": 20,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.084927,
+          0.101318,
+          0.080722
+        ],
+        "cpu_ms_samples": [
+          0.084948,
+          0.10146,
+          0.080741
+        ],
+        "wall_ms_median": 0.084927,
+        "cpu_ms_median": 0.084948
+      },
+      "paired_timings": [
+        {
+          "case": "duplicate sequence",
+          "enabled_ms_samples": [
+            0.00185,
+            0.00149,
+            0.00154
+          ],
+          "baseline_ms_samples": [
+            0.01872,
+            0.01776,
+            0.01723
+          ],
+          "enabled_ms_median": 0.00154,
+          "baseline_ms_median": 0.01776
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.084927,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.084948,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "21": {
+      "id": 21,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          4.683194,
+          5.363332,
+          3.562809
+        ],
+        "cpu_ms_samples": [
+          1.822135,
+          1.595825,
+          1.389657
+        ],
+        "wall_ms_median": 4.683194,
+        "cpu_ms_median": 1.595825
+      },
+      "paired_timings": [
+        {
+          "case": "local classification",
+          "enabled_ms_samples": [
+            0.40574,
+            0.04822,
+            0.2871
+          ],
+          "baseline_ms_samples": [
+            0.00744,
+            0.00605,
+            0.00633
+          ],
+          "enabled_ms_median": 0.2871,
+          "baseline_ms_median": 0.00633
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 4.683194,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 1.595825,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "22": {
+      "id": 22,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.238986,
+          0.069383,
+          0.123749
+        ],
+        "cpu_ms_samples": [
+          0.238923,
+          0.068571,
+          0.123479
+        ],
+        "wall_ms_median": 0.123749,
+        "cpu_ms_median": 0.123479
+      },
+      "paired_timings": [
+        {
+          "case": "valid duration",
+          "enabled_ms_samples": [
+            0.20189,
+            0.03798,
+            0.05947
+          ],
+          "baseline_ms_samples": [
+            0.00722,
+            0.00371,
+            0.00414
+          ],
+          "enabled_ms_median": 0.05947,
+          "baseline_ms_median": 0.00414
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.123749,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.123479,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "23": {
+      "id": 23,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          114.473776,
+          139.564889,
+          134.922943
+        ],
+        "cpu_ms_samples": [
+          27.017801,
+          44.989539,
+          31.328206
+        ],
+        "wall_ms_median": 134.922943,
+        "cpu_ms_median": 31.328206
+      },
+      "paired_timings": [
+        {
+          "case": "revoked before dispatch",
+          "enabled_ms_samples": [
+            2.59256,
+            2.94594,
+            3.42513
+          ],
+          "baseline_ms_samples": [
+            3.49108,
+            4.03966,
+            3.12539
+          ],
+          "enabled_ms_median": 2.94594,
+          "baseline_ms_median": 3.49108
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 134.922943,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 31.328206,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "24": {
+      "id": 24,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.047967,
+          0.042578,
+          0.038446
+        ],
+        "cpu_ms_samples": [
+          0.045999,
+          0.039673,
+          0.036109
+        ],
+        "wall_ms_median": 0.042578,
+        "cpu_ms_median": 0.039673
+      },
+      "paired_timings": [
+        {
+          "case": "step limit",
+          "enabled_ms_samples": [
+            0.00417,
+            0.00391,
+            0.00327
+          ],
+          "baseline_ms_samples": [
+            0.00336,
+            0.0015,
+            0.00151
+          ],
+          "enabled_ms_median": 0.00391,
+          "baseline_ms_median": 0.00151
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.042578,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.039673,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "25": {
+      "id": 25,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.108348,
+          0.271664,
+          0.123139
+        ],
+        "cpu_ms_samples": [
+          0.108457,
+          0.272168,
+          0.123311
+        ],
+        "wall_ms_median": 0.123139,
+        "cpu_ms_median": 0.123311
+      },
+      "paired_timings": [
+        {
+          "case": "run approved skill",
+          "enabled_ms_samples": [
+            0.04251,
+            0.13788,
+            0.04076
+          ],
+          "baseline_ms_samples": [
+            0.00741,
+            0.0066,
+            0.00618
+          ],
+          "enabled_ms_median": 0.04251,
+          "baseline_ms_median": 0.0066
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.123139,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.123311,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "26": {
+      "id": 26,
+      "cases": {
+        "total": 6,
+        "passed": 6,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          23.819095,
+          22.843014,
+          27.067414
+        ],
+        "cpu_ms_samples": [
+          5.769886,
+          6.011734,
+          8.783478
+        ],
+        "wall_ms_median": 23.819095,
+        "cpu_ms_median": 6.011734
+      },
+      "paired_timings": [
+        {
+          "case": "same intent after reopening",
+          "enabled_ms_samples": [
+            0.27938,
+            0.33927,
+            0.29215
+          ],
+          "baseline_ms_samples": [
+            5.22286,
+            3.70843,
+            4.24167
+          ],
+          "enabled_ms_median": 0.29215,
+          "baseline_ms_median": 4.24167
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 23.819095,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 6.011734,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "27": {
+      "id": 27,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          108.89291,
+          111.943602,
+          111.992685
+        ],
+        "cpu_ms_samples": [
+          30.737621,
+          30.875785,
+          33.188278
+        ],
+        "wall_ms_median": 111.943602,
+        "cpu_ms_median": 30.875785
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 111.943602,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 30.875785,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "28": {
+      "id": 28,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.073121,
+          0.041397,
+          0.03945
+        ],
+        "cpu_ms_samples": [
+          0.071776,
+          0.039806,
+          0.037804
+        ],
+        "wall_ms_median": 0.041397,
+        "cpu_ms_median": 0.039806
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.041397,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.039806,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "29": {
+      "id": 29,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 3,
+        "paired_enabled_passed": 3,
+        "baseline_passed": 2
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          18.241589,
+          18.479627,
+          17.913029
+        ],
+        "cpu_ms_samples": [
+          5.162433,
+          5.076088,
+          5.321526
+        ],
+        "wall_ms_median": 18.241589,
+        "cpu_ms_median": 5.162433
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 18.241589,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 5.162433,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 3,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 3,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "30": {
+      "id": 30,
+      "cases": {
+        "total": 24,
+        "passed": 24,
+        "paired": 24,
+        "paired_enabled_passed": 24,
+        "baseline_passed": 14
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          4.221835,
+          4.806204,
+          4.441764
+        ],
+        "cpu_ms_samples": [
+          4.221898,
+          4.806524,
+          4.441884
+        ],
+        "wall_ms_median": 4.441764,
+        "cpu_ms_median": 4.441884
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 4.441764,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 4.441884,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 24,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 14,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 24,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "31": {
+      "id": 31,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 5,
+        "paired_enabled_passed": 5,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.04847,
+          0.039551,
+          0.038026
+        ],
+        "cpu_ms_samples": [
+          0.047204,
+          0.037713,
+          0.036543
+        ],
+        "wall_ms_median": 0.039551,
+        "cpu_ms_median": 0.037713
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.039551,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.037713,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 5,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 5,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "32": {
+      "id": 32,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 5,
+        "paired_enabled_passed": 5,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.177451,
+          0.212926,
+          0.164363
+        ],
+        "cpu_ms_samples": [
+          0.177525,
+          0.214135,
+          0.164507
+        ],
+        "wall_ms_median": 0.177451,
+        "cpu_ms_median": 0.177525
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.177451,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.177525,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 5,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 5,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "33": {
+      "id": 33,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          38.642279,
+          41.713416,
+          40.917882
+        ],
+        "cpu_ms_samples": [
+          10.599513,
+          11.057889,
+          11.061559
+        ],
+        "wall_ms_median": 40.917882,
+        "cpu_ms_median": 11.057889
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 40.917882,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 11.057889,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "34": {
+      "id": 34,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 3,
+        "paired_enabled_passed": 3,
+        "baseline_passed": 2
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          29.336558,
+          29.021093,
+          25.742828
+        ],
+        "cpu_ms_samples": [
+          11.620427,
+          11.89309,
+          10.81091
+        ],
+        "wall_ms_median": 29.021093,
+        "cpu_ms_median": 11.620427
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 29.021093,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 11.620427,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 3,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 3,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "35": {
+      "id": 35,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          13.70722,
+          13.252392,
+          16.620618
+        ],
+        "cpu_ms_samples": [
+          3.891939,
+          3.610432,
+          3.846299
+        ],
+        "wall_ms_median": 13.70722,
+        "cpu_ms_median": 3.846299
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 13.70722,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 3.846299,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "36": {
+      "id": 36,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          71.461129,
+          73.320049,
+          71.927841
+        ],
+        "cpu_ms_samples": [
+          0.780606,
+          0.626603,
+          0.623376
+        ],
+        "wall_ms_median": 71.927841,
+        "cpu_ms_median": 0.626603
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [
+          {
+            "label": "Two routed requests",
+            "input": 2,
+            "output": 6,
+            "scope": "Enumerated fixture vocabulary tokens, on these successful calls only."
+          }
+        ],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 71.927841,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.626603,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "37": {
+      "id": 37,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.452099,
+          0.470491,
+          0.426626
+        ],
+        "cpu_ms_samples": [
+          0.302064,
+          0.309372,
+          0.262667
+        ],
+        "wall_ms_median": 0.452099,
+        "cpu_ms_median": 0.302064
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [
+          {
+            "label": "Matched CPU reference and worker",
+            "input": 4,
+            "output": 8,
+            "scope": "Enumerated fixture vocabulary tokens, on these successful calls only."
+          }
+        ],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.452099,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.302064,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "38": {
+      "id": 38,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.045347,
+          0.034282,
+          0.028929
+        ],
+        "cpu_ms_samples": [
+          0.044402,
+          0.033403,
+          0.028068
+        ],
+        "wall_ms_median": 0.034282,
+        "cpu_ms_median": 0.033403
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.034282,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.033403,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "39": {
+      "id": 39,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          5.083716,
+          5.080843,
+          5.029876
+        ],
+        "cpu_ms_samples": [
+          5.084532,
+          5.081971,
+          5.03057
+        ],
+        "wall_ms_median": 5.080843,
+        "cpu_ms_median": 5.081971
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [
+          {
+            "label": "Single-token prompts in timed batch",
+            "input": 120,
+            "output": 960,
+            "scope": "Enumerated fixture vocabulary tokens, on these successful calls only."
+          }
+        ],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 5.080843,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 5.081971,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "40": {
+      "id": 40,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 2,
+        "paired_enabled_passed": 2,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.229996,
+          0.228314,
+          0.222567
+        ],
+        "cpu_ms_samples": [
+          0.22911,
+          0.227162,
+          0.221799
+        ],
+        "wall_ms_median": 0.228314,
+        "cpu_ms_median": 0.227162
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [
+          {
+            "label": "Cached and full-prefix comparison",
+            "input": 6,
+            "output": 24,
+            "scope": "Enumerated fixture vocabulary tokens, on these successful calls only."
+          }
+        ],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.228314,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.227162,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 2,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "41": {
+      "id": 41,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 2,
+        "paired_enabled_passed": 2,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          2.826513,
+          2.008352,
+          1.993257
+        ],
+        "cpu_ms_samples": [
+          2.339023,
+          1.487021,
+          1.510687
+        ],
+        "wall_ms_median": 2.008352,
+        "cpu_ms_median": 1.510687
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [
+          {
+            "label": "Split decode and four scheduled one-token prompts",
+            "input": 7,
+            "output": 30,
+            "scope": "Enumerated fixture vocabulary tokens, on these successful calls only."
+          }
+        ],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 2.008352,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 1.510687,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 2,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "42": {
+      "id": 42,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          45.323186,
+          44.123656,
+          43.830367
+        ],
+        "cpu_ms_samples": [
+          0.641085,
+          0.64279,
+          0.543596
+        ],
+        "wall_ms_median": 44.123656,
+        "cpu_ms_median": 0.641085
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [
+          {
+            "label": "Successful failover and reactivation requests",
+            "input": 2,
+            "output": 6,
+            "scope": "Enumerated fixture vocabulary tokens, on these successful calls only."
+          }
+        ],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 44.123656,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.641085,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "43": {
+      "id": 43,
+      "cases": {
+        "total": 2,
+        "passed": 2,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          55.711401,
+          56.184728,
+          57.317789
+        ],
+        "cpu_ms_samples": [
+          15.493589,
+          14.941567,
+          15.746646
+        ],
+        "wall_ms_median": 56.184728,
+        "cpu_ms_median": 15.493589
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 56.184728,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 15.493589,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "44": {
+      "id": 44,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 3,
+        "paired_enabled_passed": 3,
+        "baseline_passed": 1
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.04629,
+          0.018428,
+          0.048491
+        ],
+        "cpu_ms_samples": [
+          0.045112,
+          0.017046,
+          0.017232
+        ],
+        "wall_ms_median": 0.04629,
+        "cpu_ms_median": 0.017232
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.04629,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.017232,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 3,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 3,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "45": {
+      "id": 45,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.054716,
+          0.048214,
+          0.047421
+        ],
+        "cpu_ms_samples": [
+          0.054485,
+          0.048304,
+          0.047394
+        ],
+        "wall_ms_median": 0.048214,
+        "cpu_ms_median": 0.048304
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.048214,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.048304,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "46": {
+      "id": 46,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.349146,
+          0.341737,
+          0.390222
+        ],
+        "cpu_ms_samples": [
+          0.349245,
+          0.34175,
+          0.390761
+        ],
+        "wall_ms_median": 0.349146,
+        "cpu_ms_median": 0.349245
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.349146,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.349245,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "47": {
+      "id": 47,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          146.650799,
+          133.741479,
+          144.665093
+        ],
+        "cpu_ms_samples": [
+          52.213245,
+          48.468754,
+          49.082275
+        ],
+        "wall_ms_median": 144.665093,
+        "cpu_ms_median": 49.082275
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 144.665093,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 49.082275,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "48": {
+      "id": 48,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 3,
+        "paired_enabled_passed": 3,
+        "baseline_passed": 2
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.039265,
+          0.033294,
+          0.037682
+        ],
+        "cpu_ms_samples": [
+          0.037583,
+          0.031991,
+          0.036258
+        ],
+        "wall_ms_median": 0.037682,
+        "cpu_ms_median": 0.036258
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.037682,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.036258,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 3,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 2,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 3,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "49": {
+      "id": 49,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          30.344403,
+          28.680828,
+          23.744126
+        ],
+        "cpu_ms_samples": [
+          7.912488,
+          6.678701,
+          6.421715
+        ],
+        "wall_ms_median": 28.680828,
+        "cpu_ms_median": 6.678701
+      },
+      "paired_timings": [
+        {
+          "case": "Scope mismatch",
+          "enabled_ms_samples": [
+            0.1495,
+            0.1336,
+            0.345
+          ],
+          "baseline_ms_samples": [
+            0.1978,
+            0.1352,
+            0.3409
+          ],
+          "enabled_ms_median": 0.1495,
+          "baseline_ms_median": 0.1978
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 28.680828,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 6.678701,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "50": {
+      "id": 50,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.187094,
+          0.156178,
+          0.107307
+        ],
+        "cpu_ms_samples": [
+          0.186683,
+          0.155843,
+          0.106058
+        ],
+        "wall_ms_median": 0.156178,
+        "cpu_ms_median": 0.155843
+      },
+      "paired_timings": [
+        {
+          "case": "Modified policy",
+          "enabled_ms_samples": [
+            0.0126,
+            0.0106,
+            0.01
+          ],
+          "baseline_ms_samples": [
+            0.002,
+            0.0021,
+            0.0017
+          ],
+          "enabled_ms_median": 0.0106,
+          "baseline_ms_median": 0.002
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.156178,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.155843,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "51": {
+      "id": 51,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          9.045468,
+          7.657546,
+          7.37593
+        ],
+        "cpu_ms_samples": [
+          3.094585,
+          2.30509,
+          2.109813
+        ],
+        "wall_ms_median": 7.657546,
+        "cpu_ms_median": 2.30509
+      },
+      "paired_timings": [
+        {
+          "case": "Page assigned owner",
+          "enabled_ms_samples": [
+            2.0464,
+            1.9866,
+            2.0121
+          ],
+          "baseline_ms_samples": [
+            0.0017,
+            0.0016,
+            0.0018
+          ],
+          "enabled_ms_median": 2.0121,
+          "baseline_ms_median": 0.0017
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 7.657546,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 2.30509,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "52": {
+      "id": 52,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          5.310882,
+          4.622083,
+          3.92963
+        ],
+        "cpu_ms_samples": [
+          1.717032,
+          1.745006,
+          1.583567
+        ],
+        "wall_ms_median": 4.622083,
+        "cpu_ms_median": 1.717032
+      },
+      "paired_timings": [
+        {
+          "case": "Idempotent decision replay",
+          "enabled_ms_samples": [
+            0.3743,
+            0.4656,
+            0.3246
+          ],
+          "baseline_ms_samples": [
+            0.0045,
+            0.0034,
+            0.0029
+          ],
+          "enabled_ms_median": 0.3743,
+          "baseline_ms_median": 0.0034
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 4.622083,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 1.717032,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "53": {
+      "id": 53,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          101.571938,
+          86.279306,
+          72.010179
+        ],
+        "cpu_ms_samples": [
+          48.9416,
+          28.376124,
+          24.828373
+        ],
+        "wall_ms_median": 86.279306,
+        "cpu_ms_median": 28.376124
+      },
+      "paired_timings": [
+        {
+          "case": "Quiesced paired recovery",
+          "enabled_ms_samples": [
+            12.4894,
+            11.4156,
+            10.8837
+          ],
+          "baseline_ms_samples": [
+            1.0418,
+            0.7995,
+            0.6358
+          ],
+          "enabled_ms_median": 11.4156,
+          "baseline_ms_median": 0.7995
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 86.279306,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 28.376124,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "54": {
+      "id": 54,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          4.360112,
+          4.728953,
+          4.573316
+        ],
+        "cpu_ms_samples": [
+          1.677498,
+          1.928206,
+          1.776023
+        ],
+        "wall_ms_median": 4.573316,
+        "cpu_ms_median": 1.776023
+      },
+      "paired_timings": [
+        {
+          "case": "Human resolution receipt",
+          "enabled_ms_samples": [
+            1.6996,
+            2.0971,
+            2.0905
+          ],
+          "baseline_ms_samples": [
+            0.158,
+            0.2065,
+            0.1627
+          ],
+          "enabled_ms_median": 2.0905,
+          "baseline_ms_median": 0.1627
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 4.573316,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 1.776023,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "55": {
+      "id": 55,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          15.339745,
+          16.166064,
+          19.636877
+        ],
+        "cpu_ms_samples": [
+          5.768867,
+          6.259921,
+          6.099701
+        ],
+        "wall_ms_median": 16.166064,
+        "cpu_ms_median": 6.099701
+      },
+      "paired_timings": [
+        {
+          "case": "Retire subject",
+          "enabled_ms_samples": [
+            7.0895,
+            6.1768,
+            10.8196
+          ],
+          "baseline_ms_samples": [
+            1.8773,
+            2.0403,
+            1.9558
+          ],
+          "enabled_ms_median": 7.0895,
+          "baseline_ms_median": 1.9558
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 16.166064,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 6.099701,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "56": {
+      "id": 56,
+      "cases": {
+        "total": 5,
+        "passed": 5,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          3.752866,
+          3.334445,
+          4.828112
+        ],
+        "cpu_ms_samples": [
+          1.811866,
+          1.589874,
+          1.877107
+        ],
+        "wall_ms_median": 3.752866,
+        "cpu_ms_median": 1.811866
+      },
+      "paired_timings": [
+        {
+          "case": "Current owner survives reopen",
+          "enabled_ms_samples": [
+            0.5211,
+            0.3475,
+            0.3623
+          ],
+          "baseline_ms_samples": [
+            0.0004,
+            0.0004,
+            0.0004
+          ],
+          "enabled_ms_median": 0.3623,
+          "baseline_ms_median": 0.0004
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 3.752866,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 1.811866,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "57": {
+      "id": 57,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          60.362984,
+          62.330361,
+          61.951212
+        ],
+        "cpu_ms_samples": [
+          18.926178,
+          20.173491,
+          19.912168
+        ],
+        "wall_ms_median": 61.951212,
+        "cpu_ms_median": 19.912168
+      },
+      "paired_timings": [
+        {
+          "case": "Live routes remain",
+          "enabled_ms_samples": [
+            0.0137,
+            0.0115,
+            0.0131
+          ],
+          "baseline_ms_samples": [
+            0.0012,
+            0.0015,
+            0.0011
+          ],
+          "enabled_ms_median": 0.0131,
+          "baseline_ms_median": 0.0012
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 61.951212,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 19.912168,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "58": {
+      "id": 58,
+      "cases": {
+        "total": 4,
+        "passed": 4,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.9278,
+          1.02446,
+          0.80497
+        ],
+        "cpu_ms_samples": [
+          0.927892,
+          1.023658,
+          0.804254
+        ],
+        "wall_ms_median": 0.9278,
+        "cpu_ms_median": 0.927892
+      },
+      "paired_timings": [
+        {
+          "case": "Subject-facing correction",
+          "enabled_ms_samples": [
+            0.1636,
+            0.1712,
+            0.1519
+          ],
+          "baseline_ms_samples": [
+            0.3404,
+            0.3169,
+            0.245
+          ],
+          "enabled_ms_median": 0.1636,
+          "baseline_ms_median": 0.3169
+        }
+      ],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.9278,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.927892,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    },
+    "59": {
+      "id": 59,
+      "cases": {
+        "total": 3,
+        "passed": 3,
+        "paired": 1,
+        "paired_enabled_passed": 1,
+        "baseline_passed": 0
+      },
+      "timing": {
+        "scope": "Elapsed time includes setup, assertions and reduced configurations executed in this component's fixture window. The first component also includes shared suite setup. Reused inputs or state from earlier components are excluded. CPU time is for the Python parent process and its threads; worker subprocess CPU, network latency and energy are unmeasured. This is fixture time per run.",
+        "wall_ms_samples": [
+          0.029224,
+          0.030731,
+          0.027864
+        ],
+        "cpu_ms_samples": [
+          0.027411,
+          0.029294,
+          0.026626
+        ],
+        "wall_ms_median": 0.029224,
+        "cpu_ms_median": 0.027411
+      },
+      "paired_timings": [],
+      "paired_timing_scope": "Paired times cover only separately timed case callbacks. Some callbacks inspect previously prepared state. Eager computations without separate timers have no per-arm latency estimate.",
+      "resources": {
+        "hosted_input_tokens": 0,
+        "hosted_output_tokens": 0,
+        "hosted_provider_usd": 0,
+        "local_cost_usd": null,
+        "local_model_tokens": [],
+        "scope": "Offline execution with no provider calls. Host costs and electricity were unmetered. Local toy model tokens cover named calls per repetition, not a commercial tokenizer.",
+        "local_cost_scenario": null
+      },
+      "metrics": [
+        {
+          "label": "Median panel wall time",
+          "value": 0.029224,
+          "unit": "ms"
+        },
+        {
+          "label": "Median parent-process CPU",
+          "value": 0.027411,
+          "unit": "ms"
+        },
+        {
+          "label": "Enabled expectations met",
+          "value": 1,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Baseline expectations met",
+          "value": 0,
+          "unit": "paired cases"
+        },
+        {
+          "label": "Matched expectation count",
+          "value": 1,
+          "unit": "paired cases"
+        }
+      ]
+    }
+  }
+}

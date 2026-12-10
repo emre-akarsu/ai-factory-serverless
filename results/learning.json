@@ -80,8 +80,8 @@
     ]
   },
   "candidate_evaluation": {
-    "incumbent": "ticket-nb-1",
-    "candidate": "ticket-feedback-a930cb6c5d98f818daabec35c7030d335f685aefb99b151e9d4166064cfe8fe6",
+    "incumbent": "ticket-nb-2",
+    "candidate": "ticket-feedback-v2-eb624cda756c42ef27c3e85c84dbe5707b0960e82e2b4ffa7b0ab13b8161661d",
     "suite": "ticket-suite-7a237ba4377adb6e1467020a18ad1a8fcf5123c4e419c1df010d0c6a1a90d035",
     "incumbent_scores": {
       "correct": 5,
@@ -98,8 +98,8 @@
     "supplemental_examples": 6
   },
   "regressive_evaluation": {
-    "incumbent": "ticket-feedback-a930cb6c5d98f818daabec35c7030d335f685aefb99b151e9d4166064cfe8fe6",
-    "candidate": "ticket-feedback-66838225e4fdd822bf1cfdfab27fc40fce85101771cebe0949c1552dff16b8fd",
+    "incumbent": "ticket-feedback-v2-eb624cda756c42ef27c3e85c84dbe5707b0960e82e2b4ffa7b0ab13b8161661d",
+    "candidate": "ticket-feedback-v2-a8307fec939adf3843a370867bf46afd75f751495dd9690f84e612b9bde07dbd",
     "suite": "ticket-suite-7a237ba4377adb6e1467020a18ad1a8fcf5123c4e419c1df010d0c6a1a90d035",
     "incumbent_scores": {
       "correct": 8,

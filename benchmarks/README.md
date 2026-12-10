@@ -1,6 +1,8 @@
 # Reproducing the evidence
 
-From the application root, run the commands below with Python 3.11 or later. The engine benchmark creates a clean SQLite database for each configuration, case and repetition. Inputs are synthetic. The HTTP experiment uses loopback sockets.
+Run `make verify` to execute every panel, the unit suite, and the Docker restart test, then regenerate the [interactive reports](../studio/benchmarks/index.html). The [capability guide](CAPABILITY_GUIDE.md) maps all 59 entries to their APIs, comparison scope and remaining production qualifications.
+
+From the application root, run selected panels below with Python 3.11 or later. The engine benchmark creates a clean SQLite database for each configuration, case and repetition. Inputs are synthetic. The HTTP experiment uses loopback sockets.
 
 ```bash
 python -m benchmarks.run --output results
@@ -13,6 +15,14 @@ python -m benchmarks.learning_cases --output results
 python -m benchmarks.guardrail_cases --output results
 python -m benchmarks.http_cases --output results
 python -m benchmarks.monitor_cases --output results
+python -m benchmarks.protocol_cases --output results
+python -m benchmarks.dataops_cases --output results
+python -m benchmarks.connector_cases --output results
+python -m benchmarks.estimator_cases --output results
+python -m benchmarks.pilot_cases --output results
+python -m benchmarks.capabilities --output results
+python -m benchmarks.container_smoke --output results
+python -m benchmarks.dashboard
 ```
 
 | Question | Experiment and evidence |

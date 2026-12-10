@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Procurement · Factory</title>
+<style>
+:root{--ink:#182b29;--sub:#526561;--line:#cbd8d2;--paper:#f4f7f2;--card:#fff;--green:#115846;--selected:#e4f1e9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}header,main{max-width:1150px;margin:auto;padding:1.1rem clamp(1rem,4vw,3rem)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}header a,.brand{color:var(--green);font-weight:700}.brand{letter-spacing:-.04em;font-size:1.2rem}h1{font:500 clamp(2.5rem,6vw,4rem)/1.03 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;margin:.9rem 0}h2{font-size:1.35rem;letter-spacing:-.03em;margin:0 0 .75rem}h3{font-size:1rem;margin:1.2rem 0 .4rem}p{margin:.4rem 0 1rem;color:var(--sub)}.intro{margin:1.7rem 0}.card{background:var(--card);border:1px solid var(--line);border-radius:.85rem;padding:clamp(1rem,3vw,1.7rem);min-width:0}.signin{max-width:37rem}.grid{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,2fr);gap:1rem}.row,nav{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}nav{border-bottom:1px solid var(--line);padding:.4rem 0 .8rem;margin:1.2rem 0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:.5rem;color:var(--green);background:white;padding:.55rem .85rem;font-weight:600}button.primary,nav button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}button:disabled{opacity:.63;cursor:default}input,select{padding:.62rem;border:1px solid #93a69d;border-radius:.4rem;background:white;width:100%;color:var(--ink)}label{display:block;font-size:.9rem;font-weight:650;margin:.7rem 0 .25rem}form button{margin-top:1rem}a{color:var(--green)}:focus-visible{outline:3px solid #ce6a2e;outline-offset:3px}[hidden]{display:none!important}.records{display:grid;gap:.45rem;margin:.75rem 0}.record{text-align:left;padding:.7rem .85rem;display:grid}.record[aria-current=true]{background:var(--selected);border-color:var(--green)}small,.muted{color:var(--sub)}#status{min-height:1.5rem}code{overflow-wrap:anywhere;font-size:.86rem}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem;margin:.65rem 0}th,td{padding:.6rem .35rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub)}.flag{background:var(--selected);padding:.2rem .55rem;border-radius:1rem;color:var(--green);font-size:.82rem}.summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.notice{border-left:3px solid #a66a23;padding:.45rem .8rem;background:#fbf5e9;color:#674615}.two{display:grid;grid-template-columns:2fr 1fr;gap:.8rem}.wide{max-width:46rem}input[type=checkbox]{width:auto}.grant{display:block;padding:1rem;background:var(--selected);overflow-wrap:anywhere}.events{list-style:none;padding:0}.events li{border-bottom:1px solid var(--line);padding:.65rem 0;overflow-wrap:anywhere}@media(max-width:690px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}nav{gap:.25rem}nav button{padding:.5rem}main{padding-top:.4rem}}
+</style></head><body>
+<header><span class="brand">Factory / Procurement</span><a href="/">Ops assistant</a></header>
+<main><div class="intro"><h1>Procurement workspace</h1><p>Compare supplier quotes, review purchase requests and control assistant access.</p></div>
+<section class="card signin" id="signin"><h2>Open your workspace</h2><p>Use the operator credential for your local Factory instance. This pilot uses sample supplier prices.</p>
+<form id="login"><label for="token">Operator access token</label><input id="token" type="password" autocomplete="off" required><button class="primary">Open workspace</button></form></section>
+<p role="status" id="status" aria-live="polite"></p>
+<div id="workspace" hidden><nav aria-label="Procurement"><button data-tab="requests">Requests</button><button data-tab="reviews">Approval inbox</button><button data-tab="access">Assistant access</button><button data-tab="audit">Audit trail</button><button id="refresh">Refresh</button><button id="lock">Lock</button></nav>
+<section class="grid" id="requests"><aside class="card"><h2 id="listTitle">Requests</h2><button id="new">New RFQ</button><div id="records" class="records"></div></aside>
+<article class="card"><div class="summary"><h2 id="detailTitle">New request</h2><span class="flag" id="badge">Draft</span></div><code id="objectId"></code>
+<form id="draft"><div class="two"><div><label for="supplier">Supplier</label><select id="supplier"></select></div><div><label for="units">Units</label><input type="number" id="units" min="1" max="999" value="1" required></div></div><button class="primary" id="save">Create draft</button></form>
+<section id="comparison" hidden><h3>Supplier comparison</h3><small>Sample prices in GBP for the saved quantity.</small><div class="scroll"><table><thead><tr><th>Supplier</th><th>Quote</th><th>Lead time</th></tr></thead><tbody id="quotes"></tbody></table></div>
+<div class="row"><button id="propose" class="primary">Request PO approval</button><button id="sendback">Return to draft</button><a id="permalink">Link to request</a></div>
+<p id="approvalNote" class="notice">Purchase-order issuance and payment require verified human re-authentication. Execution is disabled in this pilot.</p></section></article></section>
+<section id="access" class="card wide" hidden><h2>Assistant access</h2><p>A local MCP client can read quotes and draft requests using its own revocable grant. Set the maximum value of a proposal and choose whether it can request review.</p><p id="grantState"></p>
+<form id="grantForm"><label for="limit">Proposal limit (£)</label><input type="number" id="limit" step=".01" min=".01" max="1000000" value="1000" required><label><input type="checkbox" id="canRequest" > Allow requests for PO review</label><button class="primary">Issue new grant</button></form><button id="revoke">Revoke current grant</button>
+<div id="grantBox" hidden><p>Copy this grant into your local MCP server’s <code>FACTORY_RFQ_GRANT</code> environment variable. It is shown once. Issuing another grant replaces it.</p><code id="secret" class="grant"></code></div></section>
+<section id="audit" class="card" hidden><h2>Audit trail</h2><p>Latest authenticated actions in this workspace.</p><ul class="events" id="events"></ul></section></div></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const money=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
+let token='', state=null, selected=null, tab='requests', pending=new Map(), quoteRequest=0;
+function tell(text){el('status').textContent=text}
+function elem(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function newWriteKey(){
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function api(action,args={},write=false){
+ const body={action,args}, signature=JSON.stringify(body);
+ if(write){if(!pending.has(signature))pending.set(signature,newWriteKey());body.key=pending.get(signature)}
+ const response=await fetch('/v1/rfq',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',body:JSON.stringify(body)});
+ const result=await response.json();if(!response.ok){if(response.status<500)pending.delete(signature);throw Error(result.error||'Request failed')}
+ pending.delete(signature);return result;
+}
+async function refresh(follow=false){
+ state=await api('inbox');
+ el('signin').hidden=true;el('workspace').hidden=false;
+ if(follow&&location.hash){const found=state.items.find(x=>x.view==='/rfq'+location.hash);selected=found?.rfq_id||null;if(!found)tell('This link is invalid or unavailable in your workspace.')}
+ draw();
+}
+function draw(){
+ for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
+ el('requests').hidden=!['requests','reviews'].includes(tab);el('access').hidden=tab!=='access';el('audit').hidden=tab!=='audit';
+ const items=state.items.filter(x=>tab!=='reviews'||x.status==='In review');
+ if(tab==='reviews'&&!items.some(x=>x.rfq_id===selected))selected=items[0]?.rfq_id||null;
+ const obj=state.items.find(x=>x.rfq_id===selected);
+ el('listTitle').textContent=tab==='reviews'?'Approval inbox':'Requests';el('new').hidden=tab==='reviews';
+ el('records').replaceChildren(...items.map(x=>{const b=elem('button','');b.className='record';b.setAttribute('aria-current',String(selected===x.rfq_id));b.append(elem('strong',state.suppliers[x.supplier].name),elem('small',x.status+' · '+money(x.total_pence)));b.onclick=()=>{selected=x.rfq_id;draw()};return b}));
+ if(!items.length)el('records').append(elem('p',tab==='reviews'?'No purchase requests are waiting for review.':'Your first saved draft will appear here.'));
+ el('detailTitle').textContent=obj?state.suppliers[obj.supplier].name:(tab==='reviews'?'No pending request':'New request');
+ el('badge').hidden=!obj;el('badge').textContent=obj?.status||'';el('objectId').textContent=obj?.rfq_id||'';
+ el('supplier').replaceChildren(...Object.entries(state.suppliers).map(([id,s])=>new Option(s.name,id)));
+ if(obj)el('supplier').value=obj.supplier;el('units').value=obj?.units||1;
+ el('draft').hidden=(obj&&obj.status!=='Draft')||(!obj&&tab==='reviews');el('save').textContent=obj?'Save changes':'Create draft';
+ el('comparison').hidden=!obj;el('propose').hidden=obj?.status!=='Draft';el('sendback').hidden=obj?.status!=='In review';
+ const ticket=++quoteRequest;el('quotes').replaceChildren();
+ if(obj&&!el('requests').hidden){el('permalink').href=obj.view;api('compare_quotes',{rfq_id:obj.rfq_id}).then(data=>{if(ticket!==quoteRequest)return;for(const q of data.quotes){const tr=elem('tr','');tr.append(elem('td',q.supplier),elem('td',money(q.total_pence)),elem('td',q.days+' days'));el('quotes').append(tr)}}).catch(e=>tell(e.message))}
+ el('grantState').textContent=state.assistant?'Active client '+state.assistant.client+' · '+money(state.assistant.cap)+' proposal limit':'No active assistant grant.';
+ el('revoke').disabled=!state.assistant;
+ el('events').replaceChildren(...state.events.map(x=>{const li=elem('li','');li.append(elem('strong',x.action.replaceAll('_',' ')+' · '+x.outcome),document.createElement('br'),elem('small',[new Date(x.at*1000).toLocaleString(),x.actor,x.object_id,x.approval].filter(Boolean).join(' · ')));return li}));
+ if(!state.events.length)el('events').append(elem('li','No recorded actions yet.'));
+}
+function safe(fn){return async e=>{e?.preventDefault();const b=e?.submitter||e?.currentTarget;if(b?.tagName==='BUTTON')b.disabled=true;try{await fn()}catch(err){tell(err.message)}finally{if(b?.tagName==='BUTTON')b.disabled=b.id==='revoke'&&!state?.assistant}}}
+el('login').onsubmit=safe(async()=>{token=el('token').value.trim();tell('');await refresh(true);el('token').value='';});
+el('lock').onclick=()=>location.reload();el('refresh').onclick=safe(()=>refresh());window.addEventListener('hashchange',()=>{if(state){tab='requests';refresh(true).catch(e=>tell(e.message))}});
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;el('secret').textContent='';el('grantBox').hidden=true;draw()};
+el('new').onclick=()=>{selected=null;draw();el('supplier').focus()};
+el('draft').onsubmit=safe(async()=>{const args={supplier:el('supplier').value,units:Number(el('units').value)};if(selected)args.rfq_id=selected;
+ const r=await api(selected?'edit_rfq_draft':'create_rfq_draft',args,true);selected=r.rfq_id;await refresh();tell('Draft saved.')});
+for(const [id,action] of [['propose','request_po_approval'],['sendback','return_to_draft']])el(id).onclick=safe(async()=>{await api(action,{rfq_id:selected},true);await refresh();tell(id==='propose'?'Request sent to the approval inbox.':'Request returned to draft.')});
+el('grantForm').onsubmit=safe(async()=>{const result=await api('issue_grant',{cap_pence:Math.round(Number(el('limit').value)*100),allow_review:el('canRequest').checked});await refresh();el('secret').textContent=result.grant;el('grantBox').hidden=false;tell('New assistant grant issued.')});
+el('revoke').onclick=safe(async()=>{await api('revoke_grant',{},true);el('secret').textContent='';el('grantBox').hidden=true;await refresh();tell('Assistant access revoked.')});
+</script></body></html>
