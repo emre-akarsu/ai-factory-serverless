@@ -14,7 +14,8 @@ def error(rid, code, message):
 
 
 class Session:
-    def __init__(self):
+    def __init__(self, dispatch=mcp_rpc):
+        self.dispatch = dispatch
         self.state = "new"
 
     def handle(self, req):
@@ -39,17 +40,17 @@ class Session:
             if (not isinstance(version, str) or not isinstance(params.get("capabilities"), dict)
                     or not isinstance(info, dict) or not all(isinstance(info.get(k), str) for k in ("name", "version"))):
                 return error(rid, -32602, "Invalid client information")
-            response = mcp_rpc(req)
+            response = self.dispatch(req)
             response["result"]["protocolVersion"] = version if version in VERSIONS else VERSIONS[0]
             self.state = "starting"
             return response
         if self.state != "ready" and method != "ping":
             return error(rid, -32600, "Initialization required")
-        return mcp_rpc(req)
+        return self.dispatch(req)
 
 
-def serve(source, sink):
-    session = Session()
+def serve(source, sink, dispatch=mcp_rpc):
+    session = Session(dispatch)
     while True:
         frame = source.readline(MAX_FRAME + 1)
         if not frame:

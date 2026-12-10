@@ -15,7 +15,7 @@ from pathlib import Path
 MAX_BODY = 32_768
 MAX_PROMPT = 2_000
 DEADLINE = 10
-WRITE_ROUTES = {"/v1/ask", "/v1/forget"}
+WRITE_ROUTES = {"/v1/ask", "/v1/forget", "/v1/rfq", "/v1/rfq/agent"}
 
 
 def response(status, data):
@@ -95,12 +95,17 @@ class Service:
         self.auth = ("Bearer " + token).encode() if self.registry is None and self.identity is None else b""
         self.operator = Principal(tenant, app_id, "operator", "operator")
         self.jobs = threading.BoundedSemaphore(4)
+        from .rfq import Procurement
+        self.procurement = Procurement(db_path)
+        self.rfq_ui = Path(__file__).with_name("rfq.html").read_bytes()
         self.ui = Path(__file__).with_name("ui.html").read_bytes()
         self.policy = "default-src 'none'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         for tag in ("script", "style"):
-            inline = self.ui.split(("<" + tag + ">").encode())[1].split(("</" + tag + ">").encode())[0]
-            digest = base64.b64encode(hashlib.sha256(inline).digest()).decode()
-            self.policy += "; " + tag + "-src 'sha256-" + digest + "'"
+            hashes = []
+            for page in (self.ui, self.rfq_ui):
+                inline = page.split(("<" + tag + ">").encode())[1].split(("</" + tag + ">").encode())[0]
+                hashes.append("'sha256-" + base64.b64encode(hashlib.sha256(inline).digest()).decode() + "'")
+            self.policy += "; " + tag + "-src " + " ".join(hashes)
 
     def headers(self, content_type):
         return {"Content-Type": content_type, "Cache-Control": "no-store",
@@ -136,15 +141,18 @@ class Service:
     def preflight(self, method, path, headers):
         if method == "GET" and path == "/":
             return 200, "text/html; charset=utf-8", self.ui
+        if method == "GET" and path == "/rfq":
+            return 200, "text/html; charset=utf-8", self.rfq_ui
         if method == "GET" and path == "/healthz":
             return response(200, {"status": "ok"})
         if path not in WRITE_ROUTES:
             return error(404, "Unknown route.")
         if method != "POST":
             return error(405, "POST required.")
-        _, denied = self.authorize(path, headers)
-        if denied:
-            return denied
+        if path != "/v1/rfq/agent":
+            _, denied = self.authorize(path, headers)
+            if denied:
+                return denied
         types = headers.get("content-type", [])
         if len(types) != 1 or types[0].partition(b";")[0].strip().lower() != b"application/json":
             return error(415, "Use application/json.")
@@ -157,16 +165,38 @@ class Service:
         return None
 
     def dispatch(self, path, body, headers):
-        principal, denied = self.authorize(path, headers)
-        if denied:
-            return denied
-        scope = principal.scope()
+        agent = path == "/v1/rfq/agent"
+        if not agent:
+            principal, denied = self.authorize(path, headers)
+            if denied:
+                return denied
+            scope = principal.scope()
         try:
             data = json.loads(body.decode("utf-8"))
         except (ValueError, RecursionError):
             return error(400, "Expected a UTF-8 JSON object.")
         if not isinstance(data, dict):
             return error(400, "Expected a JSON object.")
+        if path in ("/v1/rfq", "/v1/rfq/agent"):
+            from .rfq import Fault, encoded
+            if set(data) - {"action", "args", "key"}:
+                return error(400, "Unknown envelope field.")
+            if agent:
+                supplied = headers.get("authorization", [])
+                if len(supplied) != 1 or not re.fullmatch(rb"Bearer [A-Za-z0-9_-]{43}", supplied[0]):
+                    return error(401, "Assistant grant required.")
+                caller = {"credential": supplied[0][7:].decode("ascii")}
+            else:
+                if principal.role != "operator":
+                    return error(403, "Operator role required.")
+                caller = {"owner": encoded(scope)}
+            try:
+                result = self.procurement.call(**caller, action=data.get("action"), args=data.get("args",{}), key=data.get("key"))
+                return response(200, result)
+            except Fault as exc:
+                return error(exc.status, str(exc))
+            except Exception:
+                return error(500, "Procurement request failed.")
         if path == "/v1/ask":
             if set(data) != {"prompt"}:
                 return error(400, "Send only the prompt field.")
